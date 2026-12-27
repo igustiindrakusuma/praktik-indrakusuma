@@ -7,6 +7,11 @@
   const panel = document.querySelector('#analytics-preference');
   if (!panel) return;
   const status = panel.querySelector('[role="status"]');
+  const settings = document.querySelector('#analytics-settings');
+  function showPanel(visible) {
+    panel.hidden = !visible;
+    if (settings) settings.setAttribute('aria-expanded', String(visible));
+  }
   let started = false;
   let choice;
   try { choice = localStorage.getItem(key); } catch {}
@@ -48,6 +53,8 @@
   function choose(value) {
     choice = value;
     try { localStorage.setItem(key, choice); } catch {}
+    update();
+    showPanel(false);
     if (choice === 'no') {
       window['ga-disable-' + id] = true;
       for (const name of ['praktik_ga', 'praktik_ga_' + id.slice(2)]) {
@@ -55,11 +62,21 @@
       }
       if (started) { location.reload(); return; }
     } else start();
-    update();
   }
   panel.querySelector('[data-analytics="yes"]').addEventListener('click', () => choose('yes'));
   panel.querySelector('[data-analytics="no"]').addEventListener('click', () => choose('no'));
-  panel.hidden = false;
+  if (settings) {
+    settings.hidden = false;
+    settings.addEventListener('click', () => {
+      const visible = panel.hidden;
+      showPanel(visible);
+      if (visible) {
+        panel.scrollIntoView({ block: 'center', behavior: 'auto' });
+        panel.querySelector('[data-analytics="no"]').focus({ preventScroll: true });
+      }
+    });
+  }
+  showPanel(choice !== 'yes' && choice !== 'no');
   update();
   start();
 })();
