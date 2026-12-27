@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "href": "kopi-dan-bab.html",
+    "category": "PENCERNAAN",
+    "title": "Kenapa habis minum kopi langsung ingin BAB?",
+    "excerpt": "Efek ini bukan semata-mata karena kafein. Kenali cara usus merespons kopi."
+  },
+  {
+    "href": "mual-lihat-hp-di-mobil.html",
+    "category": "KESEHATAN SEHARI-HARI",
+    "title": "Kenapa lihat HP di mobil bikin mual?",
+    "excerpt": "Saat jalan berkelok, mata dan telinga dalam bisa mengirim informasi gerak yang berbeda."
+  },
+  {
+    "href": "lawar-mentah-dan-meningitis.html",
+    "category": "KESEHATAN PANGAN",
+    "title": "Lawar dengan daging atau darah mentah: kenali risiko meningitis",
+    "excerpt": "Bukan soal meninggalkan tradisi, melainkan memahami risiko bahan mentah dan cara mengolahnya lebih aman."
+  }
+]
