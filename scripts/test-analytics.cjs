@@ -1,0 +1,14 @@
+const vm=require('node:vm'),assert=require('node:assert/strict');const code=require('node:fs').readFileSync(require('node:path').join(__dirname,'../docs/assets/analytics.js'),'utf8');
+function go({saved=null,query='',hash='',ref='',pathname='/praktik-indrakusuma/',panel=true}={}){
+const buttons={yes:{setAttribute(){},addEventListener(k,f){this.click=f}},no:{setAttribute(){},addEventListener(k,f){this.click=f}}},status={},scripts=[],cookies=[];
+const el={hidden:true,querySelector(s){return s==='[role="status"]'?status:buttons[s.includes('yes')?'yes':'no'];}};
+const document={querySelector:()=>panel?el:null,referrer:ref,createElement:()=>({}),head:{appendChild:s=>scripts.push(s)},set cookie(s){cookies.push(s)}};
+const window={},location={origin:'https://igustiindrakusuma.github.io',pathname,search:query,hash,reloaded:false,reload(){this.reloaded=true}},localStorage={getItem:()=>saved,setItem:(k,v)=>saved=v};
+vm.runInNewContext(code,{window,location,document,localStorage,URL,Date});
+return {buttons,status,scripts,cookies,window,location,el,saved:()=>saved};}
+let m=go();assert.equal(m.scripts.length,0);m.buttons.no.click();assert.equal(m.scripts.length,0);assert.equal(m.saved(),'no');m.buttons.yes.click();assert.equal(m.scripts.length,1);assert.equal(m.scripts[0].referrerPolicy,'no-referrer');assert.equal(m.scripts[0].src,'https://www.googletagmanager.com/gtag/js?id=G-3G1E5JFB8F');m.buttons.yes.click();assert.equal(m.scripts.length,1);
+const rows=m.window.dataLayer.map(a=>Array.from(a));assert.equal(rows.filter(a=>a[0]==='event' && a[1]==='page_view').length,1);assert.equal(rows.find(a=>a[0]==='config')[2].send_page_view,false);assert.equal(rows.find(a=>a[0]==='config')[2].allow_google_signals,false);assert.equal(rows.find(a=>a[0]==='config')[2].page_referrer,'');assert.equal(rows.find(a=>a[0]==='event')[2].page_location,'https://igustiindrakusuma.github.io/praktik-indrakusuma/');
+m.buttons.no.click();assert.equal(m.window['ga-disable-G-3G1E5JFB8F'],true);assert.equal(m.location.reloaded,true);assert.equal(m.cookies.length,4);
+for(const opts of [{query:'?patient=private'},{hash:'#patient'},{ref:'https://igustiindrakusuma.github.io/praktik-indrakusuma/blog/cara-mengatasi-mimisan.html'},{ref:'https://example.com/?email=test'},{pathname:'/praktik-indrakusuma/blog/'},{panel:false}]){let x=go({...opts,saved:'yes'});assert.equal(x.scripts.length,0,JSON.stringify(opts));}
+assert.equal(go({saved:'yes',ref:'https://www.google.com/'}).scripts.length,1);assert.equal(go({saved:'no'}).scripts.length,0);
+console.log('PASS: explicit consent; reject, article, unsafe URL/referrer; no duplicate tag; static payload; opt-out reload.');

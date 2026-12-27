@@ -1,5 +1,5 @@
 # Situs Praktik Mandiri dr. I G N Lanang Indrakusuma
-Situs informasi publik praktik dokter umum di Sukawati, Gianyar. HTML/CSS statis, responsive, GitHub Pages. Tidak memiliki backend, formulir pasien, cookies, analytics, atau database. Tidak memuat SIP scan, tanda tangan, rekam medis, kredensial, atau data privat.
+Situs informasi publik praktik dokter umum di Sukawati, Gianyar. HTML/CSS statis, responsive, GitHub Pages. Tidak memiliki backend, formulir pasien atau database. Tidak memuat SIP scan, tanda tangan, rekam medis, kredensial, atau data privat.
 
 ## Pengembangan
 - `docs/index.html`: isi situs; `docs/assets/style.css`: tata visual; `docs/assets/logo.png`: logo resmi; `docs/assets/icon.png`: potongan emblem asli.
@@ -11,3 +11,10 @@ Situs informasi publik praktik dokter umum di Sukawati, Gianyar. HTML/CSS statis
 ## SEO blog
 - Gunakan judul unik berbasis search intent, slug deskriptif, meta description alami, subjudul substantif, referensi ilmiah, dan review dokter. Jangan keyword stuffing; jumlah kata bukan jaminan peringkat.
 - Setelah mengubah artikel publik dan articles.json, jalankan python3 scripts/update-blog-index.py untuk membuat kartu HTML crawlable dan sitemap.xml. Draf belum disetujui tetap di luar repo.
+
+## Statistik dan privasi
+- GA4 hanya di beranda, setelah pengunjung memilih Izinkan statistik. Pilihan dapat ditarik kapan saja. Tidak ada tag GA pada blog/artikel; Search Console mencakup situs secara terpisah.
+- Enhanced Measurement dan opsi berbagi data tambahan nonaktif. Tidak mengirim data kontak, formulir, user ID, istilah pencarian, query URL, atau detail artikel. Tag dibatasi ke rute beranda yang dikenal dan referrer aman; page_location dan page_title diset statis. Perolehan data GA4 sengaja terbatas. Jangan gunakan tag atau data untuk iklan/retargeting.
+- Measurement ID publik bukan kredensial. Jangan simpan API secret atau data pribadi di repo.
+
+- Uji kontrak persetujuan dan sanitasi dengan `node scripts/test-analytics.cjs` sebelum mengubah script.
