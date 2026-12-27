@@ -7,3 +7,7 @@ Situs informasi publik praktik dokter umum di Sukawati, Gianyar. HTML/CSS statis
 - GitHub Pages menerbitkan branch main dari /docs. Setiap push yang lolos review menjadi pembaruan otomatis.
 - Periksa tampilan mobile dan desktop, navigasi, tautan kontak, dan informasi lokasi/jam sebelum push.
 - Logo dan materi brand bukan lisensi bebas pakai.
+
+## SEO blog
+- Gunakan judul unik berbasis search intent, slug deskriptif, meta description alami, subjudul substantif, referensi ilmiah, dan review dokter. Jangan keyword stuffing; jumlah kata bukan jaminan peringkat.
+- Setelah mengubah artikel publik dan articles.json, jalankan python3 scripts/update-blog-index.py untuk membuat kartu HTML crawlable dan sitemap.xml. Draf belum disetujui tetap di luar repo.

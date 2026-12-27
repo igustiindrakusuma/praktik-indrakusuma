@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Generate crawlable article cards and XML sitemap from the published catalog."""
+import json
+import html
+import re
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+ROOT=Path(__file__).resolve().parents[1]/"docs"
+BLOG=ROOT/"blog"
+BASE="https://igustiindrakusuma.github.io/praktik-indrakusuma/"
+cards=json.loads((BLOG/"articles.json").read_text())
+assert isinstance(cards,list)
+seen=set()
+rendered=[]
+for card in cards:
+    slug=card["href"]
+    assert re.fullmatch(r"[a-z0-9-]+\.html",slug) and slug not in seen
+    assert (BLOG/slug).is_file(), slug
+    seen.add(slug)
+    url=BASE+"blog/"+slug
+    assert f'rel="canonical" href="{url}"' in (BLOG/slug).read_text(), slug
+    e=html.escape
+    rendered.append(f'<a class="blog-card" href="{e(slug,quote=True)}"><p class="category">{e(card["category"])}</p><h3>{e(card["title"])}</h3><p>{e(card["excerpt"])}</p><span class="text-link">Baca artikel →</span></a>')
+index=BLOG/"index.html"
+s=index.read_text()
+start="<!-- BEGIN STATIC BLOG CARDS -->"
+end="<!-- END STATIC BLOG CARDS -->"
+generated=start+'<div class="blog-grid">'+''.join(rendered)+'</div>'+end
+if start in s:
+    s=s[:s.index(start)]+generated+s[s.index(end)+len(end):]
+else:
+    assert s.count('<div class="blog-grid" hidden></div>')==1
+    s=s.replace('<div class="blog-grid" hidden></div>',generated,1)
+s=re.sub(r"<noscript>.*?</noscript>","",s,flags=re.S)
+index.write_text(s)
+# Only canonical URLs for public pages; never include unapproved drafts.
+ns="http://www.sitemaps.org/schemas/sitemap/0.9"
+ET.register_namespace("",ns)
+urlset=ET.Element("{"+ns+"}urlset")
+for url in [BASE,BASE+"blog/"]+[BASE+"blog/"+c["href"] for c in cards]:
+    ET.SubElement(ET.SubElement(urlset,"{"+ns+"}url"),"{"+ns+"}loc").text=url
+ET.indent(urlset)
+ET.ElementTree(urlset).write(ROOT/"sitemap.xml",encoding="utf-8",xml_declaration=True)
+print(f"PASS {len(cards)} crawlable cards, {len(cards)+2} canonical sitemap URLs")

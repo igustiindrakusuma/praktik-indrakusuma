@@ -25,12 +25,12 @@
  if(blog){
    const grid=blog.querySelector('.blog-grid:not(.blog-skeleton)'), skeleton=blog.querySelector('.blog-skeleton'), empty=blog.querySelector('.blog-empty'), status=blog.querySelector('[role=status]');
    async function loadArticles(){
-     skeleton.hidden=false;grid.hidden=true;empty.hidden=true;blog.setAttribute('aria-busy','true');status.textContent='Memuat artikel…';
+     const hasStatic=grid.children.length>0;skeleton.hidden=hasStatic;grid.hidden=!hasStatic;empty.hidden=true;blog.setAttribute('aria-busy','true');status.textContent='Memuat artikel…';
      try{const response=await fetch('articles.json',{cache:'no-cache'});if(!response.ok)throw Error('Tidak dapat memuat artikel');const articles=await response.json();if(!Array.isArray(articles))throw Error('Format artikel tidak valid');
        grid.replaceChildren();
        for(const item of articles){if(!/^[a-z0-9-]+\.html$/.test(item.href))continue;const a=document.createElement('a');a.className='blog-card';a.href=item.href;for(const [tag,cls,value] of [['p','category',item.category],['h3','',item.title],['p','',item.excerpt],['span','text-link','Baca artikel →']]){const el=document.createElement(tag);el.className=cls;el.textContent=value;a.append(el);}grid.append(a);}
        if(grid.children.length){grid.hidden=false;status.textContent='Artikel tersedia';}else{empty.hidden=false;status.textContent='Belum ada artikel yang diterbitkan';}
-     }catch(e){empty.hidden=false;empty.querySelector('h3').textContent='Artikel belum dapat dimuat';empty.querySelector('p').textContent='Coba segarkan halaman untuk memuat lagi.';status.textContent='Pemuatan gagal';}
+     }catch(e){if(grid.children.length){grid.hidden=false;status.textContent='Menampilkan daftar artikel tersimpan';}else{empty.hidden=false;empty.querySelector('h3').textContent='Artikel belum dapat dimuat';empty.querySelector('p').textContent='Coba segarkan halaman untuk memuat lagi.';status.textContent='Pemuatan gagal';}}
      finally{skeleton.hidden=true;blog.setAttribute('aria-busy','false');}
    }
    loadArticles();
