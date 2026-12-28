@@ -113,3 +113,61 @@
  }
  reduced.addEventListener('change',toggle);toggle();
 })();
+
+
+// Section-level reveal: progressive enhancement, never hide already visible content.
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches||!('IntersectionObserver' in window))return;
+ const selector=document.body.classList.contains('practice-home')
+   ?'main > section:not(.analytics-preference)'
+   :document.body.classList.contains('practice-blog')?'.library-hero,.blog-grid:not(.blog-skeleton)':'';
+ if(!selector)return; // Clinical article bodies are never gated by animation.
+ const targets=[...document.querySelectorAll(selector)];let observer;
+ const pending=new Set();
+ function show(el,animate=true){
+   observer?.unobserve(el);pending.delete(el);el.classList.remove('reveal-pending');
+   if(animate&&!reduced.matches){
+     el.classList.add('reveal-enter');
+     const end=()=>el.classList.remove('reveal-enter');
+     el.addEventListener('animationend',end,{once:true});setTimeout(end,1030);
+   }else el.classList.remove('reveal-enter');
+ }
+ function restore(){for(const el of targets)show(el,false);observer?.disconnect()}
+ try{
+   observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)show(entry.target)},{threshold:0,rootMargin:'0px 0px -3% 0px'});
+   for(const el of targets){
+     if(el.getBoundingClientRect().top>=innerHeight+8&&!el.contains(document.activeElement)){
+       pending.add(el);el.classList.add('reveal-pending');observer.observe(el);
+     }
+   }
+   document.addEventListener('focusin',e=>{const el=e.target.closest?.('.reveal-pending,.reveal-enter');if(el)show(el,false)});
+   addEventListener('hashchange',()=>{for(const el of pending){if(el.getBoundingClientRect().top<innerHeight)show(el,false)}});
+   reduced.addEventListener('change',()=>{if(reduced.matches)restore()});
+ }catch{restore()}
+})();
+
+// Native sharing and local, ephemeral appreciation: no storage, network or tracking.
+(() => {
+ if(!document.body.classList.contains('practice-article'))return;
+ const bar=document.querySelector('.article-engagement');
+ const like=bar?.querySelector('[data-article-like]'),share=bar?.querySelector('[data-article-share]'),status=bar?.querySelector('.article-action-status');
+ if(!bar||!like||!share||!status)return;
+ const canonical=document.querySelector('link[rel="canonical"]')?.href;
+ const title=document.querySelector('h1')?.textContent?.trim();
+ if(!canonical||!title)return;
+ let url;try{url=new URL(canonical);if(url.protocol!=='https:'||url.hostname!=='igustiindrakusuma.github.io'||!/^\/praktik-indrakusuma\/blog\/[a-z0-9-]+\.html$/.test(url.pathname))return;url.search='';url.hash=''}catch{return}
+ function bump(button){button.classList.remove('is-bumping');requestAnimationFrame(()=>{button.classList.add('is-bumping');setTimeout(()=>button.classList.remove('is-bumping'),450)})}
+ like.addEventListener('click',()=>{
+   const next=like.getAttribute('aria-pressed')!=='true';
+   like.setAttribute('aria-pressed',String(next));like.querySelector('span').textContent=next?'Disukai':'Suka';bump(like);
+   status.textContent=next?'Disukai pada halaman ini.':'';
+ });
+ share.addEventListener('click',async()=>{
+   bump(share);status.textContent='';
+   if(navigator.share){try{await navigator.share({title,url:url.href});return}catch(error){if(error?.name==='AbortError')return}}
+   try{await navigator.clipboard.writeText(url.href);status.textContent='Tautan artikel disalin.'}
+   catch{status.textContent='Salin tautan artikel dari bilah alamat browser.'}
+ });
+ bar.hidden=false;
+})();

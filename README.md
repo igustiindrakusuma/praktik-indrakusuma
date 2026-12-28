@@ -13,7 +13,7 @@ Baca [SOP Pengelolaan Website](operations/WEBSITE-SOP.md) dan [AGENTS.md](AGENTS
 
 ## SEO blog
 - Gunakan judul unik berbasis search intent, slug deskriptif, meta description alami, subjudul substantif, referensi ilmiah yang benar-benar diperiksa, dan byline jujur; jangan klaim review dokter tanpa review aktual. Jangan keyword stuffing; jumlah kata bukan jaminan peringkat.
-- Setelah mengubah artikel publik dan articles.json, jalankan python3 scripts/update-blog-index.py untuk membuat kartu HTML crawlable dan sitemap.xml. Draf yang belum memenuhi seluruh gerbang akurasi dan visual tetap di luar repo.
+- Setelah mengubah artikel publik dan articles.json, jalankan python3 scripts/update-blog-index.py untuk membuat kartu HTML crawlable, 3 artikel terbaru di beranda (katalog urutan terbaru dahulu), dan sitemap.xml. Draf yang belum memenuhi seluruh gerbang akurasi dan visual tetap di luar repo.
 
 ## Statistik dan privasi
 - GA4 hanya di beranda, setelah pengunjung memilih Izinkan statistik. Pilihan dapat ditarik kapan saja. Tidak ada tag GA pada blog/artikel; Search Console mencakup situs secara terpisah.

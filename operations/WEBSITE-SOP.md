@@ -1,5 +1,5 @@
 # SOP pengelolaan website praktik dr. I G N Lanang Indrakusuma
-Revisi 1.2 — 29 Desember 2026 (WITA)
+Revisi 1.3 — 29 Desember 2026 (WITA)
 
 ## 1. Ruang lingkup dan prinsip
 Situs resmi: https://igustiindrakusuma.github.io/praktik-indrakusuma/. Repository `igustiindrakusuma/praktik-indrakusuma`, branch `main`, GitHub Pages dari `docs/`. SOP ini berlaku untuk artikel, desain, SEO, statistik agregat, dan pemeliharaan teknis. Baca juga [AGENTS.md](../AGENTS.md) dan [README](../README.md). Ambil versi terbaru sebelum setiap pekerjaan; jangan memakai template atau snapshot historis sebagai dasar rilis.
@@ -10,6 +10,7 @@ Empat prinsip: otomatisasi, simplicity, performance, security; tanpa over-engine
 - Target tiga artikel kesehatan orisinal berbahasa Indonesia per hari, 1.000–2.000 kata isi utama per artikel (bukan judul, navigasi, metadata atau daftar referensi). Hari Minggu WITA, satu dari tiga berupa case report populer, bukan artikel tambahan. Jika terlewat karena kualitas/akses, prioritaskan dalam pekan yang sama; cek katalog sebelum retry.
 - Jangan memaksakan kuota panjang/jumlah. Kurangi jumlah atau tunda sampai seluruh klaim dan ilustrasi lulus. Jangan publikasi draft, placeholder, atau topik yang tidak dapat diverifikasi.
 - Gunakan tulisan natural, humanis dan answer-first: pembuka langsung menjawab pertanyaan, bahasa awam, contoh sehari-hari, subjudul mudah dipindai, penjelasan mekanisme secukupnya, langkah aman, kapan konsultasi / kapan IGD bila relevan, kesimpulan eksplisit. Tidak ada filler, judul menakutkan, diagnosis individual, janji kesembuhan, klaim pengalaman pribadi dokter atau ajakan pemasaran berlebihan.
+- Katalog `docs/blog/articles.json` disusun terbaru dahulu; publikasi baru ditambahkan di depan. Generator otomatis menampilkan tiga artikel teratas di section Artikel kesehatan terbaru setelah Edukasi Kesehatan sebelum FAQ pada beranda; tautan HTML statis, judul/excerpt dan thumbnail yang valid, tanpa tracking tambahan.
 - Selalu baca katalog `docs/blog/articles.json` dan artikel terkait untuk menghindari duplikasi topik, slug, judul dan keyword cannibalization.
 
 ### FLSR: Finding, Listing, Sorting, Recreating
@@ -49,8 +50,10 @@ Gunakan laporan kasus jurnal asli yang telah dipublikasikan secara sah dan dibac
 ## 5. UI/UX dan integrasi profil
 - Logo utama resmi adalah ikon 3D miring (29 Desember 2026); [source of truth](../brand/README.md) berisi master SVG/PNG. Gunakan turunannya untuk semua header, footer, favicon, metadata dan desain praktik. Versi datar lama tidak dipakai. Intro beranda memakai ikon tersebut, ikon diam 2 detik kemudian fade out 400 ms, satu kali per sesi, tidak menghalangi input atau menunggu aset lambat; reduced-motion melewati animasi. Background utama memakai watermark logo 3D yang lebih tegas di pojok kanan bawah, parallax scroll berbasis transform saja, pasif/rAF terjadwal (tidak konstan), tidak menutupi teks, tidak memblokir interaksi, dan statis dengan reduced-motion.
 - Pertahankan Care Bento Liquid: logo resmi, Helvetica, palet #051F20 #0B2B26 #163832 #235347 #8EB69B #DAF1DE, hero dan bento cards; blog dengan pencarian/filter lokal dan kartu statis crawlable. Semua halaman memakai shell terbaru, bukan salinan lama. Header sticky dengan logo, review badge, dan DM. Dock bawah beranda/layanan/kunjungan/blog/menu selalu terlihat desktop dan mobile; tidak ada menu navigasi atas.
+- Scroll reveal per section utuh (bukan per kartu atau teks), opacity dan translate pendek sekali ketika section memasuki viewport, sekitar 760–860 ms; konten yang sudah terlihat tetap langsung terbaca, reduced-motion tanpa animasi, klik dan fokus tidak tertahan. Isi artikel medis tidak ditunda. Tidak memakai pinning atau scroll hijacking.
 - CTA sculpted konsisten (material, bentuk, tinggi), active inset/cekung untuk semua tombol dock, tanpa bridge antar tombol, tanpa ikon panah diagonal. Animasi transform/opacity ringan, akordion terbuka/tertutup halus (tidak tiba-tiba), interruptible, reduced-motion dan keyboard focus. Target 60 fps dengan perangkat 60 Hz yang mampu, ukur frame timing dan jangan mengklaim tanpa bukti. Tidak boleh memperlambat pembacaan atau menambah animasi konstan.
 - Periksa 320/390 px dan desktop, tidak overflow, sticky UI tidak menutupi konten, kontras, keyboard/semantik, focus, label, sentuhan. Preview untuk perubahan visual besar; perbaikan kecil tetap cek regresi.
+- Pada detail artikel, tombol Suka dan Bagikan disisipkan otomatis oleh generator. Suka hanya keadaan sementara pada halaman tersebut, tanpa penyimpanan atau penghitung palsu; Bagikan menggunakan Web Share atau salin URL canonical atas klik pengguna, tanpa pelacakan/query data kesehatan. Animasi singkat dan reduced-motion.
 - Semua CTA kontak langsung DM Instagram `https://ig.me/m/dokterindrakusuma` saja, bukan WA, email, telepon atau contact sheet. Profil edukasi Instagram terpisah. Peringatan privasi tetap; untuk darurat berikan arahan layanan darurat yang tepat, bukan menunggu DM.
 - Lokasi langsung ke profil resmi Google Maps bernama dr. I G N Lanang Indrakusuma di Sukawati: gunakan `profileUrl` yang sudah diset pada `docs/assets/review-summary.json` (bukan Plus Code atau duplikat tautan). Jangan mengubah jadwal, alamat, harga, BPJS, SIP, status buka/tutup atau akun Google tanpa konfirmasi fakta/pemilik.
 
@@ -73,6 +76,8 @@ Pertahankan HTML/CSS/JS statis, HTTPS GitHub Pages, restrictive meta CSP sebelum
    node --check docs/assets/app.js
    node --check docs/assets/analytics.js
    node scripts/test-analytics.cjs
+   node scripts/test-brand.cjs
+   node scripts/test-section-engagement.cjs
    ```
    Jika header security perlu diregenerasi gunakan `python3 scripts/security_check.py --apply` lalu jalankan ulang pemeriksaan. Tinjau diff dan pastikan tidak ada perubahan di luar scope; generator harus idempotent. Uji UI/visual bila terdampak; cek hasil aktual bukan hanya syntax.
 4. Semua gate harus lulus sebelum publikasi. Commit atomic terhadap HEAD yang tepat dengan compare-and-update ref; jangan force push atau menimpa perubahan lain. Jika HEAD maju, ambil versi baru, terapkan perubahan terbatas dan uji ulang. Gunakan GitHub Actions read-only yang ada; jangan menganggap workflow menjadi gerbang deployment Pages karena source deployment independen.

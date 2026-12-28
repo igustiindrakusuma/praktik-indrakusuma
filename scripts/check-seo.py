@@ -44,6 +44,8 @@ for url,p in pages.items():
         if parts.fragment:
             assert any(v.get('id')==unquote(parts.fragment) for _,v in Page(dest.read_text()).tags),(p,target)
     if url not in (BASE,BASE+'blog/'):
+        assert sum(t=='button' and 'data-article-like' in a and a.get('aria-pressed')=='false' for t,a in tags)==1,p
+        assert sum(t=='button' and 'data-article-share' in a for t,a in tags)==1,p
         ld=[json.loads(d) for d in re.findall(r'<script type="application/ld\+json">(.*?)</script>',src,re.S)]
         b=[o for o in ld if o.get('@type')=='BreadcrumbList']
         assert len(b)==1 and [i['item'] for i in b[0]['itemListElement']]==[BASE,BASE+'blog/',url],p
@@ -51,6 +53,16 @@ for url,p in pages.items():
 assert set(urls)-{BASE} <= incoming
 assert all(f'href="{c["href"]}"' in (ROOT/'blog/index.html').read_text() for c in cards)
 print(f'PASS SEO: {len(urls)} unique canonical URLs, sitemap, titles, descriptions, H1, internal links, and article breadcrumbs')
+# Exactly the first three catalog entries, present in static HTML with local images.
+home=(ROOT/'index.html').read_text()
+latest=home.split('<!-- BEGIN STATIC LATEST ARTICLES -->',1)[1].split('<!-- END STATIC LATEST ARTICLES -->',1)[0]
+assert [a['href'] for t,a in Page(latest).tags if t=='a']==['blog/'+c['href'] for c in cards[:3]]
+assert sum(t=='h3' for t,a in Page(latest).tags)==min(3,len(cards))
+for c in cards[:3]:
+    image=c.get('image')
+    if image:assert any(t=='img' and a.get('src')=='assets/articles/'+image['thumb'] and a.get('alt')==image['alt'] and a.get('loading')=='lazy' for t,a in Page(latest).tags),c['href']
+print('PASS homepage latest links: newest three catalog entries with crawlable cards and verified local thumbnails')
+
 
 # Image enhancements are optional for historical articles pending illustration; enhanced ones must be fully consistent.
 image_ns='http://www.google.com/schemas/sitemap-image/1.1'; sitemap_ns='http://www.sitemaps.org/schemas/sitemap/0.9'

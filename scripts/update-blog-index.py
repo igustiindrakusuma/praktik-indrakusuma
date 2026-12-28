@@ -20,6 +20,25 @@ for card in cards:
     seen.add(slug)
     url=BASE+"blog/"+slug
     assert f'rel="canonical" href="{url}"' in (BLOG/slug).read_text(), slug
+    # Add the same accessible, non-tracking actions to every public article.
+    article=BLOG/slug
+    source=article.read_text()
+    action_start='<!-- BEGIN ARTICLE ENGAGEMENT -->'
+    action_end='<!-- END ARTICLE ENGAGEMENT -->'
+    heart='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.7c0 4.1-4.9 7.8-8.8 11.1C8.1 16.5 3.2 12.8 3.2 8.7a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/></svg>'
+    share='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 19 10h-2"/></svg>'
+    action=action_start+'<div class="article-engagement" aria-label="Interaksi artikel" hidden><button class="engagement-button article-like" data-article-like type="button" aria-pressed="false" title="Pilihan suka hanya pada halaman ini">'+heart+'<span>Suka</span></button><button class="engagement-button article-share" data-article-share type="button">'+share+'<span>Bagikan</span></button><span class="article-action-status" role="status" aria-live="polite"></span></div>'+action_end
+    if action_start in source:
+        assert source.count(action_start)==source.count(action_end)==1
+        source=source[:source.index(action_start)]+action+source[source.index(action_end)+len(action_end):]
+    else:
+        byline=re.search(r'<p class="reader-byline">.*?</p>',source,re.S)
+        if byline:source=source[:byline.end()]+'\n'+action+source[byline.end():]
+        else:
+            marker='<div class="reader-body">'
+            assert source.count(marker)==1,slug
+            source=source.replace(marker,action+'\n'+marker,1)
+    article.write_text(source)
     e=html.escape
     icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>'
     media=''
@@ -43,6 +62,24 @@ else:
     s=s.replace('<div class="blog-grid" hidden></div>',generated,1)
 s=re.sub(r"<noscript>.*?</noscript>","",s,flags=re.S)
 index.write_text(s)
+
+# Landing page: catalog order is newest-first. Render three crawlable links with
+# the same verified article thumbnails; no fetching or JavaScript is required.
+latest=[]
+for card in cards[:3]:
+    e=html.escape
+    image=card.get('image')
+    media=''
+    if image:
+        media=f'<img class="latest-media" src="assets/articles/{e(image["thumb"],quote=True)}" width="480" height="320" alt="{e(image["alt"],quote=True)}" loading="lazy" decoding="async">'
+    latest.append(f'<a class="latest-card" href="blog/{e(card["href"],quote=True)}">{media}<div class="latest-card-body"><p class="latest-category">{e(card["category"])}</p><h3>{e(card["title"])}</h3><p class="latest-excerpt">{e(card["excerpt"])}</p><span class="latest-read">Baca artikel</span></div></a>')
+home=ROOT/"index.html"
+s=home.read_text()
+start="<!-- BEGIN STATIC LATEST ARTICLES -->"
+end="<!-- END STATIC LATEST ARTICLES -->"
+assert s.count(start)==s.count(end)==1, "homepage latest cards markers missing"
+home.write_text(s[:s.index(start)]+start+'<div class="latest-grid">'+''.join(latest)+'</div>'+end+s[s.index(end)+len(end):])
+print(f"PASS {len(latest)} latest article cards on homepage")
 # Only canonical URLs for public pages; never include unapproved drafts.
 ns="http://www.sitemaps.org/schemas/sitemap/0.9"
 ET.register_namespace("",ns)
