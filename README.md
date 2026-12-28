@@ -5,7 +5,7 @@ Situs informasi publik praktik dokter umum di Sukawati, Gianyar. HTML/CSS statis
 Baca [SOP Pengelolaan Website](operations/WEBSITE-SOP.md) dan [AGENTS.md](AGENTS.md) sebelum riset, penulisan, perubahan UI, SEO, atau publikasi. SOP berada di luar direktori publikasi dan tidak memuat informasi pasien atau akses privat.
 
 ## Pengembangan
-- `docs/index.html`: isi situs; `docs/assets/style.css`: tata visual; `docs/assets/logo.png`: logo resmi; `docs/assets/icon.png`: potongan emblem asli.
+- `docs/index.html`: isi situs; `docs/assets/style.css`: tata visual; `docs/assets/logo.png`: wordmark resmi dengan ikon 3D; `docs/assets/icon.png`: ikon 3D resmi. [Master sumber kebenaran](brand/README.md).
 - Jalankan `python3 -m http.server 8000 --directory docs` untuk preview.
 - GitHub Pages menerbitkan branch main dari /docs. Setiap push yang lolos review menjadi pembaruan otomatis.
 - Periksa tampilan mobile dan desktop, navigasi, tautan kontak, dan informasi lokasi/jam sebelum push.

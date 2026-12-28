@@ -70,3 +70,46 @@
      const observer=new IntersectionObserver(entries=>{if(performance.now()<lock)return;for(const entry of entries){if(entry.isIntersecting){const id=entry.target.classList.contains('hero')?'utama':entry.target.id;pick(id);}}},{rootMargin:'-18% 0px -56% 0px'});sections.forEach(s=>observer.observe(s));}
  }
 })();
+
+// First-visit static brand intro, then fade; never blocks input.
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(!document.body.classList.contains('practice-home'))return;
+ if(reduced.matches||location.hash||document.visibilityState!=='visible')return;
+ try{if(sessionStorage.getItem('practiceIntro3D'))return}catch{return}
+ const started=performance.now(),img=new Image();
+ img.src=new URL('icon.png?v=20261229brand3d',document.currentScript.src);
+ img.alt='';img.width=465;img.height=465;img.decoding='async';
+ let cancelled=false,veil=null,timer=0;
+ const finish=()=>{cancelled=true;veil?.remove();clearTimeout(timer);removeEventListener('pointerdown',finish,true);removeEventListener('keydown',finish,true);removeEventListener('wheel',finish,true);reduced.removeEventListener('change',finish)};
+ addEventListener('pointerdown',finish,{capture:true,once:true,passive:true});addEventListener('keydown',finish,{capture:true,once:true});addEventListener('wheel',finish,{capture:true,once:true,passive:true});reduced.addEventListener('change',finish,{once:true});
+ // Never cover content late on a slow/hidden tab or interrupt interaction.
+ function run(){
+   if(cancelled||reduced.matches||performance.now()-started>350||performance.now()>900||document.visibilityState!=='visible'||!img.naturalWidth){finish();return}
+   try{sessionStorage.setItem('practiceIntro3D','1')}catch{finish();return}
+   veil=document.createElement('div');veil.className='practice-intro';veil.setAttribute('aria-hidden','true');veil.append(img);
+   document.body.append(veil);veil.addEventListener('animationend',e=>{if(e.target===veil)finish()});clearTimeout(timer);timer=setTimeout(finish,2550);
+ }
+ timer=setTimeout(finish,350);
+ if(img.complete)run();else img.addEventListener('load',run,{once:true});
+})();
+
+// Brand watermark parallax: scroll-driven only, no perpetual animation or layout changes.
+(() => {
+ const body=document.body, reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(!body.matches('.practice-home,.practice-blog,.practice-article'))return;
+ let limit=1,frame=0,enabled=false;
+ const measure=()=>{limit=Math.max(1,document.documentElement.scrollHeight-innerHeight);schedule()};
+ function paint(){frame=0;if(!enabled)return;const progress=Math.max(0,Math.min(1,scrollY/limit));
+  body.style.setProperty('--brand-y',Math.round(-112*progress)+'px');
+  body.style.setProperty('--brand-x',Math.round(32*Math.sin(progress*2*Math.PI))+'px');
+  body.style.setProperty('--brand-angle',(progress*9).toFixed(2)+'deg');
+ }
+ function schedule(){if(enabled&&!frame)frame=requestAnimationFrame(paint)}
+ const observer='ResizeObserver' in window?new ResizeObserver(measure):null;
+ function toggle(){enabled=!reduced.matches;
+  if(enabled){measure();addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure,{passive:true});observer?.observe(body)}
+  else{removeEventListener('scroll',schedule);removeEventListener('resize',measure);observer?.disconnect();if(frame)cancelAnimationFrame(frame);frame=0;for(const key of ['--brand-x','--brand-y','--brand-angle'])body.style.removeProperty(key)}
+ }
+ reduced.addEventListener('change',toggle);toggle();
+})();

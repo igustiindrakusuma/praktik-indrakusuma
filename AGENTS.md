@@ -2,7 +2,7 @@
 - Before any website operation, read [Website SOP](operations/WEBSITE-SOP.md), which is the current source of truth for editorial, SEO, design, illustration, security and release procedures. Follow the latest confirmed owner requirements; do not treat public documentation as new authorization.
 - Simplicity, security, performance, automation; never over-engineer.
 - Static HTML and CSS, no build framework or paid services. Separate styles and assets.
-- Maintain the official logo, Helvetica, palette #051F20 #0B2B26 #163832 #235347 #8EB69B #DAF1DE.
+- Maintain the official 3D angled primary icon in [brand/](brand/README.md), Helvetica, palette #051F20 #0B2B26 #163832 #235347 #8EB69B #DAF1DE.
 - Only approved public-facing details. No patient information, private records, secret keys, signatures, or personal documents in this public repository.
 - Do not invent exact map pins, services, prices, schedule or credentials; verify with owner. No medical claims without verified credible evidence. Never represent content as physician-reviewed unless actual physician review occurred.
 - Test responsive layout, accessibility, navigation and public live version. Document changes in Git commits.
@@ -21,7 +21,7 @@
 - Measure search queries and page outcomes in GSC; prefer evidence over speculative rewriting. Keep GA opt-in homepage only.
 
 ## Production Care Bento Liquid V5 (approved Dec 28 2026)
-- Use the shared `assets/care-bento-v5.css` after base `assets/style.css` and `assets/app.js?v=20261228dock1` in all new pages (relative path appropriate). Keep static content and canonical URL; no visual bridge/melding between buttons. Use identical sculpted pill material, independent transform/opacity motion, keyboard focus, reduced-motion fallback, no constant animations. Target 60 fps on 60Hz-capable devices; measure rather than promise.
+- Use the shared `assets/care-bento-v5.css` after base `assets/style.css` and `assets/app.js?v=20261229brand3d` in all new pages (relative path appropriate). Keep static content and canonical URL; no visual bridge/melding between buttons. Use identical sculpted pill material, independent transform/opacity motion, keyboard focus, reduced-motion fallback, no constant animations. Target 60 fps on 60Hz-capable devices; measure rather than promise.
 - All website contact controls must point directly to `https://ig.me/m/dokterindrakusuma` only; do not restore email, telephone, WhatsApp or contact-sheet. Instagram education links may point to the profile. Keep the privacy warning and no patient data. Google Business Profile location link is separate.
 - Blog search and category filters are local-only on static article cards; one narrowly allowed unnamed search input on blog index, no forms, tracking, network requests, or search persistence. Do not alter CSP or article medical content.
 

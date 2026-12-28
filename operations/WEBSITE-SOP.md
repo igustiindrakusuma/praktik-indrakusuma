@@ -1,5 +1,5 @@
 # SOP pengelolaan website praktik dr. I G N Lanang Indrakusuma
-Revisi 1.0 — 29 Desember 2026 (WITA)
+Revisi 1.1 — 29 Desember 2026 (WITA)
 
 ## 1. Ruang lingkup dan prinsip
 Situs resmi: https://igustiindrakusuma.github.io/praktik-indrakusuma/. Repository `igustiindrakusuma/praktik-indrakusuma`, branch `main`, GitHub Pages dari `docs/`. SOP ini berlaku untuk artikel, desain, SEO, statistik agregat, dan pemeliharaan teknis. Baca juga [AGENTS.md](../AGENTS.md) dan [README](../README.md). Ambil versi terbaru sebelum setiap pekerjaan; jangan memakai template atau snapshot historis sebagai dasar rilis.
@@ -47,6 +47,7 @@ Gunakan laporan kasus jurnal asli yang telah dipublikasikan secara sah dan dibac
 - GA4 hanya statistik beranda setelah pilihan opt-in dan dapat ditarik; bukan seluruh pengunjung. GSC agregat mencakup blog tanpa tag analytics. Gunakan hanya akun personal yang berwenang, tidak akun bisnis lain; jangan mengekspor data dashboard sensitif ke repo. Jika akses gagal, jangan menebak; coba akses resmi yang telah diotorisasi, laporkan keterbatasan.
 
 ## 5. UI/UX dan integrasi profil
+- Logo utama resmi adalah ikon 3D miring (29 Desember 2026); [source of truth](../brand/README.md) berisi master SVG/PNG. Gunakan turunannya untuk semua header, footer, favicon, metadata dan desain praktik. Versi datar lama tidak dipakai. Intro beranda memakai ikon tersebut, ikon diam 2 detik kemudian fade out 400 ms, satu kali per sesi, tidak menghalangi input atau menunggu aset lambat; reduced-motion melewati animasi. Background utama memakai watermark logo 3D samar, parallax scroll berbasis transform saja, pasif/rAF terjadwal (tidak konstan), tidak menutupi teks, tidak memblokir interaksi, dan statis dengan reduced-motion.
 - Pertahankan Care Bento Liquid: logo resmi, Helvetica, palet #051F20 #0B2B26 #163832 #235347 #8EB69B #DAF1DE, hero dan bento cards; blog dengan pencarian/filter lokal dan kartu statis crawlable. Semua halaman memakai shell terbaru, bukan salinan lama. Header sticky dengan logo, review badge, dan DM. Dock bawah beranda/layanan/kunjungan/blog/menu selalu terlihat desktop dan mobile; tidak ada menu navigasi atas.
 - CTA sculpted konsisten (material, bentuk, tinggi), active inset/cekung untuk semua tombol dock, tanpa bridge antar tombol, tanpa ikon panah diagonal. Animasi transform/opacity ringan, akordion terbuka/tertutup halus (tidak tiba-tiba), interruptible, reduced-motion dan keyboard focus. Target 60 fps dengan perangkat 60 Hz yang mampu, ukur frame timing dan jangan mengklaim tanpa bukti. Tidak boleh memperlambat pembacaan atau menambah animasi konstan.
 - Periksa 320/390 px dan desktop, tidak overflow, sticky UI tidak menutupi konten, kontras, keyboard/semantik, focus, label, sentuhan. Preview untuk perubahan visual besar; perbaikan kecil tetap cek regresi.
