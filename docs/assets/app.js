@@ -1,9 +1,12 @@
 (() => {
  const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
  let opener = null;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const menuControls=$$('[data-open-sheet="menu-sheet"]');
+ function menuActive(value){menuControls.forEach(b=>{b.classList.toggle('is-active',value);b.setAttribute('aria-expanded',String(value));});}
  function closeSheet(sheet) { if (sheet?.open) sheet.close(); }
  for (const sheet of $$('dialog.sheet')) {
-   sheet.addEventListener('close', () => { document.body.classList.remove('modal-open'); sheet.style.transform=''; opener?.focus(); opener=null; });
+   sheet.addEventListener('close', () => { document.body.classList.remove('modal-open'); if(sheet.id==='menu-sheet')menuActive(false); sheet.style.transform=''; opener?.focus(); opener=null; });
    sheet.addEventListener('click', e => { if(e.target===sheet) { const r=sheet.getBoundingClientRect(); if(e.clientY<r.top || e.clientX<r.left || e.clientX>r.right) closeSheet(sheet); } });
    for(const el of $$('[data-close-sheet], a',sheet)) el.addEventListener('click',()=>closeSheet(sheet));
    const top=sheet.querySelector('.sheet-top'); let start=null,dy=0;
@@ -12,7 +15,8 @@
    function release(){if(start===null)return;if(dy>75)closeSheet(sheet);else sheet.style.transform='';start=null;dy=0;}
    top.addEventListener('pointerup',release);top.addEventListener('pointercancel',()=>{start=null;dy=0;sheet.style.transform='';});
  }
- for (const trigger of $$('[data-open-sheet]')) trigger.addEventListener('click',()=>{const sheet=document.getElementById(trigger.dataset.openSheet);if(!sheet||sheet.open)return;opener=trigger;sheet.showModal();document.body.classList.add('modal-open');sheet.querySelector('.sheet-close').focus();});
+ for (const trigger of $$('[data-open-sheet]')) trigger.addEventListener('click',e=>{const sheet=document.getElementById(trigger.dataset.openSheet);if(!sheet||sheet.open)return;e.preventDefault();opener=trigger;sheet.showModal();if(sheet.id==='menu-sheet')menuActive(true);document.body.classList.add('modal-open');sheet.querySelector('.sheet-close')?.focus();});
+ menuActive(false);
  const indicator=document.querySelector('.refresh-indicator'), refreshText=indicator?.querySelector('.refresh-text');
  let start=null, pulling=false, distance=0;
  function refresh(){if(indicator){indicator.hidden=false;refreshText.textContent='Menyegarkan…';}location.reload();}
@@ -21,25 +25,34 @@
  document.addEventListener('touchmove',e=>{if(!start)return;const dy=e.touches[0].clientY-start.y,dx=e.touches[0].clientX-start.x;if(dy<0||Math.abs(dx)>dy||scrollY>0){start=null;return;}if(dy>12){pulling=true;distance=dy;if(e.cancelable)e.preventDefault();indicator.hidden=false;refreshText.textContent=distance>=90?'Lepaskan untuk menyegarkan':'Tarik untuk menyegarkan';}},{passive:false});
  document.addEventListener('touchend',()=>{if(pulling&&distance>=90){refresh();return;}if(indicator)indicator.hidden=true;start=null;pulling=false;},{passive:true});
  document.addEventListener('touchcancel',()=>{start=null;pulling=false;if(indicator)indicator.hidden=true;},{passive:true});
+ // Static article catalog is already generated and crawlable. Filter the existing DOM locally; no search requests or persistence.
  const blog=document.querySelector('[data-blog-feed]');
  if(blog){
-   const grid=blog.querySelector('.blog-grid:not(.blog-skeleton)'), skeleton=blog.querySelector('.blog-skeleton'), empty=blog.querySelector('.blog-empty'), status=blog.querySelector('[role=status]');
-   async function loadArticles(){
-     const hasStatic=grid.children.length>0;skeleton.hidden=hasStatic;grid.hidden=!hasStatic;empty.hidden=true;blog.setAttribute('aria-busy','true');status.textContent='Memuat artikel…';
-     try{const response=await fetch('articles.json',{cache:'no-cache'});if(!response.ok)throw Error('Tidak dapat memuat artikel');const articles=await response.json();if(!Array.isArray(articles))throw Error('Format artikel tidak valid');
-       grid.replaceChildren();
-       for(const item of articles){if(!/^[a-z0-9-]+\.html$/.test(item.href))continue;const a=document.createElement('a');a.className='blog-card';a.href=item.href;for(const [tag,cls,value] of [['p','category',item.category],['h3','',item.title],['p','',item.excerpt],['span','text-link','Baca artikel →']]){const el=document.createElement(tag);el.className=cls;el.textContent=value;a.append(el);}grid.append(a);}
-       if(grid.children.length){grid.hidden=false;status.textContent='Artikel tersedia';}else{empty.hidden=false;status.textContent='Belum ada artikel yang diterbitkan';}
-     }catch(e){if(grid.children.length){grid.hidden=false;status.textContent='Menampilkan daftar artikel tersimpan';}else{empty.hidden=false;empty.querySelector('h3').textContent='Artikel belum dapat dimuat';empty.querySelector('p').textContent='Coba segarkan halaman untuk memuat lagi.';status.textContent='Pemuatan gagal';}}
-     finally{skeleton.hidden=true;blog.setAttribute('aria-busy','false');}
+   const controls=blog.querySelector('.blog-controls'),search=blog.querySelector('#article-search'),filter=blog.querySelector('.filterbar'),status=blog.querySelector('[role=status]');
+   const cards=$$('.blog-grid:not(.blog-skeleton) .blog-card',blog);
+   if(controls&&search&&filter&&status){
+     controls.hidden=false;let selected='';const cats=[...new Set(cards.map(c=>c.querySelector('.category')?.textContent.trim()).filter(Boolean))];
+     function render(){const q=search.value.trim().toLocaleLowerCase('id');let visible=0;for(const c of cards){const category=c.querySelector('.category')?.textContent.trim();const show=(!selected||category===selected)&&(!q||c.textContent.toLocaleLowerCase('id').includes(q));c.hidden=!show;if(show)visible++}status.textContent=visible+' artikel ditemukan'+(visible?'':'. Coba kata pencarian lain.')}
+     for(const category of ['',...cats]){const button=document.createElement('button');button.type='button';button.textContent=category?category.toLocaleLowerCase('id').replace(/(^|\s)\S/g,x=>x.toUpperCase()):'Semua';button.setAttribute('aria-pressed',String(!category));button.addEventListener('click',()=>{selected=category;for(const b of filter.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));render()});filter.append(button)}
+     search.addEventListener('input',render);render();
    }
-   loadArticles();
+   blog.setAttribute('aria-busy','false');
  }
- // Highlight the section actually in view on the homepage.
- const home=document.querySelector('.hero');
- if(home&&'IntersectionObserver' in window){
-  const dock=$$('.bottom-nav a[href^="./#"]');const sections=[home,document.getElementById('layanan'),document.getElementById('kunjungan')].filter(Boolean);
-  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){const id=entry.target===home?'utama':entry.target.id;dock.forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}}},{rootMargin:'-20% 0px -60% 0px'});
-  sections.forEach(s=>observer.observe(s));
+ // Local accordion animation: semantic details, one bounded measured height transition, interruptible.
+ const accordionStates=new WeakMap();
+ for(const d of $$('.faq details')){const summary=d.querySelector('summary');summary?.addEventListener('click',e=>{
+   if(reduced.matches||!d.animate)return;e.preventDefault();const old=accordionStates.get(d),next=old?!old.opening:!d.open,startHeight=d.getBoundingClientRect().height;old?.animation.cancel();d.style.height='auto';d.style.overflow='hidden';d.open=next;const targetHeight=d.getBoundingClientRect().height;d.open=true;d.style.height=startHeight+'px';
+   const animation=d.animate([{height:startHeight+'px'},{height:targetHeight+'px'}],{duration:340,easing:'cubic-bezier(.22,.8,.24,1)',fill:'both'});const token={animation,opening:next};accordionStates.set(d,token);animation.onfinish=()=>{if(accordionStates.get(d)!==token)return;d.open=next;animation.cancel();d.style.height='';d.style.overflow='';accordionStates.delete(d)};
+ })}
+ // Immediate selected state on click, then follow visible section after scrolling.
+ const home=document.querySelector('.practice-home');
+ if(home){
+   const nav=$$('.bottom-nav a[href^="./#"],.desktop-nav a[href^="./#"]');let lock=0;
+   function pick(id){nav.forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+   for(const a of nav)a.addEventListener('click',()=>{lock=performance.now()+650;pick(a.hash.slice(1))});
+   for(const a of $$('.menu-sheet a, #menu-sheet a[href^="./#"],.hero-actions a[href^="#"],.actions a[href="#layanan"]'))a.addEventListener('click',()=>{if(a.hash){lock=performance.now()+650;pick(a.hash.slice(1))}});
+   if(location.hash&&['#utama','#layanan','#kunjungan'].includes(location.hash))pick(location.hash.slice(1));
+   if('IntersectionObserver' in window){const sections=[home.querySelector('.hero'),document.getElementById('layanan'),document.getElementById('kunjungan')].filter(Boolean);
+     const observer=new IntersectionObserver(entries=>{if(performance.now()<lock)return;for(const entry of entries){if(entry.isIntersecting){const id=entry.target.classList.contains('hero')?'utama':entry.target.id;pick(id);}}},{rootMargin:'-18% 0px -56% 0px'});sections.forEach(s=>observer.observe(s));}
  }
 })();

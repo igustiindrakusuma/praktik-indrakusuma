@@ -52,7 +52,10 @@ def check_page(path):
     scripts=[]
     for i,(tag,attrs) in enumerate(tags):
         require(not any(k.startswith('on') or k=='style' for k in attrs),path,'inline handler/style')
-        require(tag not in ('form','input','textarea','iframe','object','embed','style','base'),path,f'forbidden element {tag}')
+        require(tag not in ('form','textarea','iframe','object','embed','style','base'),path,f'forbidden element {tag}')
+        if tag=='input':
+            # Only the static, unnamed blog search; no form and no analytics on this page.
+            require(path == DOCS/'blog'/'index.html' and attrs.get('id')=='article-search' and attrs.get('type')=='search' and attrs.get('autocomplete')=='off' and not any(k in attrs for k in ('name','value','form','formaction')),path,'unexpected input or submission path')
         if tag in ('script','link','img'):
             require(csp[0][0]<i,path,'resource before CSP')
         for key in ('href','src','action','poster','data'):
@@ -75,6 +78,11 @@ def check_page(path):
         if tag=='a' and attrs.get('target')=='_blank':
             require({'noopener','noreferrer'}.issubset(attrs.get('rel','').split()),path,'external link missing noreferrer/noopener')
     require(('assets/analytics.js' in scripts)==home,path,'analytics scope mismatch')
+    dm_links=[a for t,a in tags if t=='a' and 'fab' in a.get('class','').split()]
+    require(len(dm_links)==1 and dm_links[0].get('href')=='https://ig.me/m/dokterindrakusuma',path,'FAB must link directly to Instagram DM')
+    require(not any(t=='dialog' and a.get('id')=='contact-sheet' for t,a in tags),path,'obsolete contact dialog')
+    require(not any(t=='a' and a.get('href','').lower().startswith(('mailto:','tel:','https://wa.me/')) for t,a in tags),path,'non-DM contact route')
+    require(any(t=='link' and a.get('rel')=='stylesheet' and urlsplit(a.get('href','')).path.endswith('assets/care-bento-v5.css') for t,a in tags),path,'missing approved visual stylesheet')
     if not home:
         require(not re.search(r'googletagmanager|google-analytics\.com|G-3G1E5JFB8F',src,re.I),path,'tracking reference on blog')
     for block in re.findall(r'<script\s+type="application/ld\+json"[^>]*>(.*?)</script>',src,flags=re.S|re.I):
