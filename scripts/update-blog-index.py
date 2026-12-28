@@ -43,3 +43,7 @@ for url in [BASE,BASE+"blog/"]+[BASE+"blog/"+c["href"] for c in cards]:
 ET.indent(urlset)
 ET.ElementTree(urlset).write(ROOT/"sitemap.xml",encoding="utf-8",xml_declaration=True)
 print(f"PASS {len(cards)} crawlable cards, {len(cards)+2} canonical sitemap URLs")
+
+# Apply the canonical privacy policy to new pages before publication.
+from security_check import run as check_security
+check_security(apply=True)

@@ -18,3 +18,8 @@ Situs informasi publik praktik dokter umum di Sukawati, Gianyar. HTML/CSS statis
 - Measurement ID publik bukan kredensial. Jangan simpan API secret atau data pribadi di repo.
 
 - Uji kontrak persetujuan dan sanitasi dengan `node scripts/test-analytics.cjs` sebelum mengubah script.
+
+## Security
+All public HTML pages use a restrictive Content Security Policy and no-referrer. Google Analytics is allowed only on the opt-in homepage, using the [Google non-ad Analytics CSP guidance](https://developers.google.com/tag-platform/security/guides/csp). All other pages allow local resources only. No inline executable JavaScript, forms, external embeds or advertising tags. HTTPS/HSTS are supplied by GitHub Pages. Meta CSP does not enforce frame-ancestors, and GitHub Pages custom response headers are not configured.
+ 
+Before publishing, run `python3 scripts/security_check.py --apply` and `node scripts/test-analytics.cjs`. The security workflow checks every main push and pull request with read-only permission, standard free runners and no new runtime services. The checker flags common secret patterns (not an exhaustive secret scanner); do not introduce credentials or sensitive records. A failing check reports a problem; branch-source Pages deployment remains independent of this workflow.

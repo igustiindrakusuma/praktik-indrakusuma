@@ -7,3 +7,9 @@
 - Test responsive layout, accessibility, navigation and public live version. Document changes in Git commits.
 
 - Analytics hanya di beranda dengan opt-in; tolak sebelum pemuatan tag, dapat ditarik. Tidak ada Google tag pada blog/artikel, data identitas, informasi kesehatan, klik kontak, formulir, query URL atau iklan. Pertahankan pengaturan GA4 minim data.
+
+## Static website security
+- Run `python3 scripts/security_check.py --apply` and `node scripts/test-analytics.cjs` before every publish. The blog generator applies the same security policy automatically. A read-only GitHub Actions check repeats these validations on pushes and PRs.
+- Every page has enforced meta CSP before resources, no-referrer, local assets, no inline executable code, remote frames, forms, or mixed content. Only the opt-in homepage may load the Google Analytics endpoints documented for non-ad Analytics; blog/article pages must never load tracking.
+- Do not weaken CSP for new features. Keep patient data, private files and credentials out of the public repo and its history. No paid security tooling or new runtime service.
+- GitHub Pages does not let this meta policy enforce frame-ancestors or provide custom response headers; do not claim otherwise.

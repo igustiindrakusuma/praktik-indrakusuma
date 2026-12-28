@@ -1,0 +1,28 @@
+name: Static site security
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Security policy and credential checks
+        run: python3 scripts/security_check.py
+      - name: Consent and privacy regression
+        run: |
+          node --check docs/assets/app.js
+          node --check docs/assets/analytics.js
+          node scripts/test-analytics.cjs
+      - name: SEO manifest consistency
+        run: |
+          python3 scripts/update-blog-index.py
+          git diff --exit-code -- docs
