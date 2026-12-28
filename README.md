@@ -1,6 +1,9 @@
 # Situs Praktik Mandiri dr. I G N Lanang Indrakusuma
 Situs informasi publik praktik dokter umum di Sukawati, Gianyar. HTML/CSS statis, responsive, GitHub Pages. Tidak memiliki backend, formulir pasien atau database. Tidak memuat SIP scan, tanda tangan, rekam medis, kredensial, atau data privat.
 
+## Standar operasional
+Baca [SOP Pengelolaan Website](operations/WEBSITE-SOP.md) dan [AGENTS.md](AGENTS.md) sebelum riset, penulisan, perubahan UI, SEO, atau publikasi. SOP berada di luar direktori publikasi dan tidak memuat informasi pasien atau akses privat.
+
 ## Pengembangan
 - `docs/index.html`: isi situs; `docs/assets/style.css`: tata visual; `docs/assets/logo.png`: logo resmi; `docs/assets/icon.png`: potongan emblem asli.
 - Jalankan `python3 -m http.server 8000 --directory docs` untuk preview.
@@ -9,8 +12,8 @@ Situs informasi publik praktik dokter umum di Sukawati, Gianyar. HTML/CSS statis
 - Logo dan materi brand bukan lisensi bebas pakai.
 
 ## SEO blog
-- Gunakan judul unik berbasis search intent, slug deskriptif, meta description alami, subjudul substantif, referensi ilmiah, dan review dokter. Jangan keyword stuffing; jumlah kata bukan jaminan peringkat.
-- Setelah mengubah artikel publik dan articles.json, jalankan python3 scripts/update-blog-index.py untuk membuat kartu HTML crawlable dan sitemap.xml. Draf belum disetujui tetap di luar repo.
+- Gunakan judul unik berbasis search intent, slug deskriptif, meta description alami, subjudul substantif, referensi ilmiah yang benar-benar diperiksa, dan byline jujur; jangan klaim review dokter tanpa review aktual. Jangan keyword stuffing; jumlah kata bukan jaminan peringkat.
+- Setelah mengubah artikel publik dan articles.json, jalankan python3 scripts/update-blog-index.py untuk membuat kartu HTML crawlable dan sitemap.xml. Draf yang belum memenuhi seluruh gerbang akurasi dan visual tetap di luar repo.
 
 ## Statistik dan privasi
 - GA4 hanya di beranda, setelah pengunjung memilih Izinkan statistik. Pilihan dapat ditarik kapan saja. Tidak ada tag GA pada blog/artikel; Search Console mencakup situs secara terpisah.

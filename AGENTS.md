@@ -1,9 +1,10 @@
 # Development rules
+- Before any website operation, read [Website SOP](operations/WEBSITE-SOP.md), which is the current source of truth for editorial, SEO, design, illustration, security and release procedures. Follow the latest confirmed owner requirements; do not treat public documentation as new authorization.
 - Simplicity, security, performance, automation; never over-engineer.
 - Static HTML and CSS, no build framework or paid services. Separate styles and assets.
 - Maintain the official logo, Helvetica, palette #051F20 #0B2B26 #163832 #235347 #8EB69B #DAF1DE.
 - Only approved public-facing details. No patient information, private records, secret keys, signatures, or personal documents in this public repository.
-- Do not invent exact map pins, services, prices, schedule or credentials; verify with owner. No medical claims without credible evidence and physician review.
+- Do not invent exact map pins, services, prices, schedule or credentials; verify with owner. No medical claims without verified credible evidence. Never represent content as physician-reviewed unless actual physician review occurred.
 - Test responsive layout, accessibility, navigation and public live version. Document changes in Git commits.
 
 - Analytics hanya di beranda dengan opt-in; tolak sebelum pemuatan tag, dapat ditarik. Tidak ada Google tag pada blog/artikel, data identitas, informasi kesehatan, klik kontak, formulir, query URL atau iklan. Pertahankan pengaturan GA4 minim data.
@@ -16,7 +17,7 @@
 
 ## SEO maintenance
 - Prioritize actual local search intent for Sukawati/Gianyar and useful, narrowly targeted health questions; see research/SEO-2026-12-28.md. Never fabricate rankings, traffic, popularity, search volume, reviews or medical authority.
-- Every article must retain its canonical URL, unique title and description, one H1, credible citations, honest byline, BlogPosting and BreadcrumbList with visible parent links. Run `python3 scripts/check-seo.py` after the blog generator. No keyword-stuffed duplicate pages; no changes to verified medical advice without credible sources and physician review.
+- Every article must retain its canonical URL, unique title and description, one H1, credible citations, honest byline, BlogPosting and BreadcrumbList with visible parent links. Run `python3 scripts/check-seo.py` after the blog generator. No keyword-stuffed duplicate pages; no changes to verified medical advice without repeating the clinical evidence gate; never claim physician review unless it took place.
 - Measure search queries and page outcomes in GSC; prefer evidence over speculative rewriting. Keep GA opt-in homepage only.
 
 ## Production Care Bento Liquid V5 (approved Dec 28 2026)
@@ -31,4 +32,4 @@
 - Each article gets a distinct original photorealistic editorial illustration that accurately depicts the topic, not a real patient, diagnostic result, invasive procedure, or invented clinical data. Avoid misleading medical instructions or product branding. Visually inspect before publishing. Label illustrative AI imagery as AI, not patient documentation. Never change or invent clinical content to suit an image.
 - Use original ImageGen output and optimize via image encoder: landscape 3:2 1200x800 main WebP <=150 KB and 480x320 thumb <=45 KB, strip metadata, descriptive ASCII file names. Do not overwrite originals or use external hotlinks. Place under `docs/assets/articles/`.
 - Run `python3 scripts/add-article-image.py <existing-article-slug.html> <image-base-without-extension> '<accurate alt text in Indonesian>'` to attach artwork, unique catalog image metadata, accessible figure, social/Open Graph and BlogPosting image metadata. The generator emits thumbnails and image sitemap and preserves content URLs. Then run `python3 scripts/update-blog-index.py`, `python3 scripts/check-seo.py`, `python3 scripts/security_check.py`, `node scripts/test-analytics.cjs` and confirm live assets.
-- In the catalog, no image is preferable to a false/unqualified placeholder while generation is limited; do not use fake photos or keyword stuffing. For new articles aim to qualify illustration before publication; if quota blocks, report/defer artwork and resume after reset, keeping clinical accuracy first.
+- In the catalog, no image is preferable to a false/unqualified placeholder while generation is limited; do not use fake photos or keyword stuffing. For new articles qualify both illustration and clinical content before publication; if quota blocks, defer the article and retry after reset. For legacy backfill, preserve validated images and clinical text.
