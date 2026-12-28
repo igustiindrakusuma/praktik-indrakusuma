@@ -81,6 +81,10 @@ def check_page(path):
     dm_links=[a for t,a in tags if t=='a' and 'fab' in a.get('class','').split()]
     require(len(dm_links)==1 and dm_links[0].get('href')=='https://ig.me/m/dokterindrakusuma',path,'FAB must link directly to Instagram DM')
     require(not any(t=='dialog' and a.get('id')=='contact-sheet' for t,a in tags),path,'obsolete contact dialog')
+    require('↗' not in src,path,'diagonal arrow in site UI')
+    require(not any(t=='nav' and 'desktop-nav' in a.get('class','').split() for t,a in tags),path,'top nav must not return')
+    require(sum(t=='nav' and 'bottom-nav' in a.get('class','').split() for t,a in tags)==1,path,'missing bottom dock')
+    require(sum(t=='a' and 'google-review' in a.get('class','').split() for t,a in tags)==1,path,'missing shared Google review badge')
     require(not any(t=='a' and a.get('href','').lower().startswith(('mailto:','tel:','https://wa.me/')) for t,a in tags),path,'non-DM contact route')
     require(any(t=='link' and a.get('rel')=='stylesheet' and urlsplit(a.get('href','')).path.endswith('assets/care-bento-v5.css') for t,a in tags),path,'missing approved visual stylesheet')
     if not home:

@@ -21,7 +21,8 @@ for card in cards:
     url=BASE+"blog/"+slug
     assert f'rel="canonical" href="{url}"' in (BLOG/slug).read_text(), slug
     e=html.escape
-    rendered.append(f'<a class="blog-card" href="{e(slug,quote=True)}"><p class="category">{e(card["category"])}</p><h3>{e(card["title"])}</h3><p>{e(card["excerpt"])}</p><span class="text-link">Baca artikel →</span></a>')
+    icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>'
+    rendered.append(f'<a class="blog-card" href="{e(slug,quote=True)}"><div class="card-top"><span class="card-icon">{icon}</span><p class="category">{e(card["category"])}</p></div><h3>{e(card["title"])}</h3><p class="article-excerpt">{e(card["excerpt"])}</p><span class="text-link article-action">Baca artikel</span></a>')
 index=BLOG/"index.html"
 s=index.read_text()
 start="<!-- BEGIN STATIC BLOG CARDS -->"

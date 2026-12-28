@@ -25,14 +25,28 @@
  document.addEventListener('touchmove',e=>{if(!start)return;const dy=e.touches[0].clientY-start.y,dx=e.touches[0].clientX-start.x;if(dy<0||Math.abs(dx)>dy||scrollY>0){start=null;return;}if(dy>12){pulling=true;distance=dy;if(e.cancelable)e.preventDefault();indicator.hidden=false;refreshText.textContent=distance>=90?'Lepaskan untuk menyegarkan':'Tarik untuk menyegarkan';}},{passive:false});
  document.addEventListener('touchend',()=>{if(pulling&&distance>=90){refresh();return;}if(indicator)indicator.hidden=true;start=null;pulling=false;},{passive:true});
  document.addEventListener('touchcancel',()=>{start=null;pulling=false;if(indicator)indicator.hidden=true;},{passive:true});
+ // One small same-origin public aggregate, maintained by the daily SEO workflow. No external API or personal data.
+ const reviewLink=document.querySelector('.google-review');
+ if(reviewLink){
+   const app=document.querySelector('script[src*="assets/app.js"]');
+   if(app){const url=new URL('review-summary.json',app.src);
+     if(url.origin===location.origin)fetch(url,{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('review summary');return r.json()}).then(data=>{
+       const n=data.reviewCount,r=data.rating;const valid=Number.isInteger(n)&&n>=0&&((n===0&&r===null)||(n>0&&typeof r==='number'&&Number.isFinite(r)&&r>=1&&r<=5));
+       if(!valid||data.profileUrl!==reviewLink.href||!/^\d{4}-\d{2}-\d{2}$/.test(data.checkedDate))return;
+       reviewLink.dataset.reviewCount=String(n);reviewLink.dataset.reviewRating=r===null?'':String(r);
+       if(n===0){reviewLink.querySelector('.review-value').textContent='0 ulasan';reviewLink.querySelector('.review-label').textContent='Google';reviewLink.setAttribute('aria-label','Ulasan Google: belum ada rating, 0 ulasan')}else{const rate=r.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});reviewLink.querySelector('.review-value').textContent=rate+'/5';reviewLink.querySelector('.review-label').textContent=n.toLocaleString('id-ID')+' ulasan';reviewLink.setAttribute('aria-label','Rating Google '+rate+' dari 5, '+n+' ulasan')}
+       reviewLink.title='Diperiksa '+data.checkedDate;
+     }).catch(()=>{});
+   }
+ }
  // Static article catalog is already generated and crawlable. Filter the existing DOM locally; no search requests or persistence.
  const blog=document.querySelector('[data-blog-feed]');
  if(blog){
    const controls=blog.querySelector('.blog-controls'),search=blog.querySelector('#article-search'),filter=blog.querySelector('.filterbar'),status=blog.querySelector('[role=status]');
-   const cards=$$('.blog-grid:not(.blog-skeleton) .blog-card',blog);
+   const cards=$$('.blog-grid:not(.blog-skeleton) .blog-card',blog),grid=blog.querySelector('.blog-grid:not(.blog-skeleton)');
    if(controls&&search&&filter&&status){
-     controls.hidden=false;let selected='';const cats=[...new Set(cards.map(c=>c.querySelector('.category')?.textContent.trim()).filter(Boolean))];
-     function render(){const q=search.value.trim().toLocaleLowerCase('id');let visible=0;for(const c of cards){const category=c.querySelector('.category')?.textContent.trim();const show=(!selected||category===selected)&&(!q||c.textContent.toLocaleLowerCase('id').includes(q));c.hidden=!show;if(show)visible++}status.textContent=visible+' artikel ditemukan'+(visible?'':'. Coba kata pencarian lain.')}
+     controls.hidden=false;filter.hidden=false;let selected='';const cats=[...new Set(cards.map(c=>c.querySelector('.category')?.textContent.trim()).filter(Boolean))];
+     function render(){const q=search.value.trim().toLocaleLowerCase('id');let visible=0;for(const c of cards){const category=c.querySelector('.category')?.textContent.trim();const show=(!selected||category===selected)&&(!q||c.textContent.toLocaleLowerCase('id').includes(q));c.hidden=!show;if(show)visible++}grid?.classList.toggle('filtered',Boolean(q||selected));status.textContent=visible+' artikel ditemukan'+(visible?'':'. Coba kata pencarian lain.')}
      for(const category of ['',...cats]){const button=document.createElement('button');button.type='button';button.textContent=category?category.toLocaleLowerCase('id').replace(/(^|\s)\S/g,x=>x.toUpperCase()):'Semua';button.setAttribute('aria-pressed',String(!category));button.addEventListener('click',()=>{selected=category;for(const b of filter.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));render()});filter.append(button)}
      search.addEventListener('input',render);render();
    }
