@@ -13,3 +13,8 @@
 - Every page has enforced meta CSP before resources, no-referrer, local assets, no inline executable code, remote frames, forms, or mixed content. Only the opt-in homepage may load the Google Analytics endpoints documented for non-ad Analytics; blog/article pages must never load tracking.
 - Do not weaken CSP for new features. Keep patient data, private files and credentials out of the public repo and its history. No paid security tooling or new runtime service.
 - GitHub Pages does not let this meta policy enforce frame-ancestors or provide custom response headers; do not claim otherwise.
+
+## SEO maintenance
+- Prioritize actual local search intent for Sukawati/Gianyar and useful, narrowly targeted health questions; see research/SEO-2026-12-28.md. Never fabricate rankings, traffic, popularity, search volume, reviews or medical authority.
+- Every article must retain its canonical URL, unique title and description, one H1, credible citations, honest byline, BlogPosting and BreadcrumbList with visible parent links. Run `python3 scripts/check-seo.py` after the blog generator. No keyword-stuffed duplicate pages; no changes to verified medical advice without credible sources and physician review.
+- Measure search queries and page outcomes in GSC; prefer evidence over speculative rewriting. Keep GA opt-in homepage only.

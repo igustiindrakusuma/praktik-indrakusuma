@@ -25,4 +25,5 @@ jobs:
       - name: SEO manifest consistency
         run: |
           python3 scripts/update-blog-index.py
+          python3 scripts/check-seo.py
           git diff --exit-code -- docs
