@@ -4,7 +4,7 @@ Disetujui pemilik 29 Desember 2026 (WITA); arah perspektif direvisi ke kanan pad
 - **Sumber kebenaran:** [primary-icon.svg](primary-icon.svg) (master vektor dengan siluet empat kelopak asli, perspektif ke kanan (X 22°, Y +34°) dan kedalaman 3D, palet hijau resmi, tanpa latar).
 - [primary-icon.png](primary-icon.png) adalah ekspor master transparan 2048 × 2048 untuk penggunaan digital.
 - Website menggunakan turunan transparan [icon.png](../docs/assets/icon.png) (465 × 465) dan [logo.png](../docs/assets/logo.png) (2160 × 465, ikon 3D + wordmark/Helvetica lama). Jangan membuat logo ulang atau memakai versi datar lama. Turunan harus mengikuti master ini; pertahankan wordmark, nama, palet, dan proporsi.
-- Animasi beranda memakai ikon 3D resmi, diam selama 2 detik, kemudian fade out 400 ms, hanya pada kunjungan awal sesi yang layak; preferensi reduced motion dan interaksi pengunjung mendahului animasi. Tidak ada library atau video. Background memakai watermark ikon 3D lebih tegas di pojok kanan bawah dengan parallax saat scroll; reduced-motion menjadi statis.
+- Animasi beranda memakai ikon 3D resmi, diam selama 2 detik, kemudian fade out 400 ms, hanya pada kunjungan awal sesi yang layak; preferensi reduced motion dan interaksi pengunjung mendahului animasi. Tidak ada library atau video. Background hero menggunakan master resmi di belakang tulisan, bukan foto. Parallax global menggunakan [parallax-front.svg](parallax-front.svg), turunan 3D tampak depan (Y 0°, X −14°, bukan master pengganti) dan [PNG web](../docs/assets/parallax-front.png), bergerak kiri bawah ke kanan atas dan berputar clockwise 180° sepanjang scroll; reduced-motion statis.
 
 ## Integritas master
 | File | SHA-256 |

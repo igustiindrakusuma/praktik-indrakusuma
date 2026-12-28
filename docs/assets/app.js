@@ -101,15 +101,13 @@
  let limit=1,frame=0,enabled=false;
  const measure=()=>{limit=Math.max(1,document.documentElement.scrollHeight-innerHeight);schedule()};
  function paint(){frame=0;if(!enabled)return;const progress=Math.max(0,Math.min(1,scrollY/limit));
-  body.style.setProperty('--brand-y',Math.round(-112*progress)+'px');
-  body.style.setProperty('--brand-x',Math.round(32*Math.sin(progress*2*Math.PI))+'px');
-  body.style.setProperty('--brand-angle',(progress*9).toFixed(2)+'deg');
+  body.style.setProperty('--brand-progress',progress.toFixed(5));
  }
  function schedule(){if(enabled&&!frame)frame=requestAnimationFrame(paint)}
  const observer='ResizeObserver' in window?new ResizeObserver(measure):null;
  function toggle(){enabled=!reduced.matches;
   if(enabled){measure();addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure,{passive:true});observer?.observe(body)}
-  else{removeEventListener('scroll',schedule);removeEventListener('resize',measure);observer?.disconnect();if(frame)cancelAnimationFrame(frame);frame=0;for(const key of ['--brand-x','--brand-y','--brand-angle'])body.style.removeProperty(key)}
+  else{removeEventListener('scroll',schedule);removeEventListener('resize',measure);observer?.disconnect();if(frame)cancelAnimationFrame(frame);frame=0;body.style.removeProperty('--brand-progress')}
  }
  reduced.addEventListener('change',toggle);toggle();
 })();

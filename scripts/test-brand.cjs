@@ -16,3 +16,19 @@ for(const options of [{home:false},{reduced:true},{stored:true},{hash:'#kunjunga
 const click=scenario();click.listeners.get('pointerdown')();assert.equal(click.overlays.length,0);
 const fail=scenario();fail.timeout().fn();assert.equal(fail.overlays.length,0);
 console.log('PASS static 2-second icon + 400ms fade; first session, reduced motion, blog, repeat, hash, slow load, interrupt, fail-safe.');
+
+const parallax=fs.readFileSync('docs/assets/app.js','utf8').split('// Brand watermark parallax:')[1].split('// Section-level reveal:')[0].replace(/^.*\n/,'');
+assert.match(css,/left:0;bottom:var\(--brand-bottom\);width:var\(--brand-mark-size\)/);
+assert.match(css,/parallax-front\.png\?v=20261229front/);
+assert.match(css,/rotate\(calc\(180deg \* var\(--brand-progress\)\)\)/);
+assert.match(css,/\.practice-home \.hero-copy::before\{left:-7%;right:auto;top:0/);
+assert.doesNotMatch(css,/\.practice-home \.hero::before/);
+const hooks=new Map(),vals=new Map(),frames=new Map(),mq={matches:false,addEventListener(k,fn){hooks.set('motion',fn)}};
+let n=0;
+const ctx={matchMedia:()=>mq,document:{documentElement:{scrollHeight:3000},body:{matches:()=>true,style:{setProperty:(k,v)=>vals.set(k,v),removeProperty:k=>vals.delete(k)}}},innerHeight:1000,scrollY:0,window:{},addEventListener:(k,fn)=>hooks.set(k,fn),removeEventListener:k=>hooks.delete(k),requestAnimationFrame:fn=>{frames.set(++n,fn);return n},cancelAnimationFrame:id=>frames.delete(id)};
+const flush=()=>{for(const [id,fn] of [...frames]){frames.delete(id);fn()}};
+vm.runInNewContext(parallax,ctx);assert.equal(frames.size,1);flush();assert.equal(vals.get('--brand-progress'),'0.00000');assert.equal(frames.size,0);
+for(const [y,progress] of [[1000,'0.50000'],[2000,'1.00000'],[4000,'1.00000'],[500,'0.25000'],[-10,'0.00000']]){ctx.scrollY=y;hooks.get('scroll')();hooks.get('scroll')();assert.equal(frames.size,1);flush();assert.equal(vals.get('--brand-progress'),progress);assert.equal(frames.size,0)}
+hooks.get('scroll')();mq.matches=true;hooks.get('motion')();assert.equal(frames.size,0);assert.equal(vals.has('--brand-progress'),false);assert.equal(hooks.has('scroll'),false);
+mq.matches=false;hooks.get('motion')();flush();assert.equal(vals.get('--brand-progress'),'0.00000');
+console.log('PASS front-facing parallax: diagonal progress, clockwise rotation, reverse scroll, clamping, single-frame scheduling, reduced motion and separate hero watermark.');

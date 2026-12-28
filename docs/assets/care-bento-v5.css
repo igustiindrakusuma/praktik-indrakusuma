@@ -53,17 +53,18 @@ body{padding-bottom:calc(94px + env(safe-area-inset-bottom))}.bottom-nav{display
 .practice-intro img{display:block;width:clamp(165px,49vw,240px);height:auto}
 @keyframes practice-intro-fade{0%,83.3333%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.practice-intro{display:none!important}}
-/* Bottom-right, higher-contrast brand watermark; only transforms change while scrolling. */
-body:is(.practice-home,.practice-blog,.practice-article){isolation:isolate;--brand-y:0px;--brand-x:0px;--brand-angle:0deg}
-body:is(.practice-home,.practice-blog,.practice-article)::before{content:"";position:fixed;right:-2vw;bottom:calc(45px + env(safe-area-inset-bottom));width:min(50vw,660px);aspect-ratio:1;background:url("icon.png?v=20261229brandright") center/contain no-repeat;opacity:.21;z-index:-1;pointer-events:none;transform:translate3d(calc(var(--brand-x)*.45),calc(var(--brand-y)*.45),0) rotate(var(--brand-angle))}
+/* Global scroll-only front-facing 3D watermark; official angled mark remains in hero. */
+body:is(.practice-home,.practice-blog,.practice-article){isolation:isolate;--brand-progress:0;--brand-mark-size:min(55vw,660px,68vh);--brand-view-height:100vh;--brand-bottom:calc(45px + env(safe-area-inset-bottom));--brand-top:82px}
+@supports(height:100svh){body:is(.practice-home,.practice-blog,.practice-article){--brand-view-height:100svh;--brand-mark-size:min(55vw,660px,68svh)}}
+body:is(.practice-home,.practice-blog,.practice-article)::before{content:"";position:fixed;left:0;bottom:var(--brand-bottom);width:var(--brand-mark-size);aspect-ratio:1;background:url("parallax-front.png?v=20261229front") center/contain no-repeat;opacity:.21;z-index:-1;pointer-events:none;transform:translate3d(calc((100vw - var(--brand-mark-size))*var(--brand-progress)),calc(min(0px,var(--brand-mark-size) + var(--brand-bottom) + var(--brand-top) - var(--brand-view-height))*var(--brand-progress)),0) rotate(calc(180deg * var(--brand-progress)))}
 .practice-home .hero,.practice-blog .library-hero{position:relative;isolation:isolate;overflow:hidden}
-.practice-blog .library-hero::before,.practice-home .hero-copy::before{content:"";position:absolute;z-index:-1;pointer-events:none;right:-6%;bottom:-12%;width:clamp(280px,49vw,570px);aspect-ratio:1;background:url("icon.png?v=20261229brandright") center/contain no-repeat;filter:brightness(3.6);opacity:.27;transform:translate3d(calc(var(--brand-x)*.45),calc(var(--brand-y)*.45),0) rotate(var(--brand-angle))}
+.practice-blog .library-hero::before,.practice-home .hero-copy::before{content:"";position:absolute;z-index:-1;pointer-events:none;right:-6%;bottom:-12%;width:clamp(280px,49vw,570px);aspect-ratio:1;background:url("icon.png?v=20261229brandright") center/contain no-repeat;filter:brightness(3.6);opacity:.27}
 .practice-home .hero-copy{position:relative;isolation:isolate}
 .practice-home .hero-copy::before{left:-7%;right:auto;top:0;bottom:auto;width:min(100%,570px);height:100%;aspect-ratio:auto;background-position:left center;filter:brightness(3.1);opacity:.19}
 body.practice-article::before{opacity:.14}
-@media(max-width:800px){body:is(.practice-home,.practice-blog,.practice-article)::before{right:-7vw;bottom:calc(48px + env(safe-area-inset-bottom));width:min(86vw,420px)}.practice-blog .library-hero::before{right:-13%;bottom:-3%;width:clamp(240px,76vw,400px);opacity:.24}.practice-home .hero-copy::before{left:-6%;width:100%;opacity:.18}}
-@media(prefers-reduced-motion:reduce){body:is(.practice-home,.practice-blog,.practice-article)::before{transform:none}.practice-home .hero-copy::before,.practice-blog .library-hero::before{transform:none}}
-
+@media(max-width:800px){body:is(.practice-home,.practice-blog,.practice-article){--brand-bottom:calc(48px + env(safe-area-inset-bottom));--brand-mark-size:min(86vw,420px,60vh);--brand-top:70px}.practice-blog .library-hero::before{right:-13%;bottom:-3%;width:clamp(240px,76vw,400px);opacity:.24}.practice-home .hero-copy::before{left:-6%;width:100%;opacity:.18}}
+@media(max-width:800px){@supports(height:100svh){body:is(.practice-home,.practice-blog,.practice-article){--brand-mark-size:min(86vw,420px,60svh)}}}
+@media(prefers-reduced-motion:reduce){body:is(.practice-home,.practice-blog,.practice-article)::before{transform:none}}
 
 /* Section-level arrival: opacity and individual translate preserve existing control transforms. */
 .reveal-pending{opacity:0;translate:0 26px}
