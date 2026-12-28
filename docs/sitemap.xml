@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/</loc>
   </url>
@@ -8,24 +8,39 @@
   </url>
   <url>
     <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/blog/cara-mengatasi-diare-pada-orang-dewasa.html</loc>
+    <image:image>
+      <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/diare-dewasa-oralit.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/blog/ciri-ciri-demam-berdarah-dbd.html</loc>
+    <image:image>
+      <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/demam-berdarah-ilustrasi-demam.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/blog/cara-mengatasi-asam-lambung-naik.html</loc>
   </url>
   <url>
     <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/blog/tekanan-darah-normal-cara-mengukur.html</loc>
+    <image:image>
+      <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/pengukur-tekanan-darah-rumah.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/blog/batuk-tidak-sembuh-sembuh.html</loc>
+    <image:image>
+      <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/batuk-menutup-dengan-siku.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/blog/cara-mengatasi-mimisan.html</loc>
   </url>
   <url>
     <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/blog/cegukan-terus-menerus-penyebab-cara-mengatasi.html</loc>
+    <image:image>
+      <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/cegukan-jeda-saat-makan.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/blog/telinga-penuh-setelah-naik-pesawat.html</loc>

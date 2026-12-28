@@ -3,13 +3,27 @@
     "href": "cara-mengatasi-diare-pada-orang-dewasa.html",
     "category": "PENCERNAAN",
     "title": "Cara Mengatasi Diare pada Orang Dewasa: Oralit, Makanan, dan Tanda Bahaya",
-    "excerpt": "Pelajari cara mengatasi diare pada orang dewasa dengan oralit, pilihan makanan, serta tanda dehidrasi dan kapan harus segera ke dokter."
+    "excerpt": "Pelajari cara mengatasi diare pada orang dewasa dengan oralit, pilihan makanan, serta tanda dehidrasi dan kapan harus segera ke dokter.",
+    "image": {
+      "cover": "diare-dewasa-oralit.webp",
+      "thumb": "diare-dewasa-oralit-480.webp",
+      "alt": "Gelas air dan sachet polos di atas meja, dengan seorang dewasa yang beristirahat di latar belakang",
+      "width": 1200,
+      "height": 800
+    }
   },
   {
     "href": "ciri-ciri-demam-berdarah-dbd.html",
     "category": "PENYAKIT INFEKSI",
     "title": "Ciri-Ciri Demam Berdarah (DBD): Gejala Awal, Fase Kritis, dan Tanda Bahaya",
-    "excerpt": "Kenali gejala awal DBD, tanda bahaya ketika demam turun, waktu pemeriksaan darah, dan kapan harus segera mendapatkan pertolongan medis."
+    "excerpt": "Kenali gejala awal DBD, tanda bahaya ketika demam turun, waktu pemeriksaan darah, dan kapan harus segera mendapatkan pertolongan medis.",
+    "image": {
+      "cover": "demam-berdarah-ilustrasi-demam.webp",
+      "thumb": "demam-berdarah-ilustrasi-demam-480.webp",
+      "alt": "Seorang dewasa beristirahat ditemani anggota keluarga, dengan termometer dan gelas air di meja",
+      "width": 1200,
+      "height": 800
+    }
   },
   {
     "href": "cara-mengatasi-asam-lambung-naik.html",
@@ -21,13 +35,27 @@
     "href": "tekanan-darah-normal-cara-mengukur.html",
     "category": "KESEHATAN JANTUNG",
     "title": "Tekanan Darah Normal Berapa? Cara Mengukur Tensi dan Kapan Harus ke Dokter",
-    "excerpt": "Berapa tekanan darah normal orang dewasa? Pelajari arti angka tensi, cara mengukur tekanan darah di rumah, dan kapan hipertensi memerlukan pertolongan medis."
+    "excerpt": "Berapa tekanan darah normal orang dewasa? Pelajari arti angka tensi, cara mengukur tekanan darah di rumah, dan kapan hipertensi memerlukan pertolongan medis.",
+    "image": {
+      "cover": "pengukur-tekanan-darah-rumah.webp",
+      "thumb": "pengukur-tekanan-darah-rumah-480.webp",
+      "alt": "Alat pengukur tekanan darah digital dan manset lengan atas di atas meja",
+      "width": 1200,
+      "height": 800
+    }
   },
   {
     "href": "batuk-tidak-sembuh-sembuh.html",
     "category": "KESEHATAN PERNAPASAN",
     "title": "Batuk Tidak Sembuh-Sembuh: Penyebab, Tanda TBC, dan Kapan ke Dokter",
-    "excerpt": "Batuk tidak sembuh-sembuh lebih dari 2 minggu? Kenali kemungkinan penyebab, tanda TBC, langkah aman di rumah, dan kapan perlu langsung ke dokter atau IGD."
+    "excerpt": "Batuk tidak sembuh-sembuh lebih dari 2 minggu? Kenali kemungkinan penyebab, tanda TBC, langkah aman di rumah, dan kapan perlu langsung ke dokter atau IGD.",
+    "image": {
+      "cover": "batuk-menutup-dengan-siku.webp",
+      "thumb": "batuk-menutup-dengan-siku-480.webp",
+      "alt": "Pria dewasa menutup mulut dengan lipatan siku saat batuk di rumah",
+      "width": 1200,
+      "height": 800
+    }
   },
   {
     "href": "cara-mengatasi-mimisan.html",
@@ -39,7 +67,14 @@
     "href": "cegukan-terus-menerus-penyebab-cara-mengatasi.html",
     "category": "KESEHATAN SEHARI-HARI",
     "title": "Cegukan Terus-menerus: Penyebab, Cara Mengatasi, dan Kapan Harus ke Dokter",
-    "excerpt": "Kenali penyebab cegukan terus-menerus, cara mengatasinya dengan aman, serta tanda bahaya yang perlu segera diperiksakan ke dokter."
+    "excerpt": "Kenali penyebab cegukan terus-menerus, cara mengatasinya dengan aman, serta tanda bahaya yang perlu segera diperiksakan ke dokter.",
+    "image": {
+      "cover": "cegukan-jeda-saat-makan.webp",
+      "thumb": "cegukan-jeda-saat-makan-480.webp",
+      "alt": "Pria dewasa berhenti sejenak ketika makan, dengan segelas air di meja",
+      "width": 1200,
+      "height": 800
+    }
   },
   {
     "href": "telinga-penuh-setelah-naik-pesawat.html",

@@ -72,6 +72,11 @@ def check_page(path):
         if tag=='img':
             rel=urlsplit(attrs.get('src',''))
             require(not rel.scheme and not rel.netloc,path,'remote image')
+            for entry in attrs.get('srcset','').split(','):
+                if not entry.strip():continue
+                tokens=entry.strip().split();rel=urlsplit(tokens[0]);require(not rel.scheme and not rel.netloc and not tokens[0].startswith('//') and not rel.query and not rel.fragment,path,'remote or unsafe srcset')
+                require(len(tokens)==2 and re.fullmatch(r'[1-9][0-9]*w',tokens[1]) is not None,path,'unexpected srcset descriptor')
+                require((path.parent/rel.path).resolve().is_file() and (path.parent/rel.path).resolve().is_relative_to(DOCS),path,'missing or unsafe srcset image')
         if tag=='link' and attrs.get('rel') in ('stylesheet','icon'):
             rel=urlsplit(attrs.get('href',''))
             require(not rel.scheme and not rel.netloc,path,'remote stylesheet/icon')

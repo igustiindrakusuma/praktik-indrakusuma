@@ -51,3 +51,22 @@ for url,p in pages.items():
 assert set(urls)-{BASE} <= incoming
 assert all(f'href="{c["href"]}"' in (ROOT/'blog/index.html').read_text() for c in cards)
 print(f'PASS SEO: {len(urls)} unique canonical URLs, sitemap, titles, descriptions, H1, internal links, and article breadcrumbs')
+
+# Image enhancements are optional for historical articles pending illustration; enhanced ones must be fully consistent.
+image_ns='http://www.google.com/schemas/sitemap-image/1.1'; sitemap_ns='http://www.sitemaps.org/schemas/sitemap/0.9'
+image_cards=[c for c in cards if c.get('image')];used=set()
+for c in image_cards:
+    img=c['image'];cover=img['cover'];thumb=img['thumb'];alt=img['alt'];url=BASE+'blog/'+c['href'];media=BASE+'assets/articles/'+cover
+    assert cover not in used and re.fullmatch(r'[a-z0-9-]+\.webp',cover) and re.fullmatch(r'[a-z0-9-]+\.webp',thumb) and alt.strip(),c['href'];used.add(cover)
+    for filename,maximum in [(cover,150_000),(thumb,45_000)]:
+        p=ROOT/'assets/articles'/filename;data=p.read_bytes();assert data[:4]==b'RIFF' and data[8:12]==b'WEBP' and len(data)<=maximum,p
+    src=(ROOT/'blog'/c['href']).read_text();tags=Page(src).tags
+    assert any(t=='img' and a.get('src')=='../assets/articles/'+cover and a.get('alt')==alt and a.get('width')=='1200' and a.get('height')=='800' for t,a in tags),url
+    assert any(t=='meta' and a.get('property')=='og:image' and a.get('content')==media for t,a in tags),url
+    assert any(t=='meta' and a.get('property')=='og:image:alt' and a.get('content')==alt for t,a in tags),url
+    assert any(o.get('@type')=='BlogPosting' and o.get('image',{}).get('url')==media for o in [json.loads(d) for d in re.findall(r'<script type="application/ld\+json">(.*?)</script>',src,re.S)]),url
+    index=Page((ROOT/'blog/index.html').read_text()).tags
+    assert any(t=='img' and a.get('src')=='../assets/articles/'+thumb and a.get('alt')==alt and a.get('loading')=='lazy' for t,a in index),url
+    matches=[n for n in xml.findall('{'+sitemap_ns+'}url') if n.find('{'+sitemap_ns+'}loc').text==url]
+    assert len(matches)==1 and [n.text for n in matches[0].findall('{'+image_ns+'}image/{'+image_ns+'}loc')]==[media],url
+print(f'PASS image SEO: {len(image_cards)}/{len(cards)} articles with verified local WebP, descriptive alt, Open Graph, BlogPosting image, and image sitemap')
