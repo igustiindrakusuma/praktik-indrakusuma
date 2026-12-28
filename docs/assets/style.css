@@ -39,3 +39,78 @@ body{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 .analytics-preference[hidden]{display:none!important}.analytics-preference{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 22px;margin-block:12px 24px;border:1px solid var(--line);border-radius:24px;background:var(--paper)}.analytics-preference h2{font-size:17px;margin:0 0 6px;letter-spacing:0}.analytics-preference p{font-size:13px;line-height:1.5;margin:0;color:var(--muted)}.analytics-preference a{color:var(--green)}.analytics-preference .analytics-status{margin-top:6px;font-weight:700}.analytics-actions{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap}.analytics-actions .button{min-height:44px;padding:9px 14px;font-size:13px;cursor:pointer}.analytics-actions [aria-pressed=true]{background:var(--mint);color:var(--ink)}@media(max-width:720px){.analytics-preference{flex-direction:column;align-items:flex-start;padding:16px;gap:12px;margin-block:8px 24px}.analytics-actions{width:100%}.analytics-actions .button{flex:1;justify-content:center}}
 
 .analytics-settings[hidden]{display:none!important}.analytics-settings{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;min-height:44px;padding:8px 0;cursor:pointer}.analytics-settings:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+
+/* A quiet, personal practice website: clear information, fewer decorative boxes. */
+.practice-home .hero{grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:clamp(32px,6vw,80px);padding-block:64px 50px;align-items:center}
+.practice-home .hero-copy{padding-block:10px}
+.practice-home .practice-location{font-size:14px;font-weight:600;letter-spacing:0;margin:0 0 18px;color:var(--green)}
+.practice-home .hero h1{font-size:clamp(52px,6.6vw,84px);line-height:1.03;letter-spacing:-.055em;margin-bottom:22px}
+.practice-home .lead{font-size:18px;line-height:1.65;max-width:620px}
+.practice-home .actions{align-items:center;gap:18px}
+.plain-link{color:var(--green);font-size:15px;font-weight:600;text-underline-offset:4px;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.practice-home .hero-card{background:var(--mint);border:1px solid var(--line);border-radius:20px;color:var(--ink);min-height:0;padding:30px;display:block}
+.practice-home .practice-card-title{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.015em;margin:0 0 24px}
+.practice-home .hero-card .label,.practice-home .hero-card .closed{color:var(--muted)}
+.practice-home .hours{font-size:clamp(26px,3vw,39px);font-weight:500}
+.practice-home .closed{margin:10px 0 20px}
+.practice-home .card-rule{background:var(--line);margin-bottom:20px}
+.practice-home .practice-address{font-size:18px;margin:3px 0 15px}
+.practice-home .card-link{border-top:1px solid var(--line);color:var(--green);font-weight:600;padding-top:12px;min-height:44px;gap:12px}
+.practice-home .section{padding-block:42px}
+.practice-home .section-heading{margin-bottom:24px;align-items:center}
+.practice-home .section-heading h2,.practice-home .education h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.035em}
+.practice-home .services{background:transparent;border-top:1px solid var(--line);border-bottom:0}
+.practice-home .service-grid{gap:28px}
+.practice-home .service{border:0;border-radius:0;padding:8px 0 22px;background:transparent;border-bottom:1px solid var(--line)}
+.practice-home .service svg{width:33px;height:33px;margin-bottom:11px;color:var(--green)}
+.practice-home .service h3,.practice-home .info h3{font-size:21px}
+.practice-home .service p,.practice-home .info p:not(.eyebrow){font-size:16px;line-height:1.6}
+.practice-home .visit{padding-top:24px}
+.practice-home .info{border-radius:14px;padding:22px 19px}
+.practice-home .info .eyebrow{font-size:13px;font-weight:600;letter-spacing:0;margin-bottom:12px;text-transform:none}
+.practice-home .info p.schedule{font-size:21px}
+.practice-home .section-intro{font-size:16px;color:var(--muted);max-width:640px;margin:10px 0 0;line-height:1.6}
+.home-articles{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.home-articles li{border-bottom:1px solid var(--line)}
+.home-articles a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;text-decoration:none;font-size:18px;font-weight:500;min-height:52px}
+.home-articles a:hover{text-decoration:underline;text-underline-offset:4px}
+.home-articles a span:last-child{color:var(--green);font-size:19px;flex-shrink:0}
+.practice-home .education{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding-block:28px;margin-bottom:32px}
+.practice-home .education p:not(.eyebrow){margin-top:8px}
+.practice-blog .blog-intro{padding:48px 0 30px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.practice-blog .blog-intro h1{font-size:clamp(40px,6vw,64px);line-height:1.08;letter-spacing:-.05em;font-weight:400;margin:0 0 14px}
+.practice-blog .blog-intro p{font-size:17px;margin:0;line-height:1.65}
+.practice-blog .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 38px}
+.practice-blog .blog-card:not(.skeleton-card){border:0;border-radius:0;border-bottom:1px solid var(--line);padding:16px 0 24px;min-height:0}
+.practice-blog .blog-card .category{font-size:12px;letter-spacing:.025em;text-transform:lowercase;margin:0 0 10px}
+.practice-blog .blog-card .category::first-letter{text-transform:uppercase}
+.practice-blog .blog-card h3{font-size:clamp(20px,2.4vw,28px);line-height:1.25;margin:0 0 8px}
+.practice-blog .blog-card p:not(.category){margin:0 0 14px;line-height:1.6}
+.practice-blog .blog-card .text-link{font-weight:600;font-size:13px}
+.practice-blog .blog-card:hover h3{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){
+ .practice-home .hero{display:block;padding-block:30px 26px}
+ .practice-home .hero-copy{padding:0 0 24px}
+ .practice-home .hero h1{font-size:clamp(44px,11vw,60px);margin-bottom:14px}
+ .practice-home .lead{font-size:17px;margin-bottom:18px}
+ .practice-home .actions{gap:8px 16px}
+ .practice-home .actions .button{min-height:46px}
+ .practice-home .hero-card{padding:21px;border-radius:18px}
+ .practice-home .practice-card-title{margin-bottom:16px}
+ .practice-home .hours{font-size:32px}
+ .practice-home .card-rule{margin-bottom:14px}
+ .practice-home .section{padding-block:30px}
+ .practice-home .service-grid{display:grid;grid-template-columns:1fr;overflow:visible;gap:14px;padding:0}
+ .practice-home .service-grid>article{padding:0 0 18px}
+ .practice-home .service svg{margin:0 0 5px;width:28px;height:28px}
+ .practice-home .section-heading{margin-bottom:18px}
+ .practice-home .visit-grid{gap:12px}
+ .practice-home .visit-grid>article{flex-basis:min(89%,330px)}
+ .practice-home .education{padding:26px 0;margin:0 22px 22px}
+ .practice-home .education .plain-link{margin-top:8px}
+ .practice-home .home-articles a{font-size:17px}
+ .practice-blog .blog-intro{padding:30px 0 22px}
+ .practice-blog .blog-intro p{font-size:16px}
+ .practice-blog .blog-grid:not(.blog-skeleton){display:grid;grid-template-columns:1fr;overflow:visible;gap:0;padding:0}
+ .practice-blog .blog-card:not(.skeleton-card){padding:18px 0 20px}
+}
