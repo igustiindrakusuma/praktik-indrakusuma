@@ -29,7 +29,14 @@
     "href": "cara-mengatasi-asam-lambung-naik.html",
     "category": "PENCERNAAN",
     "title": "Cara Mengatasi Asam Lambung Naik: 5 Langkah Aman dan Kapan ke Dokter",
-    "excerpt": "Ketahui cara mengatasi asam lambung naik, makanan pemicu GERD, posisi tidur, serta tanda bahaya nyeri dada yang memerlukan pertolongan segera."
+    "excerpt": "Ketahui cara mengatasi asam lambung naik, makanan pemicu GERD, posisi tidur, serta tanda bahaya nyeri dada yang memerlukan pertolongan segera.",
+    "image": {
+      "cover": "asam-lambung-setelah-makan.webp",
+      "thumb": "asam-lambung-setelah-makan-480.webp",
+      "alt": "Pria dewasa duduk tegak di meja makan sambil meletakkan tangan di perut bagian atas",
+      "width": 1200,
+      "height": 800
+    }
   },
   {
     "href": "tekanan-darah-normal-cara-mengukur.html",
@@ -61,7 +68,14 @@
     "href": "cara-mengatasi-mimisan.html",
     "category": "PERTOLONGAN PERTAMA",
     "title": "Cara Mengatasi Mimisan yang Benar: Pertolongan Pertama dan Kapan ke Dokter",
-    "excerpt": "Ketahui cara mengatasi mimisan dengan benar, posisi kepala yang tepat, durasi menjepit hidung, penyebab mimisan, dan tanda bahaya yang memerlukan pertolongan medis."
+    "excerpt": "Ketahui cara mengatasi mimisan dengan benar, posisi kepala yang tepat, durasi menjepit hidung, penyebab mimisan, dan tanda bahaya yang memerlukan pertolongan medis.",
+    "image": {
+      "cover": "mimisan-tisu-bersih.webp",
+      "thumb": "mimisan-tisu-bersih-480.webp",
+      "alt": "Perempuan dewasa duduk tenang sambil memegang tisu putih bersih di dekat wajah",
+      "width": 1200,
+      "height": 800
+    }
   },
   {
     "href": "cegukan-terus-menerus-penyebab-cara-mengatasi.html",
@@ -80,24 +94,52 @@
     "href": "telinga-penuh-setelah-naik-pesawat.html",
     "category": "TELINGA, HIDUNG, DAN TENGGOROKAN",
     "title": "Telinga Terasa Penuh Setelah Naik Pesawat: Penyebab, Cara Mengatasi, dan Tanda Bahaya",
-    "excerpt": "Telinga terasa penuh, berdengung, atau budek setelah naik pesawat? Kenali penyebabnya, cara mengatasi dengan aman, dan kapan harus segera ke dokter."
+    "excerpt": "Telinga terasa penuh, berdengung, atau budek setelah naik pesawat? Kenali penyebabnya, cara mengatasi dengan aman, dan kapan harus segera ke dokter.",
+    "image": {
+      "cover": "telinga-penuh-di-pesawat.webp",
+      "thumb": "telinga-penuh-di-pesawat-480.webp",
+      "alt": "Penumpang perempuan di kursi dekat jendela pesawat menyentuh telinga luarnya",
+      "width": 1200,
+      "height": 800
+    }
   },
   {
     "href": "kopi-dan-bab.html",
     "category": "PENCERNAAN",
     "title": "Kenapa Habis Minum Kopi Langsung Ingin BAB?",
-    "excerpt": "Kopi biasa maupun tanpa kafein dapat merangsang gerakan usus pada sebagian orang. Kenali penyebab ingin BAB setelah minum kopi."
+    "excerpt": "Kopi biasa maupun tanpa kafein dapat merangsang gerakan usus pada sebagian orang. Kenali penyebab ingin BAB setelah minum kopi.",
+    "image": {
+      "cover": "kopi-hitam-pagi-hari.webp",
+      "thumb": "kopi-hitam-pagi-hari-480.webp",
+      "alt": "Secangkir kopi hitam di meja kayu pada pagi hari, dengan pintu kamar mandi di latar",
+      "width": 1200,
+      "height": 800
+    }
   },
   {
     "href": "mual-lihat-hp-di-mobil.html",
     "category": "KESEHATAN SEHARI-HARI",
     "title": "Mual Saat Lihat HP di Mobil: Penyebab dan Cara Mencegahnya",
-    "excerpt": "Kenapa melihat HP di mobil bisa bikin mual dan pusing? Pahami penyebab mabuk perjalanan dan langkah aman untuk mengurangi keluhannya."
+    "excerpt": "Kenapa melihat HP di mobil bisa bikin mual dan pusing? Pahami penyebab mabuk perjalanan dan langkah aman untuk mengurangi keluhannya.",
+    "image": {
+      "cover": "mual-ponsel-di-mobil.webp",
+      "thumb": "mual-ponsel-di-mobil-480.webp",
+      "alt": "Penumpang mobil di kursi belakang mengenakan sabuk pengaman sambil melihat ponsel",
+      "width": 1200,
+      "height": 800
+    }
   },
   {
     "href": "lawar-mentah-dan-meningitis.html",
     "category": "KESEHATAN PANGAN",
     "title": "Lawar Mentah di Bali: Risiko Meningitis dan Cara Mencegahnya",
-    "excerpt": "Apa bahaya lawar mentah atau darah babi mentah? Kenali risiko infeksi Streptococcus suis, tanda bahaya meningitis, dan cara mengurangi risikonya."
+    "excerpt": "Apa bahaya lawar mentah atau darah babi mentah? Kenali risiko infeksi Streptococcus suis, tanda bahaya meningitis, dan cara mengurangi risikonya.",
+    "image": {
+      "cover": "memasak-daging-babi-di-dapur.webp",
+      "thumb": "memasak-daging-babi-di-dapur-480.webp",
+      "alt": "Perempuan memasak potongan daging dalam wajan di dapur Bali",
+      "width": 1200,
+      "height": 800
+    }
   }
 ]
