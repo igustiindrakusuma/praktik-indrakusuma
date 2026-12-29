@@ -1,7 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
 const script=fs.readFileSync('docs/assets/app.js','utf8');
 const reveal=script.split('// Section-level reveal:')[1].split('// Native sharing and local, ephemeral appreciation:')[0].replace(/^.*\n/,'');
-const engage=script.split('// Native sharing and local, ephemeral appreciation:')[1].replace(/^.*\n/,'');
+const engage=script.split('// Native sharing and local, ephemeral appreciation:')[1].split('// Native navigation polish')[0].replace(/^.*\n/,'');
 const element=(top=1000)=>{
  const classes=new Set(),attrs=new Map(),events={},span={textContent:''};
  return {classList:{add:k=>classes.add(k),remove:k=>classes.delete(k),contains:k=>classes.has(k)},getBoundingClientRect:()=>({top}),contains:()=>false,addEventListener:(k,fn)=>events[k]=fn,events,attrs,getAttribute:k=>attrs.get(k),setAttribute:(k,v)=>attrs.set(k,v),querySelector:()=>span,span};

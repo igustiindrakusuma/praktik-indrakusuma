@@ -1,5 +1,5 @@
 # SOP pengelolaan website praktik dr. I G N Lanang Indrakusuma
-Revisi 1.12 — 29 Desember 2026 (WITA)
+Revisi 1.13 — 29 Desember 2026 (WITA)
 
 ## 1. Ruang lingkup dan prinsip
 Situs resmi: https://igustiindrakusuma.github.io/praktik-indrakusuma/. Repository `igustiindrakusuma/praktik-indrakusuma`, branch `main`, GitHub Pages dari `docs/`. SOP ini berlaku untuk artikel, desain, SEO, statistik agregat, dan pemeliharaan teknis. Baca juga [AGENTS.md](../AGENTS.md) dan [README](../README.md). Ambil versi terbaru sebelum setiap pekerjaan; jangan memakai template atau snapshot historis sebagai dasar rilis.
@@ -54,6 +54,7 @@ Gunakan laporan kasus jurnal asli yang telah dipublikasikan secara sah dan dibac
 - Scroll reveal per section utuh (bukan per kartu atau teks), opacity dan translate pendek sekali ketika section memasuki viewport, sekitar 760–860 ms; konten yang sudah terlihat tetap langsung terbaca, reduced-motion tanpa animasi, klik dan fokus tidak tertahan. Isi artikel medis tidak ditunda. Tidak memakai pinning atau scroll hijacking.
 - CTA sculpted konsisten (material, bentuk, tinggi), active inset/cekung untuk semua tombol dock, tanpa bridge antar tombol, tanpa ikon panah diagonal. Animasi transform/opacity ringan, akordion terbuka/tertutup halus (tidak tiba-tiba), interruptible, reduced-motion dan keyboard focus. Target 60 fps dengan perangkat 60 Hz yang mampu, ukur frame timing dan jangan mengklaim tanpa bukti. Tidak boleh memperlambat pembacaan atau menambah animasi konstan.
 - Periksa 320/390 px dan desktop, tidak overflow, sticky UI tidak menutupi konten, kontras, keyboard/semantik, focus, label, sentuhan. Preview untuk perubahan visual besar; perbaikan kecil tetap cek regresi.
+- Finishing enam fitur: native smooth scroll, cross-document View Transitions 240 ms untuk navigasi internal browser yang mendukung, custom text selection, focus-visible ring, smart back-to-top 46 px, reduced motion. Lihat Design System. Tidak menambah framework, client-router, tracking atau transaksi scroll eksternal.
 - Pada detail artikel, tombol Suka dan Bagikan disisipkan otomatis oleh generator. Suka hanya keadaan sementara pada halaman tersebut, tanpa penyimpanan atau penghitung palsu; Bagikan menggunakan Web Share atau salin URL canonical atas klik pengguna, tanpa pelacakan/query data kesehatan. Animasi singkat dan reduced-motion.
 - Semua CTA kontak langsung DM Instagram `https://ig.me/m/dokterindrakusuma` saja, bukan WA, email, telepon atau contact sheet. Profil edukasi Instagram terpisah. Peringatan privasi tetap; untuk darurat berikan arahan layanan darurat yang tepat, bukan menunggu DM.
 - Lokasi langsung ke profil resmi Google Maps bernama dr. I G N Lanang Indrakusuma di Sukawati: gunakan `profileUrl` yang sudah diset pada `docs/assets/review-summary.json` (bukan Plus Code atau duplikat tautan). Jangan mengubah jadwal, alamat, harga, BPJS, SIP, status buka/tutup atau akun Google tanpa konfirmasi fakta/pemilik.
@@ -80,6 +81,7 @@ Pertahankan HTML/CSS/JS statis, HTTPS GitHub Pages, restrictive meta CSP sebelum
    node scripts/test-brand.cjs
    node scripts/test-menu.cjs
    node scripts/test-section-engagement.cjs
+   node scripts/test-polish.cjs
    ```
    Jika header security perlu diregenerasi gunakan `python3 scripts/security_check.py --apply` lalu jalankan ulang pemeriksaan. Tinjau diff dan pastikan tidak ada perubahan di luar scope; generator harus idempotent. Uji UI/visual bila terdampak; cek hasil aktual bukan hanya syntax.
 4. Semua gate harus lulus sebelum publikasi. Commit atomic terhadap HEAD yang tepat dengan compare-and-update ref; jangan force push atau menimpa perubahan lain. Jika HEAD maju, ambil versi baru, terapkan perubahan terbatas dan uji ulang. Gunakan GitHub Actions read-only yang ada; jangan menganggap workflow menjadi gerbang deployment Pages karena source deployment independen.

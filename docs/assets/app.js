@@ -211,3 +211,38 @@
  });
  bar.hidden=false;
 })();
+
+// Native navigation polish and smart return to top; no navigation interception or tracking.
+(() => {
+ const body=document.body,brand=document.querySelector('.header .brand');
+ if(!body||!brand)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ // The existing first-visit intro takes precedence over a native document crossfade.
+ addEventListener('pagereveal',e=>{
+   if(e.viewTransition&&(motion.matches||document.querySelector('.practice-intro')))e.viewTransition.skipTransition();
+ });
+ const button=document.createElement('button');
+ button.type='button';button.className='back-to-top';button.textContent='↑';
+ button.setAttribute('aria-label','Kembali ke atas');button.title='Kembali ke atas';
+ button.setAttribute('aria-hidden','true');button.tabIndex=-1;button.inert=true;
+ body.append(button);
+ let frame=0,visible=false;
+ function update(){
+   frame=0;
+   const next=scrollY>=Math.max(480,innerHeight*.9)||document.activeElement===button;
+   if(next===visible)return;
+   visible=next;button.toggleAttribute('data-visible',next);button.inert=!next;
+   button.tabIndex=next?0:-1;button.setAttribute('aria-hidden',String(!next));
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule,{passive:true});
+ addEventListener('pageshow',schedule,{passive:true});
+ button.addEventListener('blur',schedule);
+ button.addEventListener('click',()=>{
+   brand.focus({preventScroll:true});
+   window.scrollTo({top:0,behavior:motion.matches?'auto':'smooth'});
+   schedule();
+ });
+ update();
+})();

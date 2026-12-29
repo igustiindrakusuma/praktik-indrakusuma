@@ -25,6 +25,7 @@ jobs:
           node scripts/test-brand.cjs
           node scripts/test-menu.cjs
           node scripts/test-section-engagement.cjs
+          node scripts/test-polish.cjs
       - name: SEO manifest consistency
         run: |
           python3 scripts/update-blog-index.py

@@ -193,3 +193,22 @@ body.practice-article::before{opacity:.14}
 @media(hover:hover) and (pointer:fine){.menu-popover :is(a,button):hover{background:#d8e7d9}}
 @media(max-width:350px){.menu-popover{width:min(264px,calc(100vw - 24px));border-radius:21px}}
 @media(prefers-reduced-motion:reduce){.menu-popover :is(a,button){transition:none;transform:none}}
+
+/* Finishing polish: native navigation, selection, and accessible return to top. */
+::selection{background:#235347;color:#fff}
+:is(a,button,input,summary,[tabindex]):focus-visible{outline:3px solid #235347;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:240ms;animation-timing-function:ease-in-out}
+ ::view-transition{pointer-events:none}
+}
+.back-to-top{position:fixed;z-index:12;right:max(16px,calc((100vw - 1240px)/2 + 28px));bottom:calc(90px + env(safe-area-inset-bottom));width:46px;height:46px;display:grid;place-items:center;padding:0;border:1px solid #f7fcf5;border-radius:16px;background:var(--pill-face);color:var(--pill-dark);box-shadow:var(--pill-light);font:600 25px/1 Helvetica,Arial,sans-serif;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+.back-to-top[data-visible]{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition-delay:0s}
+.back-to-top[data-visible]:active{transform:scale(.96);box-shadow:var(--pill-inset)}
+body:has(.menu-popover:not([hidden])) .back-to-top{opacity:0;visibility:hidden;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.back-to-top[data-visible]:hover{transform:translateY(-2px)}}
+@media(max-width:480px){.back-to-top{right:12px;bottom:calc(83px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){
+ .back-to-top{transform:none!important;transition:none!important}
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
