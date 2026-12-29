@@ -120,7 +120,7 @@
  if(reduced.matches||location.hash||document.visibilityState!=='visible')return;
  try{if(sessionStorage.getItem('practiceIntro3D'))return}catch{return}
  const started=performance.now(),img=new Image();
- img.src=new URL('icon.png?v=20261229crossrefined',document.currentScript.src);
+ img.src=new URL('icon.png?v=20261229square3d',document.currentScript.src);
  img.alt='';img.width=465;img.height=465;img.decoding='async';
  let cancelled=false,veil=null,timer=0;
  const finish=()=>{cancelled=true;veil?.remove();clearTimeout(timer);removeEventListener('pointerdown',finish,true);removeEventListener('keydown',finish,true);removeEventListener('wheel',finish,true);reduced.removeEventListener('change',finish)};

@@ -73,6 +73,15 @@ assert set(urls)-{BASE} <= incoming
 assert all(f'href="{c["href"]}"' in (ROOT/'blog/index.html').read_text() for c in cards)
 print(f'PASS SEO: {len(urls)} unique canonical URLs, sitemap, titles, descriptions, H1, internal links, and article breadcrumbs')
 print(f'PASS responsive brand lockup: {len(urls)} pages, native PNG dimensions and accessible alt')
+# Visible icon, not merely the square SVG canvas: projected geometry must remain square.
+master=ET.parse(ROOT.parent/'brand/primary-icon.svg')
+paths=master.findall('{http://www.w3.org/2000/svg}path')
+points=[(float(x),float(y)) for p in paths for x,y in re.findall(r'([\d.]+),([\d.]+)',p.get('d',''))]
+w=max(x for x,y in points)-min(x for x,y in points)
+h=max(y for x,y in points)-min(y for x,y in points)
+assert .995 <= w/h <= 1.005, (w,h)
+print('PASS master projected icon silhouette 1:1, not just canvas dimensions')
+
 # Exactly the first three catalog entries, present in static HTML with local images.
 home=(ROOT/'index.html').read_text()
 latest=home.split('<!-- BEGIN STATIC LATEST ARTICLES -->',1)[1].split('<!-- END STATIC LATEST ARTICLES -->',1)[0]
