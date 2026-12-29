@@ -10,7 +10,7 @@ function scenario({home=true,reduced=false,stored=false,hash='',ready=true,now=1
  vm.runInNewContext(src,ctx);
  return {overlays,listeners,state,timeout:()=>latestTimer,setTime:t=>{at=t}};
 }
-let first=scenario();assert.equal(first.overlays.length,1);assert.equal(first.overlays[0].child.src.href,'https://example.test/assets/icon.png?v=20261229brandlevel');assert.equal(first.overlays[0].attrs['aria-hidden'],'true');assert.equal(first.state.get('practiceIntro3D'),'1');assert.equal(first.timeout().ms,2550);
+let first=scenario();assert.equal(first.overlays.length,1);assert.equal(first.overlays[0].child.src.href,'https://example.test/assets/icon.png?v=20261229crossbalanced');assert.equal(first.overlays[0].attrs['aria-hidden'],'true');assert.equal(first.state.get('practiceIntro3D'),'1');assert.equal(first.timeout().ms,2550);
 first.overlays[0].animationend({target:first.overlays[0]});assert.equal(first.overlays.length,0);
 for(const options of [{home:false},{reduced:true},{stored:true},{hash:'#kunjungan'},{now:901},{ready:false}])assert.equal(scenario(options).overlays.length,0);
 const click=scenario();click.listeners.get('pointerdown')();assert.equal(click.overlays.length,0);
