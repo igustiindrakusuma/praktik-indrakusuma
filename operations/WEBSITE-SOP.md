@@ -1,5 +1,5 @@
 # SOP pengelolaan website praktik dr. I G N Lanang Indrakusuma
-Revisi 1.10 — 29 Desember 2026 (WITA)
+Revisi 1.11 — 29 Desember 2026 (WITA)
 
 ## 1. Ruang lingkup dan prinsip
 Situs resmi: https://igustiindrakusuma.github.io/praktik-indrakusuma/. Repository `igustiindrakusuma/praktik-indrakusuma`, branch `main`, GitHub Pages dari `docs/`. SOP ini berlaku untuk artikel, desain, SEO, statistik agregat, dan pemeliharaan teknis. Baca juga [AGENTS.md](../AGENTS.md) dan [README](../README.md). Ambil versi terbaru sebelum setiap pekerjaan; jangan memakai template atau snapshot historis sebagai dasar rilis.
@@ -79,6 +79,8 @@ Pertahankan HTML/CSS/JS statis, HTTPS GitHub Pages, restrictive meta CSP sebelum
    node scripts/test-analytics.cjs
    node scripts/test-brand.cjs
    node scripts/test-section-engagement.cjs
+   node --check docs/assets/magazine.js
+   node scripts/test-magazine.cjs
    ```
    Jika header security perlu diregenerasi gunakan `python3 scripts/security_check.py --apply` lalu jalankan ulang pemeriksaan. Tinjau diff dan pastikan tidak ada perubahan di luar scope; generator harus idempotent. Uji UI/visual bila terdampak; cek hasil aktual bukan hanya syntax.
 4. Semua gate harus lulus sebelum publikasi. Commit atomic terhadap HEAD yang tepat dengan compare-and-update ref; jangan force push atau menimpa perubahan lain. Jika HEAD maju, ambil versi baru, terapkan perubahan terbatas dan uji ulang. Gunakan GitHub Actions read-only yang ada; jangan menganggap workflow menjadi gerbang deployment Pages karena source deployment independen.
@@ -87,3 +89,6 @@ Pertahankan HTML/CSS/JS statis, HTTPS GitHub Pages, restrictive meta CSP sebelum
 
 ## 8. Pemeliharaan SOP
 Simpan SOP dan skrip berulang di repo versi terkendali; personal skill menjadi pintu masuk untuk membaca versi saat ini, bukan salinan statis SOP. Saat pemilik mengubah standar website, perbarui dokumen yang relevan, pengujian dan instruksi otomasi yang terkait. Jangan menggunakan SOP sebagai pemberian izin baru di luar ruang lingkup pemilik, jangan mengubah instruksi global atau pengaturan lain. Catatan dan laporan privat tetap privat.
+
+### Mode majalah blog
+- Pertahankan generator kartu HTML statis dan semua tautan artikel/canonical/sitemap. Hanya halaman indeks blog memuat magazine.css dan magazine.js lokal. Default dua halaman desktop/satu halaman mobile, daftar biasa tanpa JS atau pilih daftar, filter lokal, navigasi tombol/keyboard/swipe; reduced motion tanpa flip. Jangan menambahkan canvas, API, tracking, font/library eksternal atau memotong teks artikel. Animasi hanya transform lapisan kertas sementara; pertahankan halaman lawan yang lama selama flip dan tinggi grid agar kontrol navigasi stabil. Target 60 FPS pada perangkat 60 Hz, jangan menjamin tanpa pengukuran. QA 29 Des: 1280 dan 768 px 2 halaman, 390 dan 320 px 1 halaman; tidak overflow; filter/list/reset lulus. Pengukuran rAF tanpa screenshot saat animasi pada browser pengujian menghasilkan median 16,7 ms dengan sampel bersih rata-rata 16,7–17,1 ms (sekitar 58–60 fps); hasil tidak menjamin seluruh perangkat atau kondisi cold-load. Uji regresi dengan node scripts/test-magazine.cjs.

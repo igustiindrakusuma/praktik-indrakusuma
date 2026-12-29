@@ -65,6 +65,7 @@ def check_page(path):
             if 'src' in attrs:
                 rel=urlsplit(attrs['src'])
                 expected={'assets/app.js','assets/analytics.js'} if home else {'../assets/app.js'}
+                if path == DOCS/'blog'/'index.html': expected.add('../assets/magazine.js')
                 require(not rel.scheme and not rel.netloc and rel.path in expected,path,'unexpected script source')
                 scripts.append(rel.path)
             else:
