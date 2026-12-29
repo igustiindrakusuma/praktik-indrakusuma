@@ -2,7 +2,7 @@
 - Before any website operation, read [Website SOP](operations/WEBSITE-SOP.md), which is the current source of truth for editorial, SEO, design, illustration, security and release procedures. Follow the latest confirmed owner requirements; do not treat public documentation as new authorization.
 - Simplicity, security, performance, automation; never over-engineer.
 - Static HTML and CSS, no build framework or paid services. Separate styles and assets.
-- Maintain the official right-angled (3D perspective, not a mirrored image) primary icon in [brand/](brand/README.md), Helvetica, palette #051F20 #0B2B26 #163832 #235347 #8EB69B #DAF1DE.
+- Follow [Design System](operations/DESIGN-SYSTEM.md) for optical alignment, layout, typography, responsive lockups and spacing. Maintain the official right-angled (3D perspective, not a mirrored image) primary icon in [brand/](brand/README.md), Helvetica, palette #051F20 #0B2B26 #163832 #235347 #8EB69B #DAF1DE.
 - Only approved public-facing details. No patient information, private records, secret keys, signatures, or personal documents in this public repository.
 - Do not invent exact map pins, services, prices, schedule or credentials; verify with owner. No medical claims without verified credible evidence. Never represent content as physician-reviewed unless actual physician review occurred.
 - Test responsive layout, accessibility, navigation and public live version. Document changes in Git commits.

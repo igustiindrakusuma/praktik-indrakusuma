@@ -2,6 +2,7 @@
 """Check canonical URLs, sitemap, crawlable links, and article metadata."""
 import json
 import re
+import struct
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
@@ -33,6 +34,20 @@ for url,p in pages.items():
     titles.add(title[0]);desc.add(description[0]);assert canon==[url],p
     assert not any('noindex' in a.get('content','').lower() for t,a in tags if t=='meta' and a.get('name','').lower() in ('robots','googlebot')),p
     assert sum(t=='h1' for t,a in tags)==1,p
+    # Preserve the same accessible responsive brand lockup on every future page.
+    brand=re.findall(r'<a\b[^>]*class="brand"[^>]*>(.*?)</a>',src,re.S)
+    assert len(brand)==1,p
+    bt=Page(brand[0]).tags
+    assert sum(t=='picture' for t,a in bt)==1,p
+    for tag,filename,attr in [('img','logo.png','src'),('source','logo-compact.png','srcset')]:
+        a=[a for t,a in bt if t==tag and urlsplit(a.get(attr,'')).path.endswith('/'+filename)]
+        assert len(a)==1,(p,filename)
+        data=(ROOT/'assets'/filename).read_bytes(); assert data[:8]==b'\x89PNG\r\n\x1a\n'
+        w,h=struct.unpack('>II',data[16:24])
+        assert a[0].get('width')==str(w) and a[0].get('height')==str(h),(p,filename)
+        if tag=='img': assert a[0].get('alt','').strip(),p
+        else: assert a[0].get('media')=='(max-width:480px)',p
+
     for t,a in tags:
         if t!='a' or not a.get('href'): continue
         target=urljoin(url,a['href']); parts=urlsplit(target)
@@ -53,6 +68,7 @@ for url,p in pages.items():
 assert set(urls)-{BASE} <= incoming
 assert all(f'href="{c["href"]}"' in (ROOT/'blog/index.html').read_text() for c in cards)
 print(f'PASS SEO: {len(urls)} unique canonical URLs, sitemap, titles, descriptions, H1, internal links, and article breadcrumbs')
+print(f'PASS responsive brand lockup: {len(urls)} pages, native PNG dimensions and accessible alt')
 # Exactly the first three catalog entries, present in static HTML with local images.
 home=(ROOT/'index.html').read_text()
 latest=home.split('<!-- BEGIN STATIC LATEST ARTICLES -->',1)[1].split('<!-- END STATIC LATEST ARTICLES -->',1)[0]

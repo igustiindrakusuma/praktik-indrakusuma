@@ -111,3 +111,71 @@ body.practice-article::before{opacity:.14}
 .article-action-status:empty{display:none}
 @media(hover:hover) and (pointer:fine){.engagement-button:hover{transform:translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){.engagement-button,.engagement-button svg{transition:none!important;transform:none!important;animation:none!important}}
+
+/* Optical alignment and typography audit. One shared rhythm across all templates. */
+:root{--page-gutter:48px;--grid-gap:24px;--card-pad:24px;--section-gap:32px;--heading-gap:16px;--section-size:clamp(28px,3.3vw,40px);--card-title:clamp(19px,2.1vw,24px)}
+.wrap{padding-inline:var(--page-gutter)}
+.header-inner{min-height:80px;padding-block:8px;gap:var(--heading-gap)}
+.header .brand{max-width:300px;min-width:0;margin:0}
+.header .brand picture{display:block}
+.header .brand picture img{display:block;width:100%;height:auto}
+.header-actions{gap:12px}
+.google-review,.header .header-cta{min-height:44px}
+.practice-home :is(.hero,.education,.faq,.latest-articles){width:min(1144px,calc(100% - var(--page-gutter)*2))}
+.practice-home .hero{padding:32px;gap:var(--grid-gap);margin-block:24px 16px}
+.practice-home .hero-copy{padding:0}
+.practice-home .hero h1{font-size:clamp(40px,5vw,68px);line-height:1.08;letter-spacing:-.048em;margin-bottom:16px;text-wrap:balance}
+.practice-home .practice-location{margin-bottom:16px}
+.practice-home .hero .lead{margin-bottom:24px;max-width:58ch}
+.practice-home .relocation{margin-top:16px}
+.practice-home .section{padding-block:var(--section-gap)}
+.practice-home .visit{padding-top:16px}
+.practice-home .section-heading,.latest-heading,.library-heading{gap:var(--heading-gap);margin-bottom:var(--heading-gap);align-items:end}
+.practice-home :is(.section-heading h2,.education h2,.faq h2),.latest-heading h2,.library-heading h2{font-size:var(--section-size);font-weight:500;line-height:1.18;letter-spacing:-.035em;text-wrap:balance}
+.practice-home .section-heading .eyebrow,.latest-heading .eyebrow,.library-heading .eyebrow{font-size:12px;line-height:1.4;letter-spacing:.075em;margin-bottom:8px}
+.practice-home .section-heading>p,.latest-heading p:not(.eyebrow){font-size:15px;line-height:1.55;margin:0}
+.practice-home :is(.visit-grid,.service-grid),.latest-grid,.practice-blog .blog-grid:not(.blog-skeleton){gap:var(--grid-gap)}
+.practice-home .info{padding:var(--card-pad)}
+.practice-home .info h3{font-size:clamp(22px,2.45vw,32px);line-height:1.2;letter-spacing:-.035em}
+.practice-home .service-grid>article.service{padding:var(--card-pad);gap:16px}
+.practice-home .service h3{font-size:var(--card-title);line-height:1.25;letter-spacing:-.025em}
+.practice-home .education{padding:32px;gap:var(--grid-gap);margin:8px auto var(--section-gap)}
+.practice-home .latest-articles{margin:0 auto var(--section-gap)}
+.latest-card-body{padding:20px;gap:8px}
+.latest-card h3{font-size:var(--card-title);font-weight:650;line-height:1.25;letter-spacing:-.025em}
+.latest-card p.latest-excerpt{font-size:15px;line-height:1.55;margin:0}
+.latest-read{min-height:44px;display:inline-flex;align-items:center;padding-top:0}
+.practice-home .faq{padding:var(--card-pad);margin:0 auto var(--section-gap)}
+.practice-home .faq h2{margin:0 0 var(--heading-gap)}
+.faq details{padding:6px 16px;margin-top:12px}
+.faq summary{min-height:44px;padding-block:10px;line-height:1.5;border-radius:12px}
+.card-action,.service-more,.practice-blog .filterbar button,.practice-blog .blog-card .article-action,.latest-heading .latest-all{min-height:44px}
+.service-more{width:44px;height:44px}
+.practice-home :is(.actions,.education-links).liquid-actions{gap:12px}
+.practice-blog .library-hero{margin-block:24px var(--section-gap);padding:32px;gap:var(--grid-gap)}
+.practice-blog .blog-intro h1{font-size:clamp(38px,4.8vw,64px);letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+.practice-blog .library-search{padding:var(--card-pad);gap:16px}
+.practice-blog .blog-card:not(.skeleton-card){padding:var(--card-pad);gap:12px;min-width:0}
+.practice-blog .blog-card.has-image .card-top .card-icon{display:none}
+.practice-blog .blog-card .card-top{gap:8px;min-height:0}
+.practice-blog .blog-card h3{font-size:var(--card-title);line-height:1.25;letter-spacing:-.025em}
+.practice-blog .blog-card p.article-excerpt{line-height:1.55}
+.practice-blog .blog-card .card-image{aspect-ratio:3/2;object-fit:cover}
+.practice-article .reader{padding:clamp(20px,4vw,40px);margin-block:24px var(--section-gap)}
+.practice-article .reader h1{font-size:clamp(30px,4.3vw,50px);font-weight:550;line-height:1.14;letter-spacing:-.04em;margin-bottom:16px;text-wrap:balance}
+.practice-article .reader .reader-back{margin-bottom:12px}.practice-article .reader .eyebrow{margin:8px 0 16px}
+.practice-article .reader-byline{padding-bottom:16px;margin-bottom:16px}
+.practice-article .reader-body{font-size:17px;line-height:1.72;max-width:74ch}
+.practice-article .reader-body :is(h2,h3),.practice-article .reader-sources h2{line-height:1.25;text-wrap:balance}
+.practice-article .reader-body h2,.practice-article .reader-sources h2{font-size:clamp(23px,3vw,30px);font-weight:600;margin:32px 0 12px}
+.practice-article .reader-body h3{font-size:clamp(19px,2.3vw,23px);font-weight:600;margin:24px 0 8px}
+.practice-article .article-engagement{gap:8px;margin:16px 0 24px}
+.footer-inner{padding-block:24px;gap:24px}
+@media(min-width:641px){.practice-blog .blog-grid:not(.filtered)>.blog-card.has-image:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:12px 24px;align-items:start;padding:var(--card-pad)}.practice-blog .blog-grid:not(.filtered)>.blog-card.has-image:first-child .card-image{grid-column:1;grid-row:1/span 4;align-self:center;max-height:320px;width:100%;height:auto}.practice-blog .blog-grid:not(.filtered)>.blog-card.has-image:first-child :is(.card-top,h3,.article-excerpt,.article-action){grid-column:2}.practice-blog .blog-grid:not(.filtered)>.blog-card.has-image:first-child h3{font-size:clamp(24px,2.5vw,32px);line-height:1.2}}
+@media(max-width:1000px){:root{--page-gutter:32px;--grid-gap:20px;--card-pad:20px;--section-gap:28px}.header .brand{max-width:285px}}
+@media(max-width:800px){:root{--page-gutter:24px;--grid-gap:16px;--card-pad:20px;--section-gap:24px;--heading-gap:16px;--section-size:clamp(26px,4.3vw,34px);--card-title:clamp(19px,3vw,23px)}html{scroll-padding-top:100px}.header-inner{min-height:76px;gap:8px;padding-block:8px}.header .brand{max-width:250px}.header-actions{gap:8px}.header .header-cta{min-width:44px;width:44px}.google-review{min-height:44px}.practice-home .hero{padding:24px;gap:var(--grid-gap);margin-block:16px 8px}.practice-home .hero h1{font-size:clamp(32px,8.5vw,48px)}.practice-home .hero .lead{margin-bottom:16px}.practice-home .practice-location{margin-bottom:12px}.practice-home .section-heading{display:block}.practice-home .section-heading>p{margin-top:8px}.practice-home .education{padding:24px}.practice-home .edu-art{margin-bottom:16px}.latest-heading{gap:8px}.latest-grid{gap:var(--grid-gap)}.latest-card-body{padding:16px}.latest-media{aspect-ratio:3/2}.practice-home .faq{padding:var(--card-pad)}.practice-blog .library-hero{margin-block:16px var(--section-gap);padding:24px;gap:16px}.practice-blog .blog-intro h1{font-size:clamp(32px,8.5vw,48px)}.practice-blog .blog-card:not(.skeleton-card),.practice-blog .blog-grid:not(.filtered)>.blog-card:first-child{padding:var(--card-pad)}.practice-article .reader{padding:20px 16px;margin-block:16px var(--section-gap)}.practice-article .reader h1{font-size:clamp(30px,6vw,42px)}.practice-article .reader-body{font-size:16px;line-height:1.7}.footer-inner{gap:16px}.bottom-nav{width:min(560px,calc(100% - 16px))}}
+@media(min-width:641px) and (max-width:800px){.practice-home .hero{grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr);grid-template-areas:"copy portrait";gap:20px}.practice-home .hero h1{font-size:clamp(36px,5.4vw,42px)}.practice-home .hero-portrait{height:300px}.practice-home .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.practice-blog .blog-grid:not(.blog-skeleton){grid-template-columns:repeat(2,minmax(0,1fr))}.practice-blog .blog-grid:not(.filtered)>.blog-card:first-child{grid-column:span 2}}
+@media(min-width:721px) and (max-width:800px){.practice-home .visit-grid,.latest-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.practice-home .visit-grid>.info:last-child{grid-column:auto}.practice-home .info{padding:16px}.latest-card h3{font-size:18px}.latest-card-body{padding:16px}}
+@media(max-width:640px){:root{--page-gutter:20px;--card-pad:16px}.practice-home .hero{padding:20px}.practice-home .education,.practice-blog .library-hero{padding:20px}.practice-blog .blog-card:not(.skeleton-card),.practice-blog .blog-grid:not(.filtered)>.blog-card:first-child{padding:16px}.practice-home .service-grid>article.service{padding:16px;gap:12px}.practice-blog .library-search{padding:16px}.practice-home .info{padding:20px}}
+@media(max-width:480px){.header .brand{max-width:225px}.header .brand img{max-height:68px;object-fit:contain;object-position:left center}.header .header-cta{font-size:0}.header-actions{gap:6px}.header-inner{gap:8px}.practice-home .hero .lead{font-size:16px}.practice-home .hero h1{font-size:clamp(32px,8.5vw,40px)}.practice-home .hero-portrait{height:clamp(200px,56vw,260px)}.practice-home .hero-portrait figcaption{font-size:13px;line-height:1.3;padding:8px 12px}.practice-home .hero-portrait figcaption span{font-size:12px;line-height:1.4}.practice-home .hero .actions.liquid-actions{gap:8px}.practice-home .hero .actions.liquid-actions :is(a,button){font-size:13px}.practice-home .hero-copy::before{width:100%}}
+@media(max-width:350px){:root{--page-gutter:16px}.bottom-nav :is(a,button){font-size:10px;letter-spacing:-.015em;gap:4px;padding-inline:1px}.header-inner{gap:6px}.header-actions{gap:4px}.practice-home .hero,.practice-home .education,.practice-blog .library-hero{padding:16px}.practice-home .hero .actions.liquid-actions{grid-template-columns:1fr}.practice-home .hero .actions.liquid-actions :is(a,button){min-height:48px}.practice-article .reader{padding:16px 12px}.practice-article .reader h1{font-size:29px}.practice-article .reader-body{font-size:16px}}
