@@ -22,7 +22,7 @@
 - Measure search queries and page outcomes in GSC; prefer evidence over speculative rewriting. Keep GA opt-in homepage only.
 
 ## Production Care Bento Liquid V5 (approved Dec 28 2026)
-- Use the shared `assets/care-bento-v5.css` after base `assets/style.css` and `assets/app.js?v=20261229crossbalanced` in all new pages (relative path appropriate). Keep static content and canonical URL; no visual bridge/melding between buttons. Use identical sculpted pill material, independent transform/opacity motion, keyboard focus, reduced-motion fallback, no constant animations. Target 60 fps on 60Hz-capable devices; measure rather than promise.
+- Use the shared `assets/care-bento-v5.css` after base `assets/style.css` and `assets/app.js?v=20261229crossrefined` in all new pages (relative path appropriate). Keep static content and canonical URL; no visual bridge/melding between buttons. Use identical sculpted pill material, independent transform/opacity motion, keyboard focus, reduced-motion fallback, no constant animations. Target 60 fps on 60Hz-capable devices; measure rather than promise.
 - All website contact controls must point directly to `https://ig.me/m/dokterindrakusuma` only; do not restore email, telephone, WhatsApp or contact-sheet. Instagram education links may point to the profile. Keep the privacy warning and no patient data. Google Business Profile location link is separate.
 - Blog search and category filters are local-only on static article cards; one narrowly allowed unnamed search input on blog index, no forms, tracking, network requests, or search persistence. Do not alter CSP or article medical content.
 
