@@ -23,6 +23,7 @@ jobs:
           node --check docs/assets/analytics.js
           node scripts/test-analytics.cjs
           node scripts/test-brand.cjs
+          node scripts/test-menu.cjs
           node scripts/test-section-engagement.cjs
       - name: SEO manifest consistency
         run: |

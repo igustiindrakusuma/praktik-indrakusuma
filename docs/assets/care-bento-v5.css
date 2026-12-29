@@ -179,3 +179,17 @@ body.practice-article::before{opacity:.14}
 @media(max-width:640px){:root{--page-gutter:20px;--card-pad:16px}.practice-home .hero{padding:20px}.practice-home .education,.practice-blog .library-hero{padding:20px}.practice-blog .blog-card:not(.skeleton-card),.practice-blog .blog-grid:not(.filtered)>.blog-card:first-child{padding:16px}.practice-home .service-grid>article.service{padding:16px;gap:12px}.practice-blog .library-search{padding:16px}.practice-home .info{padding:20px}}
 @media(max-width:480px){.header .brand{max-width:225px}.header .brand img{max-height:68px;object-fit:contain;object-position:left center}.header .header-cta{font-size:0}.header-actions{gap:6px}.header-inner{gap:8px}.practice-home .hero .lead{font-size:16px}.practice-home .hero h1{font-size:clamp(32px,8.5vw,40px)}.practice-home .hero-portrait{height:clamp(200px,56vw,260px)}.practice-home .hero-portrait figcaption{font-size:13px;line-height:1.3;padding:8px 12px}.practice-home .hero-portrait figcaption span{font-size:12px;line-height:1.4}.practice-home .hero .actions.liquid-actions{gap:8px}.practice-home .hero .actions.liquid-actions :is(a,button){font-size:13px}.practice-home .hero-copy::before{width:100%}}
 @media(max-width:350px){:root{--page-gutter:16px}.bottom-nav :is(a,button){font-size:10px;letter-spacing:-.015em;gap:4px;padding-inline:1px}.header-inner{gap:6px}.header-actions{gap:4px}.practice-home .hero,.practice-home .education,.practice-blog .library-hero{padding:16px}.practice-home .hero .actions.liquid-actions{grid-template-columns:1fr}.practice-home .hero .actions.liquid-actions :is(a,button){min-height:48px}.practice-article .reader{padding:16px 12px}.practice-article .reader h1{font-size:29px}.practice-article .reader-body{font-size:16px}}
+
+/* Compact anchored menu above the dock icon, without modal overlay or scroll lock. */
+.menu-popover[hidden]{display:none!important}
+.menu-popover{position:fixed;z-index:14;width:min(280px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid #f7fcf5;border-radius:24px;background:linear-gradient(145deg,#f0f6ef,#e1ebe0);box-shadow:0 16px 38px #0b2b2640,0 3px 9px #23534720;transform-origin:var(--popover-origin,85%) bottom;opacity:1}
+.menu-popover[inert]{pointer-events:none}
+.menu-popover nav{display:grid;gap:2px}
+.menu-popover :is(a,button){display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 12px;text-align:left;text-decoration:none;border:0;border-radius:13px;background:transparent;color:#0b2b26;font:inherit;font-size:14px;line-height:1.3;font-weight:550;cursor:pointer;transition:background-color .16s,transform .16s}
+.menu-popover svg{width:20px;height:20px;flex:0 0 20px;color:#235347}
+.menu-popover nav>:nth-child(6){border-top:1px solid #cbdccd;border-radius:0 0 13px 13px;margin-top:3px;padding-top:13px}
+.menu-popover :is(a,button):focus-visible{outline:2px solid #235347;outline-offset:-2px;background:#d9e7d8}
+.menu-popover :is(a,button):active{transform:scale(.98);background:#d3e1d3}
+@media(hover:hover) and (pointer:fine){.menu-popover :is(a,button):hover{background:#d8e7d9}}
+@media(max-width:350px){.menu-popover{width:min(264px,calc(100vw - 24px));border-radius:21px}}
+@media(prefers-reduced-motion:reduce){.menu-popover :is(a,button){transition:none;transform:none}}

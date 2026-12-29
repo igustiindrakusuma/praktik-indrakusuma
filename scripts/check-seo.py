@@ -34,6 +34,10 @@ for url,p in pages.items():
     titles.add(title[0]);desc.add(description[0]);assert canon==[url],p
     assert not any('noindex' in a.get('content','').lower() for t,a in tags if t=='meta' and a.get('name','').lower() in ('robots','googlebot')),p
     assert sum(t=='h1' for t,a in tags)==1,p
+    assert sum(t=='button' and 'data-menu-toggle' in a and a.get('aria-controls')=='menu-popover' and a.get('aria-expanded')=='false' for t,a in tags)==1,p
+    assert sum(t=='div' and a.get('id')=='menu-popover' and 'hidden' in a for t,a in tags)==1,p
+    assert not any(t=='dialog' and a.get('id')=='menu-sheet' for t,a in tags),p
+
     # Preserve the same accessible responsive brand lockup on every future page.
     brand=re.findall(r'<a\b[^>]*class="brand"[^>]*>(.*?)</a>',src,re.S)
     assert len(brand)==1,p

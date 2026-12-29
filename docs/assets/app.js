@@ -2,11 +2,9 @@
  const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
  let opener = null;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const menuControls=$$('[data-open-sheet="menu-sheet"]');
- function menuActive(value){menuControls.forEach(b=>{b.classList.toggle('is-active',value);b.setAttribute('aria-expanded',String(value));});}
  function closeSheet(sheet) { if (sheet?.open) sheet.close(); }
  for (const sheet of $$('dialog.sheet')) {
-   sheet.addEventListener('close', () => { document.body.classList.remove('modal-open'); if(sheet.id==='menu-sheet')menuActive(false); sheet.style.transform=''; opener?.focus(); opener=null; });
+   sheet.addEventListener('close', () => { document.body.classList.remove('modal-open');  sheet.style.transform=''; opener?.focus(); opener=null; });
    sheet.addEventListener('click', e => { if(e.target===sheet) { const r=sheet.getBoundingClientRect(); if(e.clientY<r.top || e.clientX<r.left || e.clientX>r.right) closeSheet(sheet); } });
    for(const el of $$('[data-close-sheet], a',sheet)) el.addEventListener('click',()=>closeSheet(sheet));
    const top=sheet.querySelector('.sheet-top'); let start=null,dy=0;
@@ -15,13 +13,12 @@
    function release(){if(start===null)return;if(dy>75)closeSheet(sheet);else sheet.style.transform='';start=null;dy=0;}
    top.addEventListener('pointerup',release);top.addEventListener('pointercancel',()=>{start=null;dy=0;sheet.style.transform='';});
  }
- for (const trigger of $$('[data-open-sheet]')) trigger.addEventListener('click',e=>{const sheet=document.getElementById(trigger.dataset.openSheet);if(!sheet||sheet.open)return;e.preventDefault();opener=trigger;sheet.showModal();if(sheet.id==='menu-sheet')menuActive(true);document.body.classList.add('modal-open');sheet.querySelector('.sheet-close')?.focus();});
- menuActive(false);
+ for (const trigger of $$('[data-open-sheet]')) trigger.addEventListener('click',e=>{const sheet=document.getElementById(trigger.dataset.openSheet);if(!sheet||sheet.open)return;e.preventDefault();opener=trigger;sheet.showModal();document.body.classList.add('modal-open');sheet.querySelector('.sheet-close')?.focus();});
  const indicator=document.querySelector('.refresh-indicator'), refreshText=indicator?.querySelector('.refresh-text');
  let start=null, pulling=false, distance=0;
  function refresh(){if(indicator){indicator.hidden=false;refreshText.textContent='Menyegarkan…';}location.reload();}
  $$('[data-refresh]').forEach(b=>b.addEventListener('click',refresh));
- document.addEventListener('touchstart',e=>{if(e.touches.length===1&&scrollY<=0&&!document.querySelector('dialog[open]')&&!e.target.closest('button,a,dialog,.bottom-nav')){start={x:e.touches[0].clientX,y:e.touches[0].clientY};distance=0;pulling=false;}else start=null;},{passive:true});
+ document.addEventListener('touchstart',e=>{if(e.touches.length===1&&scrollY<=0&&!document.querySelector('dialog[open]')&&!document.querySelector('#menu-popover:not([hidden])')&&!e.target.closest('button,a,dialog,.bottom-nav,.menu-popover')){start={x:e.touches[0].clientX,y:e.touches[0].clientY};distance=0;pulling=false;}else start=null;},{passive:true});
  document.addEventListener('touchmove',e=>{if(!start)return;const dy=e.touches[0].clientY-start.y,dx=e.touches[0].clientX-start.x;if(dy<0||Math.abs(dx)>dy||scrollY>0){start=null;return;}if(dy>12){pulling=true;distance=dy;if(e.cancelable)e.preventDefault();indicator.hidden=false;refreshText.textContent=distance>=90?'Lepaskan untuk menyegarkan':'Tarik untuk menyegarkan';}},{passive:false});
  document.addEventListener('touchend',()=>{if(pulling&&distance>=90){refresh();return;}if(indicator)indicator.hidden=true;start=null;pulling=false;},{passive:true});
  document.addEventListener('touchcancel',()=>{start=null;pulling=false;if(indicator)indicator.hidden=true;},{passive:true});
@@ -64,11 +61,56 @@
    const nav=$$('.bottom-nav a[href^="./#"],.desktop-nav a[href^="./#"]');let lock=0;
    function pick(id){nav.forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
    for(const a of nav)a.addEventListener('click',()=>{lock=performance.now()+650;pick(a.hash.slice(1))});
-   for(const a of $$('.menu-sheet a, #menu-sheet a[href^="./#"],.hero-actions a[href^="#"],.actions a[href="#layanan"]'))a.addEventListener('click',()=>{if(a.hash){lock=performance.now()+650;pick(a.hash.slice(1))}});
+   for(const a of $$('#menu-popover a[href^="./#"],.hero-actions a[href^="#"],.actions a[href="#layanan"]'))a.addEventListener('click',()=>{if(a.hash){lock=performance.now()+650;pick(a.hash.slice(1))}});
    if(location.hash&&['#utama','#layanan','#kunjungan'].includes(location.hash))pick(location.hash.slice(1));
    if('IntersectionObserver' in window){const sections=[home.querySelector('.hero'),document.getElementById('layanan'),document.getElementById('kunjungan')].filter(Boolean);
      const observer=new IntersectionObserver(entries=>{if(performance.now()<lock)return;for(const entry of entries){if(entry.isIntersecting){const id=entry.target.classList.contains('hero')?'utama':entry.target.id;pick(id);}}},{rootMargin:'-18% 0px -56% 0px'});sections.forEach(s=>observer.observe(s));}
  }
+})();
+
+// Anchored navigation popover: nonmodal, interruptible compositor animation.
+(() => {
+ const trigger=document.querySelector('[data-menu-toggle]'),panel=document.getElementById('menu-popover');
+ if(!trigger||!panel)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const controls=Array.from(panel.querySelectorAll('a[href],button'));
+ let expanded=false,animation=null;
+ const setExpanded=value=>{expanded=value;trigger.setAttribute('aria-expanded',String(value));trigger.classList.toggle('is-active',value);panel.inert=!value};
+ function position(){
+   const r=trigger.getBoundingClientRect(),viewport=document.documentElement.clientWidth,w=panel.offsetWidth;
+   const left=Math.max(12,Math.min(viewport-w-12,r.right-w+5));
+   panel.style.left=left+'px';panel.style.bottom=Math.max(12,innerHeight-r.top+9)+'px';
+   panel.style.maxHeight=Math.max(52,r.top-18)+'px';
+   panel.style.setProperty('--popover-origin',Math.min(w-12,Math.max(12,r.left+r.width/2-left))+'px');
+ }
+ function sample(){const c=getComputedStyle(panel);return {opacity:c.opacity,transform:c.transform==='none'?'translateY(0) scale(1)':c.transform}}
+ function cancel(){if(animation){animation.onfinish=null;animation.cancel();animation=null}}
+ function play(open,from){
+   cancel();const end=open?{opacity:1,transform:'translateY(0) scale(1)'}:{opacity:0,transform:'translateY(9px) scale(.92)'};
+   if(motion.matches||!panel.animate){panel.hidden=!open;return}
+   const a=panel.animate([from,end],{duration:open?230:165,easing:open?'cubic-bezier(.22,.8,.25,1)':'cubic-bezier(.4,0,.7,1)',fill:'both'});animation=a;
+   a.onfinish=()=>{if(animation!==a)return;animation=null;panel.hidden=!open;a.cancel()};
+ }
+ function open(keyboard=false){
+   if(expanded)return;
+   const from=panel.hidden?{opacity:0,transform:'translateY(9px) scale(.92)'}:sample();
+   panel.hidden=false;position();setExpanded(true);play(true,from);
+   if(keyboard)controls[0]?.focus({preventScroll:true});
+ }
+ function close(returnFocus=false){
+   if(!expanded)return;
+   const from=sample();setExpanded(false);play(false,from);
+   if(returnFocus)trigger.focus({preventScroll:true});
+ }
+ trigger.addEventListener('click',e=>{if(expanded)close(true);else open(e.detail===0)});
+ trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!expanded)open(true);(e.key==='ArrowUp'?controls.at(-1):controls[0])?.focus({preventScroll:true})}});
+ document.addEventListener('pointerdown',e=>{if(expanded&&!panel.contains(e.target)&&!trigger.contains(e.target))close()},{passive:true});
+ document.addEventListener('focusin',e=>{if(expanded&&!panel.contains(e.target)&&!trigger.contains(e.target))close()});
+ document.addEventListener('keydown',e=>{if(expanded&&e.key==='Escape'){e.preventDefault();close(true)}});
+ controls.forEach(el=>el.addEventListener('click',()=>close()));
+ const resize=()=>{if(expanded)position()};window.addEventListener('resize',resize,{passive:true});window.visualViewport?.addEventListener('resize',resize,{passive:true});
+ motion.addEventListener?.('change',()=>{if(motion.matches){cancel();panel.hidden=!expanded}});
+ setExpanded(false);
 })();
 
 // First-visit static brand intro, then fade; never blocks input.
