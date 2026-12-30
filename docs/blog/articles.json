@@ -1,5 +1,44 @@
 [
   {
+    "href": "kelelahan-panas-heatstroke.html",
+    "category": "PERTOLONGAN PERTAMA",
+    "title": "Kepanasan Sampai Pusing? Bedakan Heat Exhaustion dan Heatstroke",
+    "excerpt": "Pusing, mual, dan lemas setelah kepanasan? Kenali perbedaan heat exhaustion dan heatstroke, cara mendinginkan tubuh, serta tanda gawat darurat.",
+    "image": {
+      "cover": "kelelahan-panas-heatstroke.webp",
+      "thumb": "kelelahan-panas-heatstroke-480.webp",
+      "alt": "Seorang pria beristirahat di teras teduh sambil menempelkan kain lembap pada leher, dengan segelas air di meja.",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "href": "mata-merah-dan-belekan.html",
+    "category": "KESEHATAN MATA",
+    "title": "Mata Merah dan Belekan: Penyebab, Cara Merawat, dan Tanda Bahaya",
+    "excerpt": "Mata merah dan belekan belum tentu infeksi bakteri. Kenali perbedaan virus, bakteri dan alergi, perawatan aman serta tanda bahaya pada mata.",
+    "image": {
+      "cover": "mata-merah-dan-belekan.webp",
+      "thumb": "mata-merah-dan-belekan-480.webp",
+      "alt": "Seorang pria mencuci tangan dengan sabun dan air mengalir di wastafel, dengan handuk bersih di dekatnya.",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "href": "cara-mengatasi-kaki-keseleo.html",
+    "category": "PERTOLONGAN PERTAMA",
+    "title": "Kaki Keseleo: Pertolongan Pertama, Kapan Tidak Boleh Dipijat, dan Tanda Bahaya",
+    "excerpt": "Engkel terkilir atau kaki keseleo? Ketahui 5 langkah pertolongan pertama yang aman, kapan mulai bergerak, serta tanda bahaya yang memerlukan pemeriksaan.",
+    "image": {
+      "cover": "cara-mengatasi-kaki-keseleo.webp",
+      "thumb": "cara-mengatasi-kaki-keseleo-480.webp",
+      "alt": "Seorang perempuan duduk di anak tangga teras dengan kaki telanjang beristirahat dan sepatu di sampingnya.",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
     "href": "digigit-anjing-di-bali-pertolongan-pertama-rabies.html",
     "category": "PERTOLONGAN PERTAMA",
     "title": "Digigit Anjing di Bali? Pertolongan Pertama dan Langkah Cegah Rabies",
