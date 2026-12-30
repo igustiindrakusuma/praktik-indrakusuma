@@ -231,3 +231,32 @@ body:has(.menu-popover:not([hidden])) .back-to-top{opacity:0;visibility:hidden;p
 @media(min-width:1101px){.practice-home .visit-grid>.info{padding:20px}.practice-home .visit-grid>.info:not(.fee-card) h3{font-size:clamp(22px,2vw,27px)}}
 @media(min-width:641px) and (max-width:1100px){.practice-home .visit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.practice-home .visit-grid{grid-template-columns:1fr}}
+
+/* Editorial refinement: quiet surfaces and typography without changing navigation, motion or brand. */
+.practice-home .hero,.practice-blog .library-hero {
+  box-shadow:0 10px 24px #051f2024,inset 0 1px 0 #ffffff12;
+}
+.practice-home .hero h1 {font-weight:600;letter-spacing:-.045em}
+.practice-home .hero-portrait {box-shadow:0 8px 24px #051f2038}
+.practice-home .hero-copy::before {opacity:.13}
+.practice-blog .library-hero::before {opacity:.18}
+body:is(.practice-home,.practice-blog)::before {opacity:.145}
+.practice-home .visit-grid>.info:not(.fee-card),
+.practice-home .service-grid>article.service,
+.practice-home .faq,
+.practice-home .latest-card,
+.practice-blog .blog-card:not(.skeleton-card) {
+  background:#f6f9f5;
+  border:1px solid #dbe5dc;
+  box-shadow:0 4px 15px #051f200d;
+}
+.practice-home .visit-grid>.schedule-card {background:#e8f2e7}
+.practice-home .fee-card {box-shadow:0 7px 18px #051f2026,inset 0 1px 0 #ffffff16}
+.practice-home .info .eyebrow svg,.practice-home .service>svg {box-shadow:none;border:1px solid #c8dbca;background:#e4efe3}
+.practice-home .fee-card .eyebrow svg {background:#daf1de;border-color:#b7d9bd}
+.practice-home .education {box-shadow:0 7px 18px #051f2020}
+.practice-home .edu-art {box-shadow:none}
+.practice-home .faq details {background:#edf3ec;box-shadow:none;border:1px solid #dce7dc}
+.practice-home .latest-card :is(.latest-category),.practice-blog .blog-card .category {letter-spacing:.04em;font-size:12px}
+.practice-home .latest-card-body,.practice-blog .blog-card:not(.skeleton-card) {gap:10px}
+.practice-home .hero .lead,.practice-home .education p:not(.eyebrow) {line-height:1.55}
