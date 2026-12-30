@@ -59,6 +59,8 @@ Gunakan laporan kasus jurnal asli yang telah dipublikasikan secara sah dan dibac
 - Semua CTA kontak langsung DM Instagram `https://ig.me/m/dokterindrakusuma` saja, bukan WA, email, telepon atau contact sheet. Profil edukasi Instagram terpisah. Peringatan privasi tetap; untuk darurat berikan arahan layanan darurat yang tepat, bukan menunggu DM.
 - Lokasi langsung ke profil resmi Google Maps bernama dr. I G N Lanang Indrakusuma di Sukawati: gunakan `profileUrl` yang sudah diset pada `docs/assets/review-summary.json` (bukan Plus Code atau duplikat tautan). Jangan mengubah jadwal, alamat, harga, BPJS, SIP, status buka/tutup atau akun Google tanpa konfirmasi fakta/pemilik.
 
+- Tarif konsultasi dokter umum Sukawati: Rp50.000, belum termasuk obat dan tindakan (dikonfirmasi 30 Des 2026). Tampilkan secara statis pada kartu layanan, detail konsultasi, FAQ dan deskripsi halaman; bukan tarif paket atau biaya total. Pertahankan status pembukaan belum diumumkan sampai ada konfirmasi.
+
 ### Google Review
 - Cek harian agregat rating/jumlah ulasan profil Sukawati yang tepat; cocokkan nama, alamat dan URL; jangan memakai profil Bona atau Gianyar lain. Baca angka publik atau akun pemilik yang telah diotorisasi, bukan teks dan identitas reviewer.
 - Jika berubah dan terverifikasi, perbarui hanya `docs/assets/review-summary.json`: `profileUrl`, `rating` (null jika nol ulasan; selain itu 1–5), `reviewCount` integer nonnegatif, `checkedDate` ISO tanggal lokal. Jangan anggap gagal lookup berarti nol. Jika sama tidak perlu commit; bila tidak pasti simpan snapshot sebelumnya. Fallback adalah tautan biasa, nol ulasan tidak menampilkan bintang palsu.
