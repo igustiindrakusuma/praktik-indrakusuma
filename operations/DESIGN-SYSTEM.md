@@ -38,3 +38,6 @@ Referensi prinsip: [Apple Human Interface Guidelines: Layout](https://developer.
 - Copy beranda, FAQ, dialog dan blog berbahasa Indonesia yang natural dan konkret: fakta lokasi, status buka, tarif, jam, BPJS, identitas, pembayaran dan batas DM; hindari hiperbola, pengulangan, jargon, klaim pengalaman yang dibuat-buat. Artikel tetap memiliki sumber dan byline yang jujur, tidak mengklaim review klinis yang belum terjadi.
 - SEO: satu H1, title/canonical dan tautan lokal yang crawlable, penjelasan lokal pada bagian hero, tiga artikel terbaru, thumbnail dan schema tetap; tidak perlu stuffing. Pertahankan struktur medis 17 artikel yang sudah dikualifikasi. Target halaman pertama diukur dari GSC, bukan janji.
 - Liquid Glass, intro, parallax, navigasi bawah, animasi dan reduced motion tetap pada shell dan kontrol. Tidak ada font, library atau layanan eksternal baru.
+
+## Unslop polish (30 Desember 2026)
+- Terapkan audit [Unslop](UNSLOP-AUDIT-2026-12-30.md): controls quiet, CTA primer solid dan sekunder outline, recessed active dock, watermark scroll-only tidak menyaingi konten; portrait asli dan tarif menjadi dua fokus. Tetap dalam palet, tipografi, shell, sumber medis, privasi dan fitur yang disetujui. Label kategori sentence case pada generator, bukan mengubah katalog. Perbaikan berikutnya mengikuti audit visual dan pengujian aktual.

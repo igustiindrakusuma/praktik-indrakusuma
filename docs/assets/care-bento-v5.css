@@ -335,3 +335,84 @@ body:is(.practice-home,.practice-blog)::before {opacity:.145}
  .practice-home .latest-card-body{padding:16px 0 24px}
 }
 @media(max-width:350px){.practice-home .hero{padding:18px}.practice-home .hero h1{font-size:40px}}
+
+/* Unslop — Personal Practice polish; keep the existing editorial layout and brand.
+   Direction: calm consultation, familiar local material, the real portrait and tariff as focal points.
+   Quiet controls; the recessed navigation state and scroll-only logo are intentional brand signatures. */
+:root{
+ --soft-bg:#f7f8f3;--editorial-ink:#163832;--editorial-rule:#d6dfd4;
+ --pill-face:#edf3ea;--pill-dark:#163832;
+ --pill-raised:0 2px 5px #051f2015;--pill-light:0 1px 3px #051f2012;
+ --pill-inset:inset 0 2px 4px #051f2026,inset 0 -1px 1px #ffffff80;
+ --spring:cubic-bezier(.2,.72,.3,1);
+}
+.header .header-cta{background:#235347;color:#fff;border-color:#235347;box-shadow:none}
+.header .google-review{background:#eef3eb;color:#163832;border:1px solid #d6dfd4;box-shadow:none}
+.bottom-nav{background:#f7f8f3f5;border:1px solid #d6dfd4;box-shadow:0 5px 18px #051f2020}
+.bottom-nav :is(a,button){border-radius:18px}
+.bottom-nav a[aria-current],.bottom-nav button.is-active{background:#e0ebe0;color:#163832;box-shadow:var(--pill-inset)}
+.menu-popover{box-shadow:0 8px 24px #051f2026}
+.practice-home .hero .liquid-actions :is(a,button),
+.practice-home .education .liquid-actions :is(a,button){min-height:48px;padding:12px 16px;border-radius:100px;box-shadow:none}
+.practice-home .hero .liquid-actions .primary{background:#daf1de;color:#051f20;border:1px solid #daf1de}
+.practice-home .hero .liquid-actions .outline{background:transparent;color:#f7f8f3;border:1px solid #8eb69b}
+.practice-home .education .liquid-actions .primary{background:#235347;color:#fff;border:1px solid #235347}
+.practice-home .education .liquid-actions .outline{background:transparent;color:#235347;border:1px solid #94ad98}
+.practice-home .hero .liquid-actions :is(a,button):active,
+.practice-home .education .liquid-actions :is(a,button):active{transform:scale(.98)}
+.practice-home .education .liquid-actions :is(a,button):focus-visible{outline-color:#235347}
+.practice-home .fee-card .card-action{box-shadow:none}
+.practice-home .service-more{background:#edf3ea;border:1px solid #b9cbbb;box-shadow:none}
+.practice-home .hero .practice-location{margin-bottom:12px}
+.practice-home .hero .lead{margin-bottom:20px}
+.practice-home .relocation{margin-top:20px;padding-top:16px}
+.practice-home .hero{gap:clamp(24px,4vw,56px)}
+.practice-home .section{padding-block:clamp(32px,4.3vw,56px)}
+.practice-home .section-heading,.latest-heading,.library-heading{margin-bottom:20px}
+.practice-home .education,.practice-home .latest-articles,.practice-home .faq{margin-bottom:48px}
+.practice-home .education{background:#eef2eb}
+.practice-home .education .liquid-actions{max-width:400px}
+.practice-home .latest-card .latest-category,.practice-blog .blog-card .category{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:#48675b}
+.practice-home .latest-card h3,.practice-blog .blog-card h3{text-wrap:pretty}
+.practice-home .faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding-inline:0;font-weight:600}
+.practice-home .faq summary::-webkit-details-marker{display:none}
+.practice-home .faq summary::after{content:"";width:9px;height:9px;border-right:1.5px solid #235347;border-bottom:1.5px solid #235347;transform:rotate(45deg);flex:none;margin:0 4px 4px 0;transition:transform .22s ease}
+.practice-home .faq details[open]>summary::after{transform:rotate(225deg)}
+.practice-blog .library-hero{padding:clamp(24px,3.4vw,48px)}
+.practice-blog .library-search .search-field{background:#f7f8f3;color:#163832;box-shadow:none;border:1px solid #b9cbbb;border-radius:12px}
+.practice-blog .library-search .search-field input{background:transparent;color:#163832;box-shadow:none;border:0;border-radius:0}
+.practice-blog .library-search .search-field:focus-within{outline:3px solid #daf1de;outline-offset:3px}
+.practice-blog .filterbar button{background:transparent;color:#235347;border:1px solid #c9d8c9;box-shadow:none;gap:8px}
+.practice-blog .filterbar button[aria-pressed=true]{background:#235347;color:#fff;border-color:#235347;box-shadow:none}
+.practice-blog .blog-card.has-image .card-image,.practice-article .article-hero img{border-radius:8px;box-shadow:none}
+.practice-blog .blog-card:not(.skeleton-card){gap:12px}
+.practice-blog .blog-grid:not(.filtered)>.blog-card.has-image:first-child{background:#eef2eb}
+@media(min-width:641px){
+ .practice-blog .blog-grid:not(.filtered)>.blog-card.has-image:first-child{grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:min-content min-content min-content min-content;align-content:center;align-items:center;align-self:start;min-height:0;gap:12px 24px;padding:24px}
+ .practice-blog .blog-grid:not(.filtered)>.blog-card.has-image:first-child .card-image{align-self:center;max-height:320px;width:100%;aspect-ratio:3/2;object-fit:cover}
+ .practice-blog .blog-grid:not(.filtered)>.blog-card.has-image:first-child h3{font-size:clamp(25px,3vw,36px)}
+ .practice-blog .blog-grid:not(.filtered)>.blog-card.has-image:first-child .article-excerpt{max-width:52ch}
+}
+.practice-article .reader .eyebrow{background:transparent;border-radius:0;box-shadow:none;padding:0;color:#48675b;font-size:12px;letter-spacing:0;font-weight:600}
+.practice-article .reader-body>p:first-child{padding:16px 20px;border-radius:0;border-left:3px solid #8eb69b;background:#eff4ec;font-size:18px;line-height:1.6}
+.engagement-button{background:#edf3ea;border:1px solid #c9d8c9;box-shadow:none}
+.article-like[aria-pressed=true]{color:#a23d4b;background:#f7efef;box-shadow:none;border-color:#d7b8bf}
+body:is(.practice-home,.practice-blog,.practice-article){--brand-mark-size:min(44vw,460px,52vh)}
+body:is(.practice-home,.practice-blog)::before{opacity:.085}
+body.practice-article::before{opacity:.045}
+.practice-home .hero-copy::before,.practice-blog .library-hero::before{opacity:.045}
+@supports(height:100svh){body:is(.practice-home,.practice-blog,.practice-article){--brand-mark-size:min(44vw,460px,52svh)}}
+@media(max-width:800px){
+ body:is(.practice-home,.practice-blog,.practice-article){--brand-mark-size:min(72vw,290px,44vh)}
+ body:is(.practice-home,.practice-blog)::before{opacity:.07}
+ .practice-home .hero .liquid-actions :is(a,button),.practice-home .education .liquid-actions :is(a,button){padding:10px 8px}
+}
+@media(max-width:640px){
+ .practice-home .hero{gap:20px;padding:20px}
+ .practice-home .hero h1{font-size:clamp(36px,9.8vw,50px)}
+ .practice-home .hero-portrait{height:clamp(244px,78vw,320px)}
+ .practice-home .education,.practice-home .latest-articles,.practice-home .faq{margin-bottom:32px}
+ .practice-article .reader-body>p:first-child{font-size:17px;padding:12px 14px}
+}
+@media(max-width:350px){.practice-home .hero{padding:16px}.practice-home .hero h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.practice-home .faq summary::after{transition:none}}

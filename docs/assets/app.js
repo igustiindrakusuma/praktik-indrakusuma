@@ -44,7 +44,7 @@
    if(controls&&search&&filter&&status){
      controls.hidden=false;filter.hidden=false;let selected='';const cats=[...new Set(cards.map(c=>c.querySelector('.category')?.textContent.trim()).filter(Boolean))];
      function render(){const q=search.value.trim().toLocaleLowerCase('id');let visible=0;for(const c of cards){const category=c.querySelector('.category')?.textContent.trim();const show=(!selected||category===selected)&&(!q||c.textContent.toLocaleLowerCase('id').includes(q));c.hidden=!show;if(show)visible++}grid?.classList.toggle('filtered',Boolean(q||selected));status.textContent=visible+' artikel ditemukan'+(visible?'':'. Coba kata pencarian lain.')}
-     for(const category of ['',...cats]){const button=document.createElement('button');button.type='button';button.textContent=category?category.toLocaleLowerCase('id').replace(/(^|\s)\S/g,x=>x.toUpperCase()):'Semua';button.setAttribute('aria-pressed',String(!category));button.addEventListener('click',()=>{selected=category;for(const b of filter.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));render()});filter.append(button)}
+     for(const category of ['',...cats]){const button=document.createElement('button');button.type='button';button.textContent=category||'Semua';button.setAttribute('aria-pressed',String(!category));button.addEventListener('click',()=>{selected=category;for(const b of filter.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));render()});filter.append(button)}
      search.addEventListener('input',render);render();
    }
    blog.setAttribute('aria-busy','false');

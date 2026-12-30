@@ -49,7 +49,7 @@ for card in cards:
         assert image['width']==1200 and image['height']==800 and image['alt'].strip()
         media=f'<img class="card-image" src="../assets/articles/{e(image["thumb"],quote=True)}" width="480" height="320" alt="{e(image["alt"],quote=True)}" loading="lazy" decoding="async">'
     cls='blog-card has-image' if media else 'blog-card'
-    rendered.append(f'<a class="{cls}" href="{e(slug,quote=True)}">{media}<div class="card-top"><span class="card-icon">{icon}</span><p class="category">{e(card["category"])}</p></div><h3>{e(card["title"])}</h3><p class="article-excerpt">{e(card["excerpt"])}</p><span class="text-link article-action">Baca artikel</span></a>')
+    rendered.append(f'<a class="{cls}" href="{e(slug,quote=True)}">{media}<div class="card-top"><span class="card-icon">{icon}</span><p class="category">{e(card["category"].capitalize())}</p></div><h3>{e(card["title"])}</h3><p class="article-excerpt">{e(card["excerpt"])}</p><span class="text-link article-action">Baca artikel</span></a>')
 index=BLOG/"index.html"
 s=index.read_text()
 start="<!-- BEGIN STATIC BLOG CARDS -->"
@@ -72,7 +72,7 @@ for card in cards[:3]:
     media=''
     if image:
         media=f'<img class="latest-media" src="assets/articles/{e(image["thumb"],quote=True)}" width="480" height="320" alt="{e(image["alt"],quote=True)}" loading="lazy" decoding="async">'
-    latest.append(f'<a class="latest-card" href="blog/{e(card["href"],quote=True)}">{media}<div class="latest-card-body"><p class="latest-category">{e(card["category"])}</p><h3>{e(card["title"])}</h3><p class="latest-excerpt">{e(card["excerpt"])}</p><span class="latest-read">Baca artikel</span></div></a>')
+    latest.append(f'<a class="latest-card" href="blog/{e(card["href"],quote=True)}">{media}<div class="latest-card-body"><p class="latest-category">{e(card["category"].capitalize())}</p><h3>{e(card["title"])}</h3><p class="latest-excerpt">{e(card["excerpt"])}</p><span class="latest-read">Baca artikel</span></div></a>')
 home=ROOT/"index.html"
 s=home.read_text()
 start="<!-- BEGIN STATIC LATEST ARTICLES -->"
