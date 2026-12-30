@@ -1,5 +1,5 @@
 # SOP pengelolaan website praktik dr. I G N Lanang Indrakusuma
-Revisi 1.13 — 29 Desember 2026 (WITA)
+Revisi 1.14 — 30 Desember 2026 (WITA)
 
 ## 1. Ruang lingkup dan prinsip
 Situs resmi: https://igustiindrakusuma.github.io/praktik-indrakusuma/. Repository `igustiindrakusuma/praktik-indrakusuma`, branch `main`, GitHub Pages dari `docs/`. SOP ini berlaku untuk artikel, desain, SEO, statistik agregat, dan pemeliharaan teknis. Baca juga [AGENTS.md](../AGENTS.md) dan [README](../README.md). Ambil versi terbaru sebelum setiap pekerjaan; jangan memakai template atau snapshot historis sebagai dasar rilis.
@@ -63,6 +63,11 @@ Gunakan laporan kasus jurnal asli yang telah dipublikasikan secara sah dan dibac
 - Cek harian agregat rating/jumlah ulasan profil Sukawati yang tepat; cocokkan nama, alamat dan URL; jangan memakai profil Bona atau Gianyar lain. Baca angka publik atau akun pemilik yang telah diotorisasi, bukan teks dan identitas reviewer.
 - Jika berubah dan terverifikasi, perbarui hanya `docs/assets/review-summary.json`: `profileUrl`, `rating` (null jika nol ulasan; selain itu 1–5), `reviewCount` integer nonnegatif, `checkedDate` ISO tanggal lokal. Jangan anggap gagal lookup berarti nol. Jika sama tidak perlu commit; bila tidak pasti simpan snapshot sebelumnya. Fallback adalah tautan biasa, nol ulasan tidak menampilkan bintang palsu.
 - Fetch same-origin saja, credentials omit; tidak ada widget/script eksternal, self-serving schema atau API berbayar. Tidak membalas, meminta atau membeli review; jangan mengubah profil Google tanpa izin. Verifikasi JSON live; laporkan review pertama/perubahan bermakna pada laporan SEO.
+
+### Teaser artikel Google Business Profile
+- Setelah artikel baru lulus gerbang medis/visual dan sudah live terverifikasi, buat satu teaser Indonesia singkat dan alami dengan tombol Learn more yang mengarah langsung ke URL canonical artikel. Bukan salinan penuh, clickbait, ajakan menunda pertolongan, tawaran obat/jasa, atau klaim praktik sudah buka. Tanda bahaya dan tindakan darurat tidak boleh ditunda demi klik.
+- Gunakan hanya profil Sukawati bernama dr. I G N Lanang Indrakusuma dan akun personal yang diotorisasi; cek daftar post, deduplikasi per artikel, verifikasi status Published/Pending; Pending belum publik. Tidak mengubah jam buka, status praktik, profil, ulasan, iklan, atau kontak. Cek status peninjauan berikutnya; jika ditolak baca alasan, jangan memaksa atau menduplikasi. Laporkan bersama laporan artikel harian; materi lama diproses bertahap di tugas tersendiri.
+- Tautan artikel tetap langsung tanpa pelacakan baru; GA4 hanya beranda opt-in dan tidak menghitung sesi artikel, GSC mengukur penelusuran organik, bukan atribusi klik post. Jangan mengklaim hasil SEO dari posting tanpa bukti.
 
 ## 6. Security dan privasi
 Pertahankan HTML/CSS/JS statis, HTTPS GitHub Pages, restrictive meta CSP sebelum resource, no-referrer, asset lokal (termasuk srcset), tanpa inline executable code, form pasien, external embeds, mixed content, iklan, script tak dikenal atau database. Meta CSP GitHub Pages bukan jaminan header frame-ancestors. GA4 hanya opt-in beranda; no tag blog/health pages, enhanced measurement, retargeting, pelacakan kontak, search/query/referrer sensitif, identifier atau data medis. Blog filter lokal, tanpa form/request/persistence. Jangan melemahkan CSP agar fitur baru berjalan atau mengirimkan data pasien. Repo publik tidak boleh memuat kredensial, dokumen rahasia, data pasien atau tanda tangan.
