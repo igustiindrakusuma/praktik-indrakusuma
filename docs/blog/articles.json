@@ -1,5 +1,44 @@
 [
   {
+    "href": "pilek-tidak-sembuh-sinusitis.html",
+    "category": "TELINGA, HIDUNG, DAN TENGGOROKAN",
+    "title": "Pilek Tak Kunjung Sembuh: Kapan Harus Curiga Sinusitis?",
+    "excerpt": "Pilek lebih dari 10 hari tanpa membaik? Kenali gejala sinusitis, perawatan aman, serta kapan perlu diperiksa.",
+    "image": {
+      "cover": "pilek-tidak-sembuh-sinusitis.webp",
+      "thumb": "pilek-tidak-sembuh-sinusitis-480.webp",
+      "alt": "Perempuan memegang tisu dekat hidung sambil menyentuh pipi di rumah.",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "href": "tumit-sakit-saat-bangun-tidur.html",
+    "category": "KESEHATAN TULANG DAN SENDI",
+    "title": "Tumit Sakit Saat Bangun Tidur? Kenali Plantar Fasciitis dan Cara Meredakannya",
+    "excerpt": "Tumit terasa nyeri saat langkah pertama pagi hari? Kenali penyebab, cara meredakan keluhan dengan aman dan kapan perlu periksa ke dokter.",
+    "image": {
+      "cover": "tumit-sakit-saat-bangun-tidur.webp",
+      "thumb": "tumit-sakit-saat-bangun-tidur-480.webp",
+      "alt": "Pria duduk di dekat sepatu berjalan dengan kedua kaki menapak lantai.",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "href": "sariawan-tidak-sembuh.html",
+    "category": "KESEHATAN GIGI DAN MULUT",
+    "title": "Sariawan Tidak Sembuh Lebih dari 2 Minggu: Penyebab dan Kapan Perlu Periksa",
+    "excerpt": "Sariawan biasanya pulih dalam 1–2 minggu. Kenali perawatan aman, alasan luka yang menetap perlu diperiksa, dan tanda bahaya.",
+    "image": {
+      "cover": "sariawan-tidak-sembuh.webp",
+      "thumb": "sariawan-tidak-sembuh-480.webp",
+      "alt": "Pria bercermin di wastafel dengan sikat gigi dan gelas air di dekatnya.",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
     "href": "kelelahan-panas-heatstroke.html",
     "category": "PERTOLONGAN PERTAMA",
     "title": "Kepanasan Sampai Pusing? Bedakan Heat Exhaustion dan Heatstroke",
