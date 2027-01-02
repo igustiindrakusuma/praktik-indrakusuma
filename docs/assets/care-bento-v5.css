@@ -458,3 +458,8 @@ body.practice-article::before{opacity:.045}
  .practice-blog .blog-grid:not(.blog-skeleton){grid-template-columns:repeat(4,minmax(0,1fr))}
  .practice-home .latest-grid{gap:clamp(24px,2vw,32px)}
 }
+
+/* Online consultations are a separate service, not a physical visit or DM. */
+.practice-home .service-grid>article.online-consultation{grid-column:1/-1;min-height:0}
+.practice-home .online-consultation .service-copy p{max-width:78ch}
+.practice-home .online-consultation .card-action{margin-top:12px;background:transparent;color:#235347;box-shadow:none;border:1px solid #b9cbbb;border-radius:8px}
