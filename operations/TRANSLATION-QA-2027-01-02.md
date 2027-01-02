@@ -8,3 +8,8 @@ Full-body translation, clinical source review and structural/citation parity. No
 | dog-bite-rabies-bali.html | WHO rabies fact sheet 17 Sep 2026, exposure categories and PEP; Kemenkes Weekly Report week 6 p3 and Rabies Center guidance pp20–23/27; CDC PEP 30 Nov 2026 and veterinary guidance 16 Jul 2025; NHS animal bites and wound care; CDC Dogs 15 Jun 2026. Verified 15-minute washing, prompt assessment, vaccine/RIG decisions, prior vaccination, animal observation without delay, other injury/infection and emergency signs. 132 tag events and six body links. No exact animal-observation timeframe inferred. |
 
 All three source bodies and source lists were preserved in translation, including medical caveats, thresholds, urgency, images and honest bylines. No extra Google Business Profile teaser or analytics added. 
+
+## 13:55–14:00 WITA batch — ankle sprain
+- Complete English translation, not summary. Source `cara-mengatasi-kaki-keseleo.html`, canonical EN `sprained-ankle-first-aid.html`. No change to Indonesian clinical content.
+- Checked every paragraph/heading, preserved 2–3 days, 48 hours, 15–20 minutes every 2–3 hours, 5–7 days, around two weeks vs months, same-day vs emergency urgency, caveats and negative recommendations. The eight exact reference links retained. Rechecked NHS Sprains and strains, Broken ankle, MedlinePlus aftercare, AAOS OrthoInfo, Hull NHS Trust, Kemenkes two sources and ACR's indexed criteria and narrative. No claim of clinician review.
+- Generator twice, SEO, strict CSP, JavaScript/brand/menu/section-engagement/polish/analytics checks passed. Optional browser integration test unavailable in fresh local worker (Chromium binary not installed); layout unchanged.
