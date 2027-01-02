@@ -17,7 +17,9 @@
   "kelelahan-panas-heatstroke.html": {
     "title": "Dizzy in the Heat? Heat Exhaustion vs Heatstroke",
     "excerpt": "Dizziness, nausea or weakness after heat exposure? Learn the differences, cooling steps and emergency warning signs.",
-    "alt": "A man rests on a shaded terrace with a damp cloth on his neck and water nearby."
+    "alt": "A man rests on a shaded terrace with a damp cloth on his neck and water nearby.",
+    "slug": "heat-exhaustion-and-heatstroke.html",
+    "source_sha256": "ae9a947a874644ade0b7150d0184f7739e799401d0b56f2166bcf75e95b59050"
   },
   "mata-merah-dan-belekan.html": {
     "title": "Red Eyes and Discharge: Causes, Care and Warning Signs",
@@ -32,7 +34,9 @@
   "digigit-anjing-di-bali-pertolongan-pertama-rabies.html": {
     "title": "Dog Bite in Bali? First Aid and Rabies Prevention",
     "excerpt": "Learn how to wash the wound, why prompt assessment matters and when rabies vaccination may be needed.",
-    "alt": "A woman washes her hand and forearm with soap under running water."
+    "alt": "A woman washes her hand and forearm with soap under running water.",
+    "slug": "dog-bite-rabies-bali.html",
+    "source_sha256": "e029120247bac702014f6bd3f779367504fa5b21a0029d8bda3dc9682b71e183"
   },
   "anyang-anyangan-sakit-saat-bak.html": {
     "title": "Frequent Urge to Urinate and Painful Urination: Causes and UTI Warning Signs",
@@ -52,7 +56,9 @@
   "ciri-ciri-demam-berdarah-dbd.html": {
     "title": "Dengue Fever: Early Symptoms, Critical Phase and Warning Signs",
     "excerpt": "Learn about early dengue symptoms, warning signs as fever subsides, blood test timing and when to get urgent care.",
-    "alt": "An adult rests beside a family member with a thermometer and water on the table."
+    "alt": "An adult rests beside a family member with a thermometer and water on the table.",
+    "slug": "dengue-fever-warning-signs.html",
+    "source_sha256": "d33ca55806c84f1b6da97743f4dbdc557ce36f4158d468b65412efba8007bc9d"
   },
   "cara-mengatasi-asam-lambung-naik.html": {
     "title": "Acid Reflux: Five Safe Steps and When to See a Doctor",

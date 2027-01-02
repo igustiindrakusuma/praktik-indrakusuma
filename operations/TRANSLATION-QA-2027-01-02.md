@@ -1,0 +1,10 @@
+# English translation QA — 2 January 2027, 10.30 WITA backfill
+Full-body translation, clinical source review and structural/citation parity. Not an assertion of physician review. No Indonesian clinical text was changed in this batch.
+
+| English edition | Source checks and parity |
+|---|---|
+| dengue-fever-warning-signs.html | WHO dengue/severe dengue; CDC signs/treatment (8 Dec 2026), clinical features (18 Nov 2026), clinical care (16 Dec 2026), testing (24 Nov 2026); BBLabkesmas Surabaya early platelet/Hct; Kemenkes Ayo Sehat warning signs and 3M Plus. Checked fever 2–7 days, 24–48 h critical period, abdominal symptoms/≥3 vomits in 24 h, bleeding and other red flags, urgent care and test caveats. 154 tag events, 18 body citation links. 3M reuse/recycling corroborated at https://ayosehat.kemkes.go.id/upaya-pencegahan-dbd-dengan-3m-plus. |
+| heat-exhaustion-and-heatstroke.html | CDC NIOSH Heat-related Illnesses (3 Mar 2026); NHS heat exhaustion/heatstroke (28 May 2026); CDC Yellow Book 2026 Heat and Cold Illness; WHO heatstroke guidance; CDC heat illness PDF; Red Cross heat exhaustion treatment; Kemenkes hot-weather advice and PSC 119. Checked 30-minute threshold for uncomplicated exhaustion, emergency escalation, cooling, no oral intake in suspected heatstroke, alertness/swallowing, CPR and no antipyretic. 148 tag events; no inline citations in original body, reference list preserved. |
+| dog-bite-rabies-bali.html | WHO rabies fact sheet 17 Sep 2026, exposure categories and PEP; Kemenkes Weekly Report week 6 p3 and Rabies Center guidance pp20–23/27; CDC PEP 30 Nov 2026 and veterinary guidance 16 Jul 2025; NHS animal bites and wound care; CDC Dogs 15 Jun 2026. Verified 15-minute washing, prompt assessment, vaccine/RIG decisions, prior vaccination, animal observation without delay, other injury/infection and emergency signs. 132 tag events and six body links. No exact animal-observation timeframe inferred. |
+
+All three source bodies and source lists were preserved in translation, including medical caveats, thresholds, urgency, images and honest bylines. No extra Google Business Profile teaser or analytics added. 
