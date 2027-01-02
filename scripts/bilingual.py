@@ -21,6 +21,9 @@ def canonical(p):
  return BASE+(q.removesuffix('index.html') if q.endswith('index.html') else q)
 def pair_links(s,p,other,language):
  s=re.sub(r"(assets/(?:app\.js|care-bento-v5\.css))(?:\?v=[^\"\s]+)?",r"\1?v=20270102bilingual",s)
+ if p.name=='index.html' and p.parent.name=='blog':
+  s=re.sub(r"(assets/(?:care-bento-v5\.css|article-images-v1\.css))(?:\?v=[^\"\s]+)?",r"\1?v=20270102grid",s)
+
  s=re.sub(r'<!-- BEGIN LANG ALTERNATES -->.*?<!-- END LANG ALTERNATES -->\s*','',s,flags=re.S)
  s=re.sub(r'<!-- BEGIN LANGUAGE SWITCH -->.*?<!-- END LANGUAGE SWITCH -->','',s,flags=re.S)
  s=re.sub(r'\n{2,}</head>', '\n</head>', s)

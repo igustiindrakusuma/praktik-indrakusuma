@@ -18,6 +18,12 @@ const browser=await chromium.launch({headless:true,...(process.env.PRAKTIK_CHROM
    const facts=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,h1:document.querySelectorAll('h1').length,nav:document.querySelector('.bottom-nav')?.getBoundingClientRect().width,cta:document.querySelector('.header-cta')?.getBoundingClientRect().height,header:document.querySelector('.header')?.getBoundingClientRect().height,canonical:document.querySelector('link[rel=canonical]')?.href}));
    assert(facts.overflow<=1,JSON.stringify({width,url,facts}));assert.equal(facts.h1,1);assert(facts.nav<=width&&facts.nav>0);assert(facts.cta>=44||width===320);assert(facts.header>0);assert(facts.canonical.includes('igustiindrakusuma.github.io/praktik-indrakusuma/'));
    if(url==='/'){assert.equal(await page.locator('.latest-card').count(),3);assert((await page.locator('.fee-card').textContent()).includes('Identitas diri'));assert(!/Rp\s*50[.,]?000/i.test(await page.locator('body').textContent()));assert.equal(await page.locator('.header-cta').getAttribute('href'),'https://ig.me/m/dokterindrakusuma');}
+   if(url==='/blog/'||url==='/en/blog/'){
+    const grid=await page.evaluate(()=>{const grid=document.querySelector('.blog-grid:not(.blog-skeleton)'),cards=[...grid.querySelectorAll('.blog-card')];return{cols:getComputedStyle(grid).gridTemplateColumns.split(' ').length,first:cards.slice(0,3).map(c=>{const b=c.getBoundingClientRect(),i=c.querySelector('img').getBoundingClientRect(),a=c.querySelector('.article-action').getBoundingClientRect();return{x:b.x,y:b.y,w:b.width,h:b.height,iw:i.width,ih:i.height,action:a.bottom,span:getComputedStyle(c).gridColumn}})}});
+    const cols=width>1050?3:width>640?2:1;assert.equal(grid.cols,cols);
+    for(const c of grid.first){assert(Math.abs(c.iw/c.ih-1.5)<.03);assert(!c.span.includes('span 2'));assert(Math.abs(c.w-grid.first[0].w)<=1);}
+    for(const c of grid.first.slice(0,cols)){assert(Math.abs(c.y-grid.first[0].y)<=1);assert(Math.abs(c.h-grid.first[0].h)<=1);assert(Math.abs(c.action-grid.first[0].action)<=1);}
+   }
    if(url==='/blog/'){
     assert.equal(await page.locator('.blog-grid:not(.blog-skeleton) .blog-card').count(),count);
     const search=page.locator('#article-search');await search.fill('mata merah');assert.equal(await page.locator('.blog-grid:not(.blog-skeleton) .blog-card:visible').count(),1);await search.clear();assert.equal(await page.locator('.blog-grid:not(.blog-skeleton) .blog-card:visible').count(),count);

@@ -152,3 +152,14 @@ for c in cards:
     assert any(o.get('@type')=='BlogPosting' and o.get('inLanguage')=='en' and o.get('image',{}).get('url')==BASE+'assets/articles/'+img['cover'] for o in [json.loads(d) for d in re.findall(r'<script type="application/ld\+json">(.*?)</script>',translated,re.S)]),enfile
     assert not any(k=='script' and 'analytics.js' in a.get('src','') for k,a in tags)
 print('PASS English article structure, source provenance, illustration, neutral byline and privacy')
+
+# Blog layout may not reintroduce special first-card placement or duplicate style tags.
+for stylesheet in ('care-bento-v5.css','article-images-v1.css'):
+    css=(ROOT/'assets'/stylesheet).read_text()
+    assert 'blog-grid:not(.filtered)>.blog-card' not in css,stylesheet
+for blog in ('blog/index.html','en/blog/index.html'):
+    tags=Page((ROOT/blog).read_text()).tags
+    for style in ('care-bento-v5.css','article-images-v1.css'):
+        links=[a for t,a in tags if t=='link' and a.get('rel')=='stylesheet' and urlsplit(a.get('href','')).path.endswith(style)]
+        assert len(links)==1 and 'v=20270102grid' in links[0]['href'],(blog,style)
+print('PASS identical grid stylesheet versions and no featured-card placement in both languages')

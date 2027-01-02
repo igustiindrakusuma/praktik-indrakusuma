@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]/'docs'
 BASE='https://igustiindrakusuma.github.io/praktik-indrakusuma/'
 CSS='<link rel="stylesheet" href="../assets/article-images-v1.css">'
+CSS_RE=r'<link rel="stylesheet" href="\.\./assets/article-images-v1\.css(?:\?v=[^\"]+)?">'
 
 def attach(slug, image_base, alt):
     assert re.fullmatch(r'[a-z0-9-]+\.html',slug),slug
@@ -21,8 +22,8 @@ def attach(slug, image_base, alt):
     card['image']={'cover':cover,'thumb':thumb,'alt':alt.strip(),'width':1200,'height':800}
     catalog.write_text(json.dumps(cards,ensure_ascii=False,indent=2)+'\n')
     p=ROOT/'blog'/slug; s=p.read_text(); media=BASE+'assets/articles/'+cover; esc=html.escape
-    if CSS not in s:s=re.sub(r'(<link rel="stylesheet" href="\.\./assets/care-bento-v5\.css[^\"]*">)',r'\1'+CSS,s,count=1)
-    assert CSS in s
+    if not re.search(CSS_RE,s):s=re.sub(r'(<link rel="stylesheet" href="\.\./assets/care-bento-v5\.css[^\"]*">)',r'\1'+CSS,s,count=1)
+    assert re.search(CSS_RE,s)
     # Keep article text, publication and clinical review dates untouched.
     s=re.sub(r'<figure class="article-hero">.*?</figure>\s*','',s,flags=re.S)
     figure=f'<figure class="article-hero"><img src="../assets/articles/{cover}" srcset="../assets/articles/{thumb} 480w, ../assets/articles/{cover} 1200w" sizes="(max-width: 720px) 92vw, 880px" width="1200" height="800" alt="{esc(alt,quote=True)}" loading="eager" decoding="async" fetchpriority="high"><figcaption>Ilustrasi AI, bukan foto pasien atau dokumentasi kasus.</figcaption></figure>\n'
@@ -41,7 +42,7 @@ def attach(slug, image_base, alt):
         return m.group(0)
     s=re.sub(r'<script type="application/ld\+json">(.*?)</script>',enrich,s,flags=re.S);p.write_text(s)
     blog=ROOT/'blog/index.html'; bs=blog.read_text()
-    if CSS not in bs:blog.write_text(re.sub(r'(<link rel="stylesheet" href="\.\./assets/care-bento-v5\.css[^\"]*">)',r'\1'+CSS,bs,count=1))
+    if not re.search(CSS_RE,bs):blog.write_text(re.sub(r'(<link rel="stylesheet" href="\.\./assets/care-bento-v5\.css[^\"]*">)',r'\1'+CSS,bs,count=1))
     print('Attached',slug,cover)
 
 if __name__=='__main__':

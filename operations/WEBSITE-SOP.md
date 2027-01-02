@@ -109,3 +109,5 @@ Simpan SOP dan skrip berulang di repo versi terkendali; personal skill menjadi p
 
 ## 10. Evidence-based medical skills adapted 2 January 2027
 Follow [Medical Editorial QA](MEDICAL-EDITORIAL-QA.md) for every new article, case report, English translation, and existing-content audit. This operationalizes Scientific Writing, Paper Lookup and Scientific Critical Thinking with patient education communication standards. Verify actual source passages and maintain claim-level evidence; correct or hold unsupported claims before publishing. No external runtime skill scripts or new service.
+
+- Pembaruan UI blog 2 Januari 2027: seluruh kartu satu sel grid, 3/2/1 kolom sesuai viewport; foto rasio 3:2, judul tidak dipotong, CTA rata bawah. Tidak ada featured span, kartu pertama spesial, atau perubahan geometri saat filter. Berlaku ID dan EN.
