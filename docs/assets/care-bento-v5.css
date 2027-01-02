@@ -440,3 +440,21 @@ body.practice-article::before{opacity:.045}
 .practice-blog .blog-grid:not(.blog-skeleton)>.blog-card[hidden]{display:none!important}
 @media(max-width:1050px){.practice-blog .blog-grid:not(.blog-skeleton){grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 @media(max-width:640px){.practice-blog .blog-grid:not(.blog-skeleton){grid-template-columns:minmax(0,1fr);gap:16px}.practice-blog .blog-grid:not(.blog-skeleton)>.blog-card:not(.skeleton-card){padding:16px}.practice-blog .blog-grid:not(.blog-skeleton)>.blog-card:not(.skeleton-card) h3{font-size:clamp(21px,5.2vw,24px)}}
+
+/* Fluid desktop canvas. Keep compact layouts on phones/tablets, and use
+   more of the available monitor without stretching controls or prose. */
+@media(min-width:1100px){
+ :root{--desktop-frame:1664px;--page-gutter:clamp(32px,3vw,64px)}
+ .wrap{max-width:var(--desktop-frame)}
+ .practice-home :is(.hero,.education,.faq,.latest-articles){
+  width:min(calc(var(--desktop-frame) - 2 * var(--page-gutter)),calc(100% - 2 * var(--page-gutter)));
+  max-width:none;
+ }
+ .practice-home .hero-portrait{height:clamp(360px,31vw,520px)}
+ .practice-home .section-heading>p,.latest-heading p:not(.eyebrow){max-width:65ch}
+ .practice-home .faq details p{max-width:80ch}
+}
+@media(min-width:1500px){
+ .practice-blog .blog-grid:not(.blog-skeleton){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .practice-home .latest-grid{gap:clamp(24px,2vw,32px)}
+}

@@ -161,7 +161,7 @@ for blog in ('blog/index.html','en/blog/index.html'):
     tags=Page((ROOT/blog).read_text()).tags
     for style in ('care-bento-v5.css','article-images-v1.css'):
         links=[a for t,a in tags if t=='link' and a.get('rel')=='stylesheet' and urlsplit(a.get('href','')).path.endswith(style)]
-        assert len(links)==1 and 'v=20270102grid' in links[0]['href'],(blog,style)
+        assert len(links)==1 and 'v=20270102fluid' in links[0]['href'],(blog,style)
 print('PASS identical grid stylesheet versions and no featured-card placement in both languages')
 
 # Article contents navigation is generated, complete and uses real in-page anchors.
@@ -174,5 +174,5 @@ for folder in ('blog','en/blog'):
         toc=re.search(r'<!-- BEGIN READER CONTENTS -->(.*?)<!-- END READER CONTENTS -->',s,re.S)
         assert toc and ids and len(ids)==len(re.findall(r'<h2\b',body)),p
         assert re.findall(r'href="#(reader-section-\d+)"',toc.group(1))==ids,p
-        assert len(ids)==len(set(ids)) and 'article-images-v1.css?v=20270102reader' in s,p
+        assert len(ids)==len(set(ids)) and 'article-images-v1.css?v=20270102fluidreader' in s,p
 print('PASS article contents navigation: localized static links and unique real anchors')

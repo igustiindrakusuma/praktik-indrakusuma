@@ -26,7 +26,7 @@ def generate(path):
     assert s.count('</article></main>')==1,path
     s=s.replace('</article></main>','</article>'+sidebar+'</main>',1)
     # Strip previously generated version, add a version only on article pages.
-    s=re.sub(r'(assets/article-images-v1\.css)(?:\?v=[^"\s]+)?',r'\1?v=20270102reader',s)
+    s=re.sub(r'(assets/article-images-v1\.css)(?:\?v=[^"\s]+)?',r'\1?v=20270102fluidreader',s)
     path.write_text(s)
 
 if __name__=='__main__':

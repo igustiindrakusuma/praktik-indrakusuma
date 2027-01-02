@@ -6,13 +6,15 @@
 /* Desktop editorial reading layout: meaningful navigation, not stretched prose. */
 .reader-contents{display:none}
 @media(min-width:1100px){
- .practice-article .header-inner,.practice-article main.wrap{max-width:1320px}
- .practice-article main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:32px;align-items:start;padding-top:24px}
- .practice-article .reader{max-width:none;min-width:0;width:100%;margin:0 0 var(--section-gap);padding:32px}
+ .practice-article .header-inner,.practice-article main.wrap{max-width:var(--desktop-frame,1664px)}
+ .practice-article main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,clamp(280px,20vw,340px));gap:32px;align-items:start;padding-top:24px}
+ .practice-article .reader{max-width:none;min-width:0;width:100%;margin:0 0 var(--section-gap);padding:clamp(28px,3vw,48px)}
  .practice-article .reader .eyebrow{display:block;margin:8px 0 14px}
  .practice-article .reader .reader-back{margin-bottom:0}
  .practice-article .reader h1{text-wrap:initial}
- .practice-article .reader-body{max-width:74ch}
+ .practice-article .reader-body{font-size:clamp(17px,1.05vw,20px);max-width:82ch;margin-inline:auto}
+ .practice-article .reader-body>p:first-child{font-size:inherit}
+ .practice-article .reader .article-hero{max-width:1000px;margin-inline:auto}
  .practice-article .reader-contents{display:block;position:sticky;top:104px;min-width:0;max-height:calc(100vh - 210px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:24px 20px 16px;border:1px solid var(--editorial-rule);border-radius:8px;background:#fff}
  .reader-contents-title{font-family:var(--editorial-display);color:var(--dark);font-size:22px;line-height:1.2;margin:0 0 12px}
  .reader-contents ol{list-style:none;counter-reset:reader-section;padding:0;margin:0}
