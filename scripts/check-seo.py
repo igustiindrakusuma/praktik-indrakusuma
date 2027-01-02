@@ -20,10 +20,10 @@ def canonical_of(p):
     return BASE+path.removesuffix('index.html') if path.endswith('index.html') else BASE+path
 
 cards=json.loads((ROOT/'blog/articles.json').read_text())
-urls=[BASE,BASE+'blog/']+[BASE+'blog/'+c['href'] for c in cards]
+urls=[BASE,BASE+'blog/',BASE+'lab.html']+[BASE+'blog/'+c['href'] for c in cards]
 translations=json.loads((ROOT/'en/blog/translations.json').read_text())
 english=[BASE+'en/blog/'+translations[c['href']]['slug'] for c in cards if 'source_sha256' in translations.get(c['href'],{})]
-urls += [BASE+'en/',BASE+'en/blog/']+english
+urls += [BASE+'en/',BASE+'en/blog/',BASE+'en/lab.html']+english
 xml=ET.parse(ROOT/'sitemap.xml')
 assert [e.text for e in xml.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]==urls
 pages={canonical_of(p):p for p in ROOT.rglob('*.html')}
@@ -65,7 +65,7 @@ for url,p in pages.items():
         if dest.suffix=='.html' and dest!=p: incoming.add(canonical_of(dest))
         if parts.fragment:
             assert any(v.get('id')==unquote(parts.fragment) for _,v in Page(dest.read_text()).tags),(p,target)
-    if url not in (BASE,BASE+'blog/',BASE+'en/',BASE+'en/blog/'):
+    if url not in (BASE,BASE+'blog/',BASE+'en/',BASE+'en/blog/',BASE+'lab.html',BASE+'en/lab.html'):
         assert sum(t=='button' and 'data-article-like' in a and a.get('aria-pressed')=='false' for t,a in tags)==1,p
         assert sum(t=='button' and 'data-article-share' in a for t,a in tags)==1,p
         ld=[json.loads(d) for d in re.findall(r'<script type="application/ld\+json">(.*?)</script>',src,re.S)]
@@ -74,7 +74,7 @@ for url,p in pages.items():
         assert len(b)==1 and [i['item'] for i in b[0]['itemListElement']]==[locale,locale+'blog/',url],p
         assert any(o.get('@type')=='BlogPosting' and o.get('mainEntityOfPage',{}).get('@id')==url for o in ld),p
 assert set(urls)-{BASE} <= incoming
-pairs={BASE:BASE+'en/',BASE+'blog/':BASE+'en/blog/'}
+pairs={BASE:BASE+'en/',BASE+'blog/':BASE+'en/blog/',BASE+'lab.html':BASE+'en/lab.html'}
 pairs.update({BASE+'blog/'+c['href']:BASE+'en/blog/'+translations[c['href']]['slug'] for c in cards if 'source_sha256' in translations.get(c['href'],{})})
 for url,p in pages.items():
     tags=Page(p.read_text()).tags; lang='en' if url.startswith(BASE+'en/') else 'id'

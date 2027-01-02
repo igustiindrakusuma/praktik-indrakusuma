@@ -21,7 +21,7 @@ def canonical(p):
  return BASE+(q.removesuffix('index.html') if q.endswith('index.html') else q)
 def pair_links(s,p,other,language):
  s=re.sub(r"(assets/app\.js)(?:\?v=[^\"\s]+)?",r"\1?v=20270102bilingual",s)
- css_version="20270103homelab" if p in (DOC/"index.html", EN/"index.html") else "20270102halodocheader"
+ css_version="20270103homelablinks" if p in (DOC/"index.html", EN/"index.html", DOC/"lab.html", EN/"lab.html") else "20270102halodocheader"
  s=re.sub(r"(assets/care-bento-v5\.css)(?:\?v=[^\"\s]+)?",r"\1?v="+css_version,s)
  if p.name=='index.html' and p.parent.name=='blog':
   s=re.sub(r"(assets/article-images-v1\.css)(?:\?v=[^\"\s]+)?",r"\1?v=20270102fluid",s)
@@ -141,15 +141,15 @@ def generate(cards):
  home=EN/'index.html';blog=EN/'blog/index.html'
  home.write_text(put_marker(home.read_text(),'<!-- BEGIN STATIC LATEST ARTICLES -->','<!-- END STATIC LATEST ARTICLES -->','<div class="latest-grid">'+''.join(entry(c,True) for c in cards[:3])+'</div>'))
  blog.write_text(put_marker(blog.read_text(),'<!-- BEGIN STATIC BLOG CARDS -->','<!-- END STATIC BLOG CARDS -->','<div class="blog-grid">'+''.join(entry(c,False) for c in cards)+'</div>'))
- pairs={DOC/'index.html':home,DOC/'blog/index.html':blog}
+ pairs={DOC/'index.html':home,DOC/'blog/index.html':blog,DOC/'lab.html':EN/'lab.html'}
  pairs.update({DOC/'blog'/k:EN/'blog'/v for k,v in complete.items()})
- for p in [DOC/'index.html',DOC/'blog/index.html']+[DOC/'blog'/c['href'] for c in cards]:
+ for p in [DOC/'index.html',DOC/'blog/index.html',DOC/'lab.html']+[DOC/'blog'/c['href'] for c in cards]:
   p.write_text(pair_links(p.read_text(),p,pairs.get(p),'id'))
  for a,b in pairs.items():
   b.write_text(pair_links(b.read_text(),b,a,'en'))
  # Add English canonicals and their local illustrations to the existing XML sitemap.
  xml=ET.parse(DOC/'sitemap.xml');root=xml.getroot();ns='http://www.sitemaps.org/schemas/sitemap/0.9';image_ns='http://www.google.com/schemas/sitemap-image/1.1'
- for url,k in [(BASE+'en/',None),(BASE+'en/blog/',None)]+[(BASE+'en/blog/'+complete[c['href']],c) for c in cards if c['href'] in complete]:
+ for url,k in [(BASE+'en/',None),(BASE+'en/blog/',None),(BASE+'en/lab.html',None)]+[(BASE+'en/blog/'+complete[c['href']],c) for c in cards if c['href'] in complete]:
   node=ET.SubElement(root,'{'+ns+'}url');ET.SubElement(node,'{'+ns+'}loc').text=url
   if k and k.get('image'): ET.SubElement(ET.SubElement(node,'{'+image_ns+'}image'),'{'+image_ns+'}loc').text=BASE+'assets/articles/'+k['image']['cover']
  ET.indent(root);xml.write(DOC/'sitemap.xml',encoding='utf-8',xml_declaration=True)

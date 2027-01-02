@@ -87,7 +87,7 @@ urlset=ET.Element("{"+ns+"}urlset")
 image_ns="http://www.google.com/schemas/sitemap-image/1.1"
 ET.register_namespace("image",image_ns)
 card_by_url={BASE+"blog/"+c["href"]: c for c in cards}
-for url in [BASE,BASE+"blog/"]+list(card_by_url):
+for url in [BASE,BASE+"blog/",BASE+"lab.html"]+list(card_by_url):
     node=ET.SubElement(urlset,"{"+ns+"}url")
     ET.SubElement(node,"{"+ns+"}loc").text=url
     image=card_by_url.get(url,{}).get('image')
@@ -95,7 +95,7 @@ for url in [BASE,BASE+"blog/"]+list(card_by_url):
         ET.SubElement(ET.SubElement(node,"{"+image_ns+"}image"),"{"+image_ns+"}loc").text=BASE+"assets/articles/"+image['cover']
 ET.indent(urlset)
 ET.ElementTree(urlset).write(ROOT/"sitemap.xml",encoding="utf-8",xml_declaration=True)
-print(f"PASS {len(cards)} crawlable cards, {len(cards)+2} canonical sitemap URLs")
+print(f"PASS {len(cards)} crawlable cards, {len(cards)+3} canonical sitemap URLs")
 
 from bilingual import generate as generate_bilingual
 generate_bilingual(cards)
