@@ -460,9 +460,9 @@ body.practice-article::before{opacity:.045}
 }
 
 /* Online consultations are a separate service, not a physical visit or DM. */
-.practice-home .service-grid>article.online-consultation{grid-column:1/-1;min-height:0}
-.practice-home .online-consultation .service-copy p{max-width:78ch}
-.practice-home .online-consultation .card-action{margin-top:12px;background:transparent;color:#235347;box-shadow:none;border:1px solid #b9cbbb;border-radius:8px}
+.practice-home .service-grid>article:is(.online-consultation,.home-lab){min-height:0}
+.practice-home :is(.online-consultation,.home-lab) .service-copy p{max-width:78ch}
+.practice-home :is(.online-consultation,.home-lab) .card-action{margin-top:12px;background:transparent;color:#235347;box-shadow:none;border:1px solid #b9cbbb;border-radius:8px}
 
 /* Separate Halodoc consultation control beside the physical-practice DM. */
 .header .header-consult{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:44px;min-width:44px;padding:10px 16px;border:1px solid #b9cbbb;border-radius:100px;background:#eef3eb;color:#163832;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;transition:transform .24s var(--spring),background-color .24s var(--spring)}
