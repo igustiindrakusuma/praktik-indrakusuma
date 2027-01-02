@@ -2,17 +2,23 @@
   "pilek-tidak-sembuh-sinusitis.html": {
     "title": "Cold That Won't Go Away: When Could It Be Sinusitis?",
     "excerpt": "Cold symptoms lasting more than 10 days without improvement? Learn about sinusitis, safe care and when to see a doctor.",
-    "alt": "A woman holds a tissue near her nose while touching her cheek at home."
+    "alt": "A woman holds a tissue near her nose while touching her cheek at home.",
+    "slug": "persistent-cold-sinusitis.html",
+    "source_sha256": "998f04e6ebefeb77b4acf7bba4ce521d245d53500e2ad1d2a15dc0823ddd21ca"
   },
   "tumit-sakit-saat-bangun-tidur.html": {
     "title": "Heel Pain in the Morning: Plantar Fasciitis and How to Relieve It",
     "excerpt": "Heel pain with the first steps in the morning? Learn about causes, safe relief and when to seek medical advice.",
-    "alt": "A man sits near his walking shoes with both feet on the floor."
+    "alt": "A man sits near his walking shoes with both feet on the floor.",
+    "slug": "morning-heel-pain-plantar-fasciitis.html",
+    "source_sha256": "456786cc5de4b8849cf28811503a668d87e50944192698f9d28584f60836adfc"
   },
   "sariawan-tidak-sembuh.html": {
     "title": "Mouth Ulcer Not Healing After Two Weeks: Causes and When to Seek Care",
     "excerpt": "Mouth ulcers usually heal in one to two weeks. Learn safe care, why a persistent ulcer needs assessment and warning signs.",
-    "alt": "A man looks in the bathroom mirror with a toothbrush and glass of water nearby."
+    "alt": "A man looks in the bathroom mirror with a toothbrush and glass of water nearby.",
+    "slug": "mouth-ulcer-not-healing.html",
+    "source_sha256": "5bbe700401d8c70b953b061f14f681a93b937d4dbee4b40232b14cdbf70be26b"
   },
   "kelelahan-panas-heatstroke.html": {
     "title": "Dizzy in the Heat? Heat Exhaustion vs Heatstroke",
