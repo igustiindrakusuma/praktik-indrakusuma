@@ -6,7 +6,7 @@ Acuan metode: [Unslop oleh Damir Sokolovsky (@heydamir)](https://github.com/heyd
 - **Praktik:** informasi klinik dan edukasi untuk pasien dokter umum di Sukawati.
 - **Karakter:** tenang, akrab, teliti.
 - **Dunia:** konsultasi sehari-hari di Bali; kertas hangat dan hijau tua dari logo resmi.
-- **Fokus:** portrait asli dr. Indra serta kartu tarif konsultasi Rp50.000. Gambar artikel tetap penjelas topik.
+- **Fokus:** portrait asli dr. Indra serta kartu persiapan berobat. Gambar artikel tetap penjelas topik.
 - **Signature:** empat kelopak logo resmi dan navigasi recessed dengan gerak sesuai scroll; bukan ornamen pada setiap permukaan.
 
 ## Temuan visual dan keputusan
