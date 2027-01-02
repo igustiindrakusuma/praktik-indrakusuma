@@ -58,12 +58,16 @@
   "vertigo-saat-bangun-tidur.html": {
     "title": "Vertigo When Getting Out of Bed: Causes and Warning Signs",
     "excerpt": "Does the room spin when you get up or roll over? Learn about possible BPPV, fall prevention and when to seek care.",
-    "alt": "A woman sits upright on the edge of a bed with both feet on the floor."
+    "alt": "A woman sits upright on the edge of a bed with both feet on the floor.",
+    "slug": "vertigo-when-getting-out-of-bed.html",
+    "source_sha256": "ec1ba4186db77ad32dd1d3cca8bb20baed27dddc195daf68804c6af7d80e2b09"
   },
   "cara-mengatasi-diare-pada-orang-dewasa.html": {
     "title": "Diarrhoea in Adults: Oral Rehydration, Food and Warning Signs",
     "excerpt": "Learn about oral rehydration solution, food choices, dehydration signs and when to seek urgent medical care.",
-    "alt": "A glass of water and a plain sachet on a table with an adult resting in the background."
+    "alt": "A glass of water and a plain sachet on a table with an adult resting in the background.",
+    "slug": "diarrhoea-in-adults.html",
+    "source_sha256": "43b9f0821c48e81b0b6af4bdae7ce3c8485847a33b37e0455152eda5d16084e6"
   },
   "ciri-ciri-demam-berdarah-dbd.html": {
     "title": "Dengue Fever: Early Symptoms, Critical Phase and Warning Signs",
@@ -75,7 +79,9 @@
   "cara-mengatasi-asam-lambung-naik.html": {
     "title": "Acid Reflux: Five Safe Steps and When to See a Doctor",
     "excerpt": "Learn about reflux management, GERD triggers, sleep position and chest pain warning signs that need immediate care.",
-    "alt": "A man sits upright at a dining table with a hand on his upper abdomen."
+    "alt": "A man sits upright at a dining table with a hand on his upper abdomen.",
+    "slug": "acid-reflux.html",
+    "source_sha256": "f6aeeee64c1e45514cde217e89a4b5b70d1feeaacbe92c64ecb2c2ad17c9e5c1"
   },
   "tekanan-darah-normal-cara-mengukur.html": {
     "title": "What Is Normal Blood Pressure? How to Measure It and When to Seek Care",
