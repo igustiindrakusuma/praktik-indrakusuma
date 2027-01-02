@@ -463,3 +463,23 @@ body.practice-article::before{opacity:.045}
 .practice-home .service-grid>article.online-consultation{grid-column:1/-1;min-height:0}
 .practice-home .online-consultation .service-copy p{max-width:78ch}
 .practice-home .online-consultation .card-action{margin-top:12px;background:transparent;color:#235347;box-shadow:none;border:1px solid #b9cbbb;border-radius:8px}
+
+/* Separate Halodoc consultation control beside the physical-practice DM. */
+.header .header-consult{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:44px;min-width:44px;padding:10px 16px;border:1px solid #b9cbbb;border-radius:100px;background:#eef3eb;color:#163832;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;text-decoration:none;transition:transform .24s var(--spring),background-color .24s var(--spring)}
+.header-consult svg{width:19px;height:19px;flex-shrink:0}
+.header-consult .consult-short{display:none}
+.header-consult:active{transform:scale(.96);box-shadow:var(--pill-inset)}
+.header-consult:focus-visible{outline:3px solid #235347;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.header-consult:hover{background:#dae8dc;transform:translateY(-1px)}}
+@media(max-width:800px){
+ .header .header-consult{padding:10px 11px;font-size:13px;gap:6px}
+ .header-consult .consult-label{display:none}.header-consult .consult-short{display:inline}
+}
+@media(max-width:480px){
+ .header-inner{flex-wrap:wrap;justify-content:space-between;gap:6px;padding-block:8px}
+ .header .brand{flex:0 0 100%;width:100%;max-width:190px}
+ .header-actions{flex:1 1 100%;width:100%;justify-content:space-between;gap:4px}
+ .header .header-consult{padding-inline:10px}
+ html{scroll-padding-top:142px}
+}
+@media(prefers-reduced-motion:reduce){.header-consult{transform:none!important;transition:none!important}}

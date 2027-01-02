@@ -21,10 +21,10 @@ def canonical(p):
  return BASE+(q.removesuffix('index.html') if q.endswith('index.html') else q)
 def pair_links(s,p,other,language):
  s=re.sub(r"(assets/app\.js)(?:\?v=[^\"\s]+)?",r"\1?v=20270102bilingual",s)
- css_version="20270102halodoc" if p in (DOC/"index.html",EN/"index.html") else "20270102fluid"
+ css_version="20270102halodocheader"
  s=re.sub(r"(assets/care-bento-v5\.css)(?:\?v=[^\"\s]+)?",r"\1?v="+css_version,s)
  if p.name=='index.html' and p.parent.name=='blog':
-  s=re.sub(r"(assets/(?:care-bento-v5\.css|article-images-v1\.css))(?:\?v=[^\"\s]+)?",r"\1?v=20270102fluid",s)
+  s=re.sub(r"(assets/article-images-v1\.css)(?:\?v=[^\"\s]+)?",r"\1?v=20270102fluid",s)
 
  s=re.sub(r'<!-- BEGIN LANG ALTERNATES -->.*?<!-- END LANG ALTERNATES -->\s*','',s,flags=re.S)
  s=re.sub(r'<!-- BEGIN LANGUAGE SWITCH -->.*?<!-- END LANGUAGE SWITCH -->','',s,flags=re.S)
@@ -39,6 +39,14 @@ def pair_links(s,p,other,language):
  switch=f'<!-- BEGIN LANGUAGE SWITCH --><a class="language-switch" href="{target}" lang="{"en" if language=="id" else "id"}" hreflang="{"en" if language=="id" else "id"}" aria-label="{esc(label)}" title="{esc(label)}">{code}</a><!-- END LANGUAGE SWITCH -->'
  assert s.count('<div class="header-actions">')==1,p
  s=s.replace('<div class="header-actions">','<div class="header-actions">'+switch,1)
+ # Keep a distinct Halodoc consultation link beside Instagram DM in every static header.
+ s=re.sub(r'<!-- BEGIN HALODOC CTA -->.*?<!-- END HALODOC CTA -->','',s,flags=re.S)
+ label='Konsultasi online via Halodoc' if language=='id' else 'Online consultation via Halodoc'
+ desktop='Konsultasi Halodoc' if language=='id' else 'Consult via Halodoc'
+ consult=f'<!-- BEGIN HALODOC CTA --><a class="header-consult" href="https://www.halodoc.com/tanya-dokter/dr-i-gusti-ngurah-lanang-indrakusuma" target="_blank" rel="noopener noreferrer" aria-label="{label}" title="{label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg><span class="consult-label">{desktop}</span><span class="consult-short">Halodoc</span></a><!-- END HALODOC CTA -->'
+ needle='<a class="header-cta liquid-pill"'
+ assert s.count(needle)==1,p
+ s=s.replace(needle,consult+needle,1)
  return s
 def body(s):
  m=re.search(r'<div class="reader-body">(.*?)</div>',s,re.S)

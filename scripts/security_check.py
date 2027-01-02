@@ -86,6 +86,10 @@ def check_page(path):
     require(not re.search(r'(?i)(?:Rp|IDR)\s*50[.,]?000',src),path,'consultation price must not appear')
     dm_links=[a for t,a in tags if t=='a' and 'fab' in a.get('class','').split()]
     require(len(dm_links)==1 and dm_links[0].get('href')=='https://ig.me/m/dokterindrakusuma',path,'FAB must link directly to Instagram DM')
+    header_dm=[a for t,a in tags if t=='a' and 'header-cta' in a.get('class','').split()]
+    require(len(header_dm)==1 and header_dm[0].get('href')=='https://ig.me/m/dokterindrakusuma',path,'header DM route changed')
+    consult=[a for t,a in tags if t=='a' and 'header-consult' in a.get('class','').split()]
+    require(len(consult)==1 and consult[0].get('href')=='https://www.halodoc.com/tanya-dokter/dr-i-gusti-ngurah-lanang-indrakusuma' and consult[0].get('target')=='_blank' and consult[0].get('aria-label'),path,'missing or incorrect Halodoc header CTA')
     require(not any(t=='dialog' and a.get('id')=='contact-sheet' for t,a in tags),path,'obsolete contact dialog')
     require('↗' not in src,path,'diagonal arrow in site UI')
     require(not any(t=='nav' and 'desktop-nav' in a.get('class','').split() for t,a in tags),path,'top nav must not return')
