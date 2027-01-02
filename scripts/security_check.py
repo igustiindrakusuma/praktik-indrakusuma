@@ -83,7 +83,7 @@ def check_page(path):
         if tag=='a' and attrs.get('target')=='_blank':
             require({'noopener','noreferrer'}.issubset(attrs.get('rel','').split()),path,'external link missing noreferrer/noopener')
     custom_lab = [a for t,a in tags if t=='a' and urlsplit(a.get('href','')).netloc=='hdrx.id']
-    expected_lab = {'https://hdrx.id/y/'+code for code in ('9PH4D29E','Cg8CxsL5','PdK5EFAt','PdXlaupi','KYSXpuds','e0K5s9V3','gidG26de','2ptonDtn')} if path in (DOCS/'lab.html',DOCS/'en/lab.html') else set()
+    expected_lab = {'https://hdrx.id/y/'+code for code in ('9PH4D29E','Cg8CxsL5','PdK5EFAt','PdXlaupi','KYSXpuds','e0K5s9V3','gidG26de','2ptonDtn','8rEw99rS','LAsgN1WL','6p4292uo','wBgIZBbQ','0GkdReLV','DAtKPfI4')} if path in (DOCS/'lab.html',DOCS/'en/lab.html') else set()
     require(len(custom_lab)==len(expected_lab) and {a['href'] for a in custom_lab}==expected_lab,path,'unexpected Halodoc custom link')
     require(all(a.get('target')=='_blank' and {'noopener','noreferrer','sponsored'}.issubset(a.get('rel','').split()) for a in custom_lab),path,'unsafe Halodoc custom link')
     require(('assets/analytics.js' in scripts)==home,path,'analytics scope mismatch')
@@ -98,6 +98,12 @@ def check_page(path):
     require('↗' not in src,path,'diagonal arrow in site UI')
     require(not any(t=='nav' and 'desktop-nav' in a.get('class','').split() for t,a in tags),path,'top nav must not return')
     require(sum(t=='nav' and 'bottom-nav' in a.get('class','').split() for t,a in tags)==1,path,'missing bottom dock')
+    dock=Page(re.search(r'<nav class="bottom-nav"[^>]*>.*?</nav>',src,re.S).group()).tags
+    require(sum(t in ('a','button') for t,a in dock)==6,path,'six dock destinations required')
+    homecare=[a for t,a in dock if t=='a' and a.get('class')=='dock-homecare']
+    expected=('../' if path.parent.name=='blog' else '')+'lab.html'
+    require(len(homecare)==1 and homecare[0].get('href')==expected,path,'Homecare dock route mismatch')
+    require((homecare[0].get('aria-current')=='page')==(path.name=='lab.html'),path,'Homecare dock selected state mismatch')
     require(sum(t=='a' and 'google-review' in a.get('class','').split() for t,a in tags)==1,path,'missing shared Google review badge')
     require(not any(t=='a' and a.get('href','').lower().startswith(('mailto:','tel:','https://wa.me/')) for t,a in tags),path,'non-DM contact route')
     require(any(t=='link' and a.get('rel')=='stylesheet' and urlsplit(a.get('href','')).path.endswith('assets/care-bento-v5.css') for t,a in tags),path,'missing approved visual stylesheet')

@@ -21,7 +21,7 @@ def canonical(p):
  return BASE+(q.removesuffix('index.html') if q.endswith('index.html') else q)
 def pair_links(s,p,other,language):
  s=re.sub(r"(assets/app\.js)(?:\?v=[^\"\s]+)?",r"\1?v=20270102bilingual",s)
- css_version="20270103homecare" if p in (DOC/"index.html", EN/"index.html", DOC/"lab.html", EN/"lab.html") else "20270102halodocheader"
+ css_version="20270103homecaredock"
  s=re.sub(r"(assets/care-bento-v5\.css)(?:\?v=[^\"\s]+)?",r"\1?v="+css_version,s)
  if p.name=='index.html' and p.parent.name=='blog':
   s=re.sub(r"(assets/article-images-v1\.css)(?:\?v=[^\"\s]+)?",r"\1?v=20270102fluid",s)
@@ -47,6 +47,17 @@ def pair_links(s,p,other,language):
  needle='<a class="header-cta liquid-pill"'
  assert s.count(needle)==1,p
  s=s.replace(needle,consult+needle,1)
+ # Homecare is an independent page, not a homepage anchor. Keep the locale route and active state.
+ def dock(m):
+  nav=re.sub(r'<a class="dock-homecare"[^>]*>.*?</a>','',m.group(),flags=re.S)
+  href=('../' if p.parent.name=='blog' else '')+'lab.html'
+  current=' aria-current="page"' if p.name=='lab.html' else ''
+  item=f'<a class="dock-homecare" href="{href}"{current}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9H3z"/><path d="M12 10v6m-3-3h6"/></svg><span>Homecare</span></a>'
+  nav,n=re.subn(r'(<a\b[^>]*>(?:(?!</a>).)*<span>Blog</span></a>)',lambda z:item+z.group(),nav,count=1,flags=re.S)
+  assert n==1,p
+  return nav
+ s,n=re.subn(r'<nav class="bottom-nav"[^>]*>.*?</nav>',dock,s,count=1,flags=re.S)
+ assert n==1,p
  return s
 def body(s):
  m=re.search(r'<div class="reader-body">(.*?)</div>',s,re.S)

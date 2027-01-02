@@ -161,7 +161,7 @@ for blog in ('blog/index.html','en/blog/index.html'):
     tags=Page((ROOT/blog).read_text()).tags
     for style in ('care-bento-v5.css','article-images-v1.css'):
         links=[a for t,a in tags if t=='link' and a.get('rel')=='stylesheet' and urlsplit(a.get('href','')).path.endswith(style)]
-        version='20270102halodocheader' if style=='care-bento-v5.css' else '20270102fluid'
+        version='20270103homecaredock' if style=='care-bento-v5.css' else '20270102fluid'
         assert len(links)==1 and 'v='+version in links[0]['href'],(blog,style)
 print('PASS identical grid stylesheet versions and no featured-card placement in both languages')
 
