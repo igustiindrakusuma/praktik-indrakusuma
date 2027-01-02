@@ -1,5 +1,44 @@
 [
   {
+    "href": "sakit-kepala-sebelah-migrain.html",
+    "category": "KESEHATAN SEHARI-HARI",
+    "title": "Sakit Kepala Sebelah: Apakah Migrain? Kenali Gejala dan Tanda Bahayanya",
+    "excerpt": "Sakit kepala sebelah belum tentu migrain. Kenali ciri migrain, aura, cara membantu meredakan serangan, serta kapan perlu ke dokter atau IGD.",
+    "image": {
+      "cover": "sakit-kepala-sebelah-migrain.webp",
+      "thumb": "sakit-kepala-sebelah-migrain-480.webp",
+      "alt": "Seorang perempuan beristirahat dengan satu tangan di sisi kepala di ruangan yang temaram.",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "href": "cara-mengatasi-sembelit-dewasa.html",
+    "category": "PENCERNAAN",
+    "title": "Cara Mengatasi Sembelit pada Orang Dewasa dan Tanda Bahayanya",
+    "excerpt": "Sembelit atau susah BAB? Ketahui cara aman melunakkan tinja, memperbaiki kebiasaan BAB, menggunakan pencahar, dan kapan perlu segera diperiksa.",
+    "image": {
+      "cover": "cara-mengatasi-sembelit-dewasa.webp",
+      "thumb": "cara-mengatasi-sembelit-dewasa-480.webp",
+      "alt": "Sayur hijau, pepaya, kacang-kacangan dan segelas air di meja dapur.",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "href": "gatal-malam-hari-skabies-kudis.html",
+    "category": "PENYAKIT INFEKSI",
+    "title": "Gatal Malam Hari: Apakah Tanda Skabies atau Kudis?",
+    "excerpt": "Kenali ciri skabies, bagaimana kudis menular, langkah pengobatan dan pencegahan bersama keluarga, serta kapan gatal perlu segera diperiksa.",
+    "image": {
+      "cover": "gatal-malam-hari-skabies-kudis.webp",
+      "thumb": "gatal-malam-hari-skabies-kudis-480.webp",
+      "alt": "Perempuan memeriksa pergelangan tangannya di dekat tumpukan seprai bersih.",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
     "href": "pilek-tidak-sembuh-sinusitis.html",
     "category": "TELINGA, HIDUNG, DAN TENGGOROKAN",
     "title": "Pilek Tak Kunjung Sembuh: Kapan Harus Curiga Sinusitis?",

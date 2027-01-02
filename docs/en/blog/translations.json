@@ -116,5 +116,26 @@
     "alt": "A woman cooks pieces of meat in a wok in a Balinese kitchen.",
     "slug": "raw-lawar-meningitis-bali.html",
     "source_sha256": "4cc8bda26f1937af53b4c234b7f12741e68117e511482dd2d394f4bb8232d7cc"
+  },
+  "sakit-kepala-sebelah-migrain.html": {
+    "slug": "one-sided-headache-migraine.html",
+    "title": "One-Sided Headache: Is It a Migraine? Symptoms and Warning Signs",
+    "excerpt": "A one-sided headache is not necessarily migraine. Recognise migraine symptoms and aura, ways to ease attacks, and when to seek medical or emergency help.",
+    "alt": "A woman rests with one hand against the side of her head in a dimly lit room.",
+    "source_sha256": "4468a8eef1a4e862b7f5a820521d96200a0a5d885b61fd8a43792a9999ce6963"
+  },
+  "cara-mengatasi-sembelit-dewasa.html": {
+    "slug": "constipation-in-adults.html",
+    "title": "Constipation in Adults: Safe Relief and Warning Signs",
+    "excerpt": "Constipated? Learn safe ways to soften stools, improve bowel habits, use laxatives, and recognise when urgent assessment is needed.",
+    "alt": "Leafy greens, papaya, beans and a glass of water on a kitchen table.",
+    "source_sha256": "8f281004406b44e0956fd13720f503059b66683dc76103c99880229e1f06151c"
+  },
+  "gatal-malam-hari-skabies-kudis.html": {
+    "slug": "night-itch-scabies.html",
+    "title": "Itchy Skin at Night: Could It Be Scabies?",
+    "excerpt": "Learn the signs of scabies, how it spreads, how households can prevent reinfestation, and when itchy skin needs prompt medical care.",
+    "alt": "A woman examines her wrist beside folded clean sheets.",
+    "source_sha256": "8c816f7ca3e98e339738e131c4c212ee2a8608c8a22db9ca2e0180c5611c34b3"
   }
 }
