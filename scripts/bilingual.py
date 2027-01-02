@@ -46,7 +46,8 @@ def source_digest(s):
  # Require rechecking translation whenever clinical content or source citations change.
  refs=re.search(r'<section class="reader-sources" aria-label="Rujukan ilmiah">.*?</section>',s,re.S)
  assert refs
- return hashlib.sha256((body(s)+refs.group()).encode()).hexdigest()
+ clinical_body=re.sub(r'<h2 id="reader-section-\d+">','<h2>',body(s))
+ return hashlib.sha256((clinical_body+refs.group()).encode()).hexdigest()
 def translate_article(card,t,meta,cards,complete):
  p=DOC/'blog'/card['href'];src=p.read_text();slug=t['slug'];out=EN/'blog'/slug
  assert re.fullmatch(r'[a-z0-9-]+\.html',slug)

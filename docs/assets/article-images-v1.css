@@ -2,3 +2,22 @@
 .article-hero{margin:20px 0 29px}.article-hero img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover;border-radius:23px;background:#dce8dd;box-shadow:4px 6px 14px #051f201c}.article-hero figcaption{color:#526e58;font-size:12px;line-height:1.5;margin:9px 0 0;text-align:center}
 .practice-blog .blog-card.has-image .card-image{width:100%;display:block;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:#dce8dd;margin:0;box-shadow:none;flex:none}.practice-blog .blog-card.has-image{gap:12px}.practice-blog .blog-card.has-image .article-action{margin-top:auto}
 @media(max-width:800px){.article-hero{margin:17px 0 25px}.article-hero img{border-radius:18px}.practice-blog .blog-card.has-image .card-image{border-radius:12px}}
+
+/* Desktop editorial reading layout: meaningful navigation, not stretched prose. */
+.reader-contents{display:none}
+@media(min-width:1100px){
+ .practice-article .header-inner,.practice-article main.wrap{max-width:1320px}
+ .practice-article main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:32px;align-items:start;padding-top:24px}
+ .practice-article .reader{max-width:none;min-width:0;width:100%;margin:0 0 var(--section-gap);padding:32px}
+ .practice-article .reader .eyebrow{display:block;margin:8px 0 14px}
+ .practice-article .reader .reader-back{margin-bottom:0}
+ .practice-article .reader h1{text-wrap:initial}
+ .practice-article .reader-body{max-width:74ch}
+ .practice-article .reader-contents{display:block;position:sticky;top:104px;min-width:0;max-height:calc(100vh - 210px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:24px 20px 16px;border:1px solid var(--editorial-rule);border-radius:8px;background:#fff}
+ .reader-contents-title{font-family:var(--editorial-display);color:var(--dark);font-size:22px;line-height:1.2;margin:0 0 12px}
+ .reader-contents ol{list-style:none;counter-reset:reader-section;padding:0;margin:0}
+ .reader-contents li{counter-increment:reader-section;border-top:1px solid var(--editorial-rule)}
+ .reader-contents a{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding:12px 0;min-height:44px;font-size:14px;line-height:1.4;color:var(--green);text-decoration:none;overflow-wrap:anywhere}
+ .reader-contents a::before{content:counter(reader-section,decimal-leading-zero);font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);padding-top:2px}
+ .reader-contents a:hover{text-decoration:underline;text-underline-offset:3px}
+}

@@ -100,6 +100,10 @@ print(f"PASS {len(cards)} crawlable cards, {len(cards)+2} canonical sitemap URLs
 from bilingual import generate as generate_bilingual
 generate_bilingual(cards)
 
+# Build localized reading navigation after both language editions exist.
+import runpy
+runpy.run_path(str(Path(__file__).with_name("reader-layout.py")),run_name="__main__")
+
 # Apply the canonical privacy policy to new pages before publication.
 from security_check import run as check_security
 check_security(apply=True)

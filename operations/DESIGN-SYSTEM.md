@@ -43,3 +43,5 @@ Referensi prinsip: [Apple Human Interface Guidelines: Layout](https://developer.
 - Terapkan audit [Unslop](UNSLOP-AUDIT-2026-12-30.md): controls quiet, CTA primer solid dan sekunder outline, recessed active dock, watermark scroll-only tidak menyaingi konten; portrait asli dan tarif menjadi dua fokus. Tetap dalam palet, tipografi, shell, sumber medis, privasi dan fitur yang disetujui. Label kategori sentence case pada generator, bukan mengubah katalog. Perbaikan berikutnya mengikuti audit visual dan pengujian aktual.
 
 - 2 Januari 2027: pemilik menolak layout featured card yang menyisakan ruang kosong. Gunakan grid seragam pada blog ID/EN, tidak ada penempatan khusus kartu pertama.
+
+- 2 Januari 2027: Artikel desktop mulai 1100 CSS px menggunakan layout editorial dua kolom, kanvas 1320 px termasuk gutter; badan artikel tetap maksimum 74ch, panel daftar isi tertaut pada H2 dan sticky dengan ruang dock aman. Di bawah 1100 px kembali ke kanvas baca satu kolom. Daftar isi statis dibuat generator untuk ID/EN, bukan menyembunyikan isi artikel; metadata, sumber, URL dan teks klinis dipertahankan.
