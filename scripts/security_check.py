@@ -83,7 +83,7 @@ def check_page(path):
         if tag=='a' and attrs.get('target')=='_blank':
             require({'noopener','noreferrer'}.issubset(attrs.get('rel','').split()),path,'external link missing noreferrer/noopener')
     custom_lab = [a for t,a in tags if t=='a' and urlsplit(a.get('href','')).netloc=='hdrx.id']
-    expected_lab = {'https://hdrx.id/y/'+code for code in ('9PH4D29E','Cg8CxsL5','PdK5EFAt','PdXlaupi')} if path in (DOCS/'lab.html',DOCS/'en/lab.html') else set()
+    expected_lab = {'https://hdrx.id/y/'+code for code in ('9PH4D29E','Cg8CxsL5','PdK5EFAt','PdXlaupi','KYSXpuds','e0K5s9V3','gidG26de','2ptonDtn')} if path in (DOCS/'lab.html',DOCS/'en/lab.html') else set()
     require(len(custom_lab)==len(expected_lab) and {a['href'] for a in custom_lab}==expected_lab,path,'unexpected Halodoc custom link')
     require(all(a.get('target')=='_blank' and {'noopener','noreferrer','sponsored'}.issubset(a.get('rel','').split()) for a in custom_lab),path,'unsafe Halodoc custom link')
     require(('assets/analytics.js' in scripts)==home,path,'analytics scope mismatch')
