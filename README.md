@@ -26,3 +26,6 @@ Baca [SOP Pengelolaan Website](operations/WEBSITE-SOP.md) dan [AGENTS.md](AGENTS
 All public HTML pages use a restrictive Content Security Policy and no-referrer. Google Analytics is allowed only on the opt-in homepage, using the [Google non-ad Analytics CSP guidance](https://developers.google.com/tag-platform/security/guides/csp). All other pages allow local resources only. No inline executable JavaScript, forms, external embeds or advertising tags. HTTPS/HSTS are supplied by GitHub Pages. Meta CSP does not enforce frame-ancestors, and GitHub Pages custom response headers are not configured.
  
 Before publishing, run `python3 scripts/security_check.py --apply` and `node scripts/test-analytics.cjs`. The security workflow checks every main push and pull request with read-only permission, standard free runners and no new runtime services. The checker flags common secret patterns (not an exhaustive secret scanner); do not introduce credentials or sensitive records. A failing check reports a problem; branch-source Pages deployment remains independent of this workflow.
+
+## Bahasa Indonesia dan English
+Static EN homepage/library under `docs/en/`; see SOP section 9 for translation source, clinical QA, localized navigation, reciprocal hreflang and sitemap. No price disclosure; no English-page analytics or external translation service.

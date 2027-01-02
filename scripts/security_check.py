@@ -55,7 +55,7 @@ def check_page(path):
         require(tag not in ('form','textarea','iframe','object','embed','style','base'),path,f'forbidden element {tag}')
         if tag=='input':
             # Only the static, unnamed blog search; no form and no analytics on this page.
-            require(path == DOCS/'blog'/'index.html' and attrs.get('id')=='article-search' and attrs.get('type')=='search' and attrs.get('autocomplete')=='off' and not any(k in attrs for k in ('name','value','form','formaction')),path,'unexpected input or submission path')
+            require(path in (DOCS/'blog'/'index.html', DOCS/'en'/'blog'/'index.html') and attrs.get('id')=='article-search' and attrs.get('type')=='search' and attrs.get('autocomplete')=='off' and not any(k in attrs for k in ('name','value','form','formaction')),path,'unexpected input or submission path')
         if tag in ('script','link','img'):
             require(csp[0][0]<i,path,'resource before CSP')
         for key in ('href','src','action','poster','data'):
@@ -64,7 +64,7 @@ def check_page(path):
         if tag=='script':
             if 'src' in attrs:
                 rel=urlsplit(attrs['src'])
-                expected={'assets/app.js','assets/analytics.js'} if home else {'../assets/app.js'}
+                expected={'assets/app.js','assets/analytics.js'} if home else {'../../assets/app.js'} if path.is_relative_to(DOCS/'en'/'blog') else {'../assets/app.js'}
                 require(not rel.scheme and not rel.netloc and rel.path in expected,path,'unexpected script source')
                 scripts.append(rel.path)
             else:
@@ -83,6 +83,7 @@ def check_page(path):
         if tag=='a' and attrs.get('target')=='_blank':
             require({'noopener','noreferrer'}.issubset(attrs.get('rel','').split()),path,'external link missing noreferrer/noopener')
     require(('assets/analytics.js' in scripts)==home,path,'analytics scope mismatch')
+    require(not re.search(r'(?i)(?:Rp|IDR)\s*50[.,]?000',src),path,'consultation price must not appear')
     dm_links=[a for t,a in tags if t=='a' and 'fab' in a.get('class','').split()]
     require(len(dm_links)==1 and dm_links[0].get('href')=='https://ig.me/m/dokterindrakusuma',path,'FAB must link directly to Instagram DM')
     require(not any(t=='dialog' and a.get('id')=='contact-sheet' for t,a in tags),path,'obsolete contact dialog')

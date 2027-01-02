@@ -126,4 +126,40 @@
       <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/memasak-daging-babi-di-dapur.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/en/</loc>
+  </url>
+  <url>
+    <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/en/blog/</loc>
+  </url>
+  <url>
+    <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/en/blog/persistent-hiccups.html</loc>
+    <image:image>
+      <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/cegukan-jeda-saat-makan.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/en/blog/blocked-ears-after-flying.html</loc>
+    <image:image>
+      <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/telinga-penuh-di-pesawat.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/en/blog/coffee-and-bowel-movements.html</loc>
+    <image:image>
+      <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/kopi-hitam-pagi-hari.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/en/blog/nausea-phone-car.html</loc>
+    <image:image>
+      <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/mual-ponsel-di-mobil.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/en/blog/raw-lawar-meningitis-bali.html</loc>
+    <image:image>
+      <image:loc>https://igustiindrakusuma.github.io/praktik-indrakusuma/assets/articles/memasak-daging-babi-di-dapur.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>

@@ -21,6 +21,9 @@ def canonical_of(p):
 
 cards=json.loads((ROOT/'blog/articles.json').read_text())
 urls=[BASE,BASE+'blog/']+[BASE+'blog/'+c['href'] for c in cards]
+translations=json.loads((ROOT/'en/blog/translations.json').read_text())
+english=[BASE+'en/blog/'+translations[c['href']]['slug'] for c in cards if 'source_sha256' in translations.get(c['href'],{})]
+urls += [BASE+'en/',BASE+'en/blog/']+english
 xml=ET.parse(ROOT/'sitemap.xml')
 assert [e.text for e in xml.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]==urls
 pages={canonical_of(p):p for p in ROOT.rglob('*.html')}
@@ -62,14 +65,31 @@ for url,p in pages.items():
         if dest.suffix=='.html' and dest!=p: incoming.add(canonical_of(dest))
         if parts.fragment:
             assert any(v.get('id')==unquote(parts.fragment) for _,v in Page(dest.read_text()).tags),(p,target)
-    if url not in (BASE,BASE+'blog/'):
+    if url not in (BASE,BASE+'blog/',BASE+'en/',BASE+'en/blog/'):
         assert sum(t=='button' and 'data-article-like' in a and a.get('aria-pressed')=='false' for t,a in tags)==1,p
         assert sum(t=='button' and 'data-article-share' in a for t,a in tags)==1,p
         ld=[json.loads(d) for d in re.findall(r'<script type="application/ld\+json">(.*?)</script>',src,re.S)]
         b=[o for o in ld if o.get('@type')=='BreadcrumbList']
-        assert len(b)==1 and [i['item'] for i in b[0]['itemListElement']]==[BASE,BASE+'blog/',url],p
+        locale=BASE+'en/' if url in english else BASE
+        assert len(b)==1 and [i['item'] for i in b[0]['itemListElement']]==[locale,locale+'blog/',url],p
         assert any(o.get('@type')=='BlogPosting' and o.get('mainEntityOfPage',{}).get('@id')==url for o in ld),p
 assert set(urls)-{BASE} <= incoming
+pairs={BASE:BASE+'en/',BASE+'blog/':BASE+'en/blog/'}
+pairs.update({BASE+'blog/'+c['href']:BASE+'en/blog/'+translations[c['href']]['slug'] for c in cards if 'source_sha256' in translations.get(c['href'],{})})
+for url,p in pages.items():
+    tags=Page(p.read_text()).tags; lang='en' if url.startswith(BASE+'en/') else 'id'
+    assert [a.get('lang') for t,a in tags if t=='html']==[lang],p
+    links=[a for t,a in tags if t=='a' and a.get('class')=='language-switch']
+    assert len(links)==1,p
+    reverse={v:k for k,v in pairs.items()}
+    source=reverse.get(url,url);target=pairs.get(source)
+    alternate={a.get('hreflang'):a.get('href') for t,a in tags if t=='link' and a.get('rel')=='alternate'}
+    if target:
+        assert alternate=={'id':source,'en':target,'x-default':source},p
+        assert links[0]['href']==(source if lang=='en' else target)
+    else:
+        assert not alternate and links[0]['href']==BASE+'en/blog/',p
+print('PASS bilingual language navigation, self-canonical and reciprocal hreflang')
 assert all(f'href="{c["href"]}"' in (ROOT/'blog/index.html').read_text() for c in cards)
 print(f'PASS SEO: {len(urls)} unique canonical URLs, sitemap, titles, descriptions, H1, internal links, and article breadcrumbs')
 print(f'PASS responsive brand lockup: {len(urls)} pages, native PNG dimensions and accessible alt')
@@ -111,3 +131,24 @@ for c in image_cards:
     matches=[n for n in xml.findall('{'+sitemap_ns+'}url') if n.find('{'+sitemap_ns+'}loc').text==url]
     assert len(matches)==1 and [n.text for n in matches[0].findall('{'+image_ns+'}image/{'+image_ns+'}loc')]==[media],url
 print(f'PASS image SEO: {len(image_cards)}/{len(cards)} articles with verified local WebP, descriptive alt, Open Graph, BlogPosting image, and image sitemap')
+
+# Translation editions preserve verified references, source digest, illustrations and clinical structure.
+from bilingual import source_digest, body as reader_body, CATEGORIES
+for c in cards:
+    t=translations.get(c['href'],{})
+    if 'source_sha256' not in t: continue
+    original=(ROOT/'blog'/c['href']).read_text()
+    enfile=ROOT/'en/blog'/t['slug']; translated=enfile.read_text()
+    assert t['source_sha256']==source_digest(original),enfile
+    def refs(src):
+        return [a['href'] for k,a in Page(re.search(r'<section class="reader-sources"[^>]*>.*?</section>',src,re.S).group()).tags if k=='a']
+    assert refs(original)==refs(translated),enfile
+    for tag in ('p','h2','h3','ul','ol','li'):
+        assert sum(k==tag for k,_ in Page(reader_body(original)).tags)==sum(k==tag for k,_ in Page(reader_body(translated)).tags),(enfile,tag)
+    assert 'reviewedBy' not in translated and 'Ditinjau oleh' not in translated,enfile
+    img=c['image'];tags=Page(translated).tags
+    assert any(k=='img' and a.get('src')=='../../assets/articles/'+img['cover'] and a.get('alt')==t['alt'] for k,a in tags),enfile
+    assert any(k=='meta' and a.get('property')=='og:image:alt' and a.get('content')==t['alt'] for k,a in tags),enfile
+    assert any(o.get('@type')=='BlogPosting' and o.get('inLanguage')=='en' and o.get('image',{}).get('url')==BASE+'assets/articles/'+img['cover'] for o in [json.loads(d) for d in re.findall(r'<script type="application/ld\+json">(.*?)</script>',translated,re.S)]),enfile
+    assert not any(k=='script' and 'analytics.js' in a.get('src','') for k,a in tags)
+print('PASS English article structure, source provenance, illustration, neutral byline and privacy')

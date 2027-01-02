@@ -1,4 +1,5 @@
 (() => {
+ const en=document.documentElement?.lang==="en";
  const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
  let opener = null;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -16,10 +17,10 @@
  for (const trigger of $$('[data-open-sheet]')) trigger.addEventListener('click',e=>{const sheet=document.getElementById(trigger.dataset.openSheet);if(!sheet||sheet.open)return;e.preventDefault();opener=trigger;sheet.showModal();document.body.classList.add('modal-open');sheet.querySelector('.sheet-close')?.focus();});
  const indicator=document.querySelector('.refresh-indicator'), refreshText=indicator?.querySelector('.refresh-text');
  let start=null, pulling=false, distance=0;
- function refresh(){if(indicator){indicator.hidden=false;refreshText.textContent='Menyegarkan…';}location.reload();}
+ function refresh(){if(indicator){indicator.hidden=false;refreshText.textContent=(en?'Refreshing…':'Menyegarkan…');}location.reload();}
  $$('[data-refresh]').forEach(b=>b.addEventListener('click',refresh));
  document.addEventListener('touchstart',e=>{if(e.touches.length===1&&scrollY<=0&&!document.querySelector('dialog[open]')&&!document.querySelector('#menu-popover:not([hidden])')&&!e.target.closest('button,a,dialog,.bottom-nav,.menu-popover')){start={x:e.touches[0].clientX,y:e.touches[0].clientY};distance=0;pulling=false;}else start=null;},{passive:true});
- document.addEventListener('touchmove',e=>{if(!start)return;const dy=e.touches[0].clientY-start.y,dx=e.touches[0].clientX-start.x;if(dy<0||Math.abs(dx)>dy||scrollY>0){start=null;return;}if(dy>12){pulling=true;distance=dy;if(e.cancelable)e.preventDefault();indicator.hidden=false;refreshText.textContent=distance>=90?'Lepaskan untuk menyegarkan':'Tarik untuk menyegarkan';}},{passive:false});
+ document.addEventListener('touchmove',e=>{if(!start)return;const dy=e.touches[0].clientY-start.y,dx=e.touches[0].clientX-start.x;if(dy<0||Math.abs(dx)>dy||scrollY>0){start=null;return;}if(dy>12){pulling=true;distance=dy;if(e.cancelable)e.preventDefault();indicator.hidden=false;refreshText.textContent=distance>=90?(en?'Release to refresh':'Lepaskan untuk menyegarkan'):(en?'Pull to refresh':'Tarik untuk menyegarkan');}},{passive:false});
  document.addEventListener('touchend',()=>{if(pulling&&distance>=90){refresh();return;}if(indicator)indicator.hidden=true;start=null;pulling=false;},{passive:true});
  document.addEventListener('touchcancel',()=>{start=null;pulling=false;if(indicator)indicator.hidden=true;},{passive:true});
  // One small same-origin public aggregate, maintained by the daily SEO workflow. No external API or personal data.
@@ -31,8 +32,8 @@
        const n=data.reviewCount,r=data.rating;const valid=Number.isInteger(n)&&n>=0&&((n===0&&r===null)||(n>0&&typeof r==='number'&&Number.isFinite(r)&&r>=1&&r<=5));
        if(!valid||data.profileUrl!==reviewLink.href||!/^\d{4}-\d{2}-\d{2}$/.test(data.checkedDate))return;
        reviewLink.dataset.reviewCount=String(n);reviewLink.dataset.reviewRating=r===null?'':String(r);
-       if(n===0){reviewLink.querySelector('.review-value').textContent='0 ulasan';reviewLink.querySelector('.review-label').textContent='Google';reviewLink.setAttribute('aria-label','Ulasan Google: belum ada rating, 0 ulasan')}else{const rate=r.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});reviewLink.querySelector('.review-value').textContent=rate+'/5';reviewLink.querySelector('.review-label').textContent=n.toLocaleString('id-ID')+' ulasan';reviewLink.setAttribute('aria-label','Rating Google '+rate+' dari 5, '+n+' ulasan')}
-       reviewLink.title='Diperiksa '+data.checkedDate;
+       if(n===0){reviewLink.querySelector('.review-value').textContent=(en?'0 reviews':'0 ulasan');reviewLink.querySelector('.review-label').textContent='Google';reviewLink.setAttribute('aria-label',(en?'Google reviews: no rating, 0 reviews':'Ulasan Google: belum ada rating, 0 ulasan'))}else{const rate=r.toLocaleString(en?'en-US':'id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});reviewLink.querySelector('.review-value').textContent=rate+'/5';reviewLink.querySelector('.review-label').textContent=n.toLocaleString(en?'en-US':'id-ID')+(en?' reviews':' ulasan');reviewLink.setAttribute('aria-label',(en?'Google rating '+rate+' out of 5, '+n+' reviews':'Rating Google '+rate+' dari 5, '+n+' ulasan'))}
+       reviewLink.title=(en?'Checked ':'Diperiksa ')+data.checkedDate;
      }).catch(()=>{});
    }
  }
@@ -43,8 +44,8 @@
    const cards=$$('.blog-grid:not(.blog-skeleton) .blog-card',blog),grid=blog.querySelector('.blog-grid:not(.blog-skeleton)');
    if(controls&&search&&filter&&status){
      controls.hidden=false;filter.hidden=false;let selected='';const cats=[...new Set(cards.map(c=>c.querySelector('.category')?.textContent.trim()).filter(Boolean))];
-     function render(){const q=search.value.trim().toLocaleLowerCase('id');let visible=0;for(const c of cards){const category=c.querySelector('.category')?.textContent.trim();const show=(!selected||category===selected)&&(!q||c.textContent.toLocaleLowerCase('id').includes(q));c.hidden=!show;if(show)visible++}grid?.classList.toggle('filtered',Boolean(q||selected));status.textContent=visible+' artikel ditemukan'+(visible?'':'. Coba kata pencarian lain.')}
-     for(const category of ['',...cats]){const button=document.createElement('button');button.type='button';button.textContent=category||'Semua';button.setAttribute('aria-pressed',String(!category));button.addEventListener('click',()=>{selected=category;for(const b of filter.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));render()});filter.append(button)}
+     function render(){const q=search.value.trim().toLocaleLowerCase(en?'en':'id');let visible=0;for(const c of cards){const category=c.querySelector('.category')?.textContent.trim();const show=(!selected||category===selected)&&(!q||c.textContent.toLocaleLowerCase(en?'en':'id').includes(q));c.hidden=!show;if(show)visible++}grid?.classList.toggle('filtered',Boolean(q||selected));status.textContent=visible+(en?' articles found':' artikel ditemukan')+(visible?'':en?'. Try another search.':'. Coba kata pencarian lain.')}
+     for(const category of ['',...cats]){const button=document.createElement('button');button.type='button';button.textContent=category||(en?'All':'Semua');button.setAttribute('aria-pressed',String(!category));button.addEventListener('click',()=>{selected=category;for(const b of filter.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));render()});filter.append(button)}
      search.addEventListener('input',render);render();
    }
    blog.setAttribute('aria-busy','false');
@@ -190,24 +191,25 @@
 // Native sharing and local, ephemeral appreciation: no storage, network or tracking.
 (() => {
  if(!document.body.classList.contains('practice-article'))return;
+ const en=document.documentElement?.lang==='en';
  const bar=document.querySelector('.article-engagement');
  const like=bar?.querySelector('[data-article-like]'),share=bar?.querySelector('[data-article-share]'),status=bar?.querySelector('.article-action-status');
  if(!bar||!like||!share||!status)return;
  const canonical=document.querySelector('link[rel="canonical"]')?.href;
  const title=document.querySelector('h1')?.textContent?.trim();
  if(!canonical||!title)return;
- let url;try{url=new URL(canonical);if(url.protocol!=='https:'||url.hostname!=='igustiindrakusuma.github.io'||!/^\/praktik-indrakusuma\/blog\/[a-z0-9-]+\.html$/.test(url.pathname))return;url.search='';url.hash=''}catch{return}
+ let url;try{url=new URL(canonical);if(url.protocol!=='https:'||url.hostname!=='igustiindrakusuma.github.io'||!/^\/praktik-indrakusuma\/(?:en\/)?blog\/[a-z0-9-]+\.html$/.test(url.pathname))return;url.search='';url.hash=''}catch{return}
  function bump(button){button.classList.remove('is-bumping');requestAnimationFrame(()=>{button.classList.add('is-bumping');setTimeout(()=>button.classList.remove('is-bumping'),450)})}
  like.addEventListener('click',()=>{
    const next=like.getAttribute('aria-pressed')!=='true';
-   like.setAttribute('aria-pressed',String(next));like.querySelector('span').textContent=next?'Disukai':'Suka';bump(like);
-   status.textContent=next?'Disukai pada halaman ini.':'';
+   like.setAttribute('aria-pressed',String(next));like.querySelector('span').textContent=next?(en?'Liked':'Disukai'):(en?'Like':'Suka');bump(like);
+   status.textContent=next?(en?'Liked on this page.':'Disukai pada halaman ini.'):'';
  });
  share.addEventListener('click',async()=>{
    bump(share);status.textContent='';
    if(navigator.share){try{await navigator.share({title,url:url.href});return}catch(error){if(error?.name==='AbortError')return}}
-   try{await navigator.clipboard.writeText(url.href);status.textContent='Tautan artikel disalin.'}
-   catch{status.textContent='Salin tautan artikel dari bilah alamat browser.'}
+   try{await navigator.clipboard.writeText(url.href);status.textContent=(en?'Article link copied.':'Tautan artikel disalin.')}
+   catch{status.textContent=(en?'Copy the article link from your address bar.':'Salin tautan artikel dari bilah alamat browser.')}
  });
  bar.hidden=false;
 })();
@@ -223,7 +225,7 @@
  });
  const button=document.createElement('button');
  button.type='button';button.className='back-to-top';button.textContent='↑';
- button.setAttribute('aria-label','Kembali ke atas');button.title='Kembali ke atas';
+ button.setAttribute('aria-label',document.documentElement?.lang==='en'?'Back to top':'Kembali ke atas');button.title=document.documentElement?.lang==='en'?'Back to top':'Kembali ke atas';
  button.setAttribute('aria-hidden','true');button.tabIndex=-1;button.inert=true;
  body.append(button);
  let frame=0,visible=false;

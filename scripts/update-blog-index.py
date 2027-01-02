@@ -97,6 +97,9 @@ ET.indent(urlset)
 ET.ElementTree(urlset).write(ROOT/"sitemap.xml",encoding="utf-8",xml_declaration=True)
 print(f"PASS {len(cards)} crawlable cards, {len(cards)+2} canonical sitemap URLs")
 
+from bilingual import generate as generate_bilingual
+generate_bilingual(cards)
+
 # Apply the canonical privacy policy to new pages before publication.
 from security_check import run as check_security
 check_security(apply=True)

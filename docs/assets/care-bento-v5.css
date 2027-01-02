@@ -416,3 +416,10 @@ body.practice-article::before{opacity:.045}
 }
 @media(max-width:350px){.practice-home .hero{padding:16px}.practice-home .hero h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.practice-home .faq summary::after{transition:none}}
+
+/* Explicit language choice: local HTML navigation, no tracking or auto redirect. */
+.header .language-switch{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;border:1px solid #b9cbbb;border-radius:10px;color:#163832;background:#eef3eb;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:.025em}
+.header .language-switch:hover{background:#dae8dc}
+.header .language-switch:focus-visible{outline:3px solid #235347;outline-offset:2px}
+@media(max-width:480px){.header .language-switch{width:44px;flex-basis:44px}.header .google-review{gap:4px;padding-inline:6px}}
+@media(max-width:350px){.header-inner{gap:4px}.header-actions{gap:3px}.header .google-review svg{display:none}.header .header-cta{min-width:44px;width:44px}}

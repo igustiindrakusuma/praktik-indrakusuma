@@ -22,7 +22,7 @@
 - Measure search queries and page outcomes in GSC; prefer evidence over speculative rewriting. Keep GA opt-in homepage only.
 
 ## Production Care Bento Liquid V5 (approved Dec 28 2026)
-- Use the shared `assets/care-bento-v5.css` after base `assets/style.css` and `assets/app.js?v=20261230unslop` in all new pages (relative path appropriate). Keep static content and canonical URL; no visual bridge/melding between buttons. Use identical sculpted pill material, independent transform/opacity motion, keyboard focus, reduced-motion fallback, no constant animations. Target 60 fps on 60Hz-capable devices; measure rather than promise.
+- Use the shared `assets/care-bento-v5.css` after base `assets/style.css` and `assets/app.js?v=20270102bilingual` in all new pages (relative path appropriate). Keep static content and canonical URL; no visual bridge/melding between buttons. Use identical sculpted pill material, independent transform/opacity motion, keyboard focus, reduced-motion fallback, no constant animations. Target 60 fps on 60Hz-capable devices; measure rather than promise.
 - All website contact controls must point directly to `https://ig.me/m/dokterindrakusuma` only; do not restore email, telephone, WhatsApp or contact-sheet. Instagram education links may point to the profile. Keep the privacy warning and no patient data. Google Business Profile location link is separate.
 - Blog search and category filters are local-only on static article cards; one narrowly allowed unnamed search input on blog index, no forms, tracking, network requests, or search persistence. Do not alter CSP or article medical content.
 
@@ -36,3 +36,6 @@
 - In the catalog, no image is preferable to a false/unqualified placeholder while generation is limited; do not use fake photos or keyword stuffing. For new articles qualify both illustration and clinical content before publication; if quota blocks, defer the article and retry after reset. For legacy backfill, preserve validated images and clinical text.
 
 - Untuk perubahan UI, lakukan audit [Unslop](operations/UNSLOP-AUDIT-2026-12-30.md) berdasarkan render yang nyata dan perbaiki hanya temuan yang relevan. Jangan menyalin template atau mengubah fakta, copy medis, SEO, logo, kontak, layout utama, dan privasi tanpa alasan/izin; simpan versi stylesheet bersama yang terbaru.
+
+- Bilingual ID/EN (2 Jan 2027): ikuti bagian 9 SOP; semua artikel baru harus punya terjemahan penuh yang diperiksa dan pasangan URL. Jalankan generator bilingual bersama generator katalog. Jangan tampilkan nominal tarif konsultasi pada bahasa mana pun.
+- For every medical article or translation audit, apply [Medical Editorial QA](operations/MEDICAL-EDITORIAL-QA.md); evidence provenance, critical appraisal, plain language and clinical parity are required.
