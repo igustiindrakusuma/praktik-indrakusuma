@@ -24,7 +24,9 @@
   "mata-merah-dan-belekan.html": {
     "title": "Red Eyes and Discharge: Causes, Care and Warning Signs",
     "excerpt": "Redness and discharge are not always bacterial. Learn about viral, bacterial and allergic causes and when urgent assessment is needed.",
-    "alt": "A man washes his hands with soap and running water at a sink."
+    "alt": "A man washes his hands with soap and running water at a sink.",
+    "slug": "red-eyes-and-discharge.html",
+    "source_sha256": "b4d781d3b787a907fc4fa7d93674f36128f262a3de3308f4d1333f19e54b860c"
   },
   "cara-mengatasi-kaki-keseleo.html": {
     "title": "Sprained Ankle: First Aid, When Not to Massage, and Warning Signs",
@@ -43,7 +45,9 @@
   "anyang-anyangan-sakit-saat-bak.html": {
     "title": "Frequent Urge to Urinate and Painful Urination: Causes and UTI Warning Signs",
     "excerpt": "Learn about urinary tract infections, other causes, safe care and warning signs.",
-    "alt": "A woman sits near a bathroom door with her hand on her lower abdomen."
+    "alt": "A woman sits near a bathroom door with her hand on her lower abdomen.",
+    "slug": "painful-urination-uti.html",
+    "source_sha256": "51a9f187d6e12bdde636b4c018a3b460e9d66b93f7322c0953ab42144fd25eea"
   },
   "vertigo-saat-bangun-tidur.html": {
     "title": "Vertigo When Getting Out of Bed: Causes and Warning Signs",
@@ -70,7 +74,9 @@
   "tekanan-darah-normal-cara-mengukur.html": {
     "title": "What Is Normal Blood Pressure? How to Measure It and When to Seek Care",
     "excerpt": "Learn what blood pressure readings mean, how to measure at home and when high blood pressure needs medical care.",
-    "alt": "A digital blood pressure monitor and upper-arm cuff on a table."
+    "alt": "A digital blood pressure monitor and upper-arm cuff on a table.",
+    "slug": "normal-blood-pressure.html",
+    "source_sha256": "121129e6deea394aa41e17786007c5c080dd81da9be270ecdbfb04e33012ee8f"
   },
   "batuk-tidak-sembuh-sembuh.html": {
     "title": "Persistent Cough: Causes, Tuberculosis Signs and When to Seek Care",
